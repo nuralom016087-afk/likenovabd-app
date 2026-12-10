@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LikeNovaBD - Free Fire Likes</title>
+<meta name="theme-color" content="#0b1a2b">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="1796940023581.jpg">
+<link rel="apple-touch-icon" href="1796940023581.jpg">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:Arial,Helvetica,sans-serif}
+body{background:linear-gradient(180deg,#050b14,#0b1a2b);color:#e8f1f8;min-height:100vh;padding-bottom:90px}
+header{background:rgba(255,255,255,.06);padding:10px 16px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid rgba(25,198,255,.25);position:sticky;top:0;z-index:10}
+.brand{display:flex;align-items:center;gap:10px}
+.brand img{width:42px;height:42px;border-radius:50%;object-fit:cover;border:2px solid #19c6ff}
+.logo{font-size:20px;font-weight:bold}.logo span{color:#19c6ff}
+.wallet{background:rgba(25,198,255,.15);color:#19c6ff;padding:8px 14px;border-radius:20px;font-size:14px;font-weight:bold;border:1px solid rgba(25,198,255,.4)}
+.card{margin:16px;padding:18px;border-radius:18px;background:rgba(255,255,255,.07);border:1px solid rgba(25,198,255,.25)}
+.card h2{color:#19c6ff;font-size:18px;margin-bottom:12px}
+.big{font-size:34px;font-weight:bold;color:#fff;margin:6px 0 14px}
+input,select{width:100%;padding:14px;border:1px solid rgba(25,198,255,.35);background:#0e2236;color:#fff;border-radius:12px;font-size:16px;margin-bottom:10px;outline:none}
+button{width:100%;padding:14px;border:none;border-radius:12px;background:linear-gradient(135deg,#0f8fc4,#19c6ff);color:#04121f;font-size:16px;font-weight:bold;cursor:pointer;margin-bottom:8px}
+button.ghost{background:transparent;color:#19c6ff;border:1px solid #19c6ff}
+.pkg{background:rgba(255,255,255,.07);border-radius:14px;padding:14px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;border:2px solid transparent;cursor:pointer}
+.pkg.active{border-color:#19c6ff;background:rgba(25,198,255,.14)}
+.pkg b{display:block;font-size:16px}.pkg small{color:#a9c4d8}
+.price{font-weight:bold;color:#19c6ff;white-space:nowrap}
+.row{background:rgba(255,255,255,.06);border-radius:12px;padding:12px;margin-bottom:8px;font-size:14px;line-height:1.5}
+.tag{display:inline-block;padding:2px 10px;border-radius:10px;font-size:12px;font-weight:bold}
+.pending{background:#5c4a00;color:#ffd24d}.processing{background:#0d3b66;color:#6cc4ff}.completed,.approved{background:#0b4a2a;color:#5be38f}.rejected,.cancelled{background:#5c1414;color:#ff7a7a}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:#08121f;border-top:1px solid rgba(25,198,255,.3);z-index:20}
+nav div{flex:1;text-align:center;padding:12px 4px;font-size:12px;color:#8fb0c6;cursor:pointer}
+nav div.on{color:#19c6ff;font-weight:bold}
+.page{display:none}.page.show{display:block}
+.num{background:rgba(25,198,255,.18);padding:6px 10px;border-radius:8px;font-weight:bold;letter-spacing:1px}
+#login{text-align:center;padding:50px 20px}
+#login img{width:150px;height:150px;border-radius:50%;border:3px solid #19c6ff;box-shadow:0 0 25px rgba(25,198,255,.6);margin-bottom:18px}
+.note{font-size:13px;color:#8fb0c6;margin-top:8px}
+</style>
+</head>
+<body>
+
+<div id="login">
+  <img src="1796940023581.jpg" alt="LikeNovaBD">
+  <h1 style="margin-bottom:8px">Like<span style="color:#19c6ff">Nova</span>BD</h1>
+  <p style="margin-bottom:24px;color:#a9c4d8">Free Fire Likes, fast and affordable</p>
+  <button onclick="loginGoogle()">Continue with Google</button>
+</div>
+
+<div id="app" style="display:none">
+  <header>
+    <div class="brand"><img src="1796940023581.jpg" alt=""><div class="logo">Like<span>Nova</span>BD</div></div>
+    <div class="wallet" id="hdrBal">0 BDT</div>
+  </header>
+
+  <div class="page show" id="p-home">
+    <div class="card">
+      <div id="hello">Hi</div>
+      <div class="note">Available balance</div>
+      <div class="big" id="bigBal">0 BDT</div>
+      <button onclick="go('order')">Order Likes</button>
+      <button class="ghost" onclick="go('wallet')">Add Funds</button>
+    </div>
+    <div class="card"><h2>Recent Orders</h2><div id="recent"></div></div>
+  </div>
+
+  <div class="page" id="p-order">
+    <div class="card">
+      <h2>Order Likes</h2>
+      <div id="pkgs"></div>
+      <input id="uid" type="number" placeholder="Free Fire UID">
+      <button onclick="placeOrder()">Place Order</button>
+      <p class="note">The price is taken from your wallet balance.</p>
+    </div>
+  </div>
+
+  <div class="page" id="p-orders">
+    <div class="card"><h2>My Orders</h2><div id="orderList"></div></div>
+  </div>
+
+  <div class="page" id="p-wallet">
+    <div class="card">
+      <h2>Add Funds</h2>
+      <p style="margin-bottom:8px">Send Money by bKash to:</p>
+      <p style="margin-bottom:12px"><span class="num">01825936253</span></p>
+      <input id="tAmt" type="number" placeholder="Amount sent (BDT)">
+      <input id="tTrx" type="text" placeholder="bKash Transaction ID (TrxID)">
+      <button onclick="sendTopup()">Submit Payment</button>
+      <p class="note">Balance is added after we verify your payment.</p>
+    </div>
+    <div class="card"><h2>My Payments</h2><div id="topupList"></div></div>
+  </div>
+
+  <div class="page" id="p-profile">
+    <div class="card">
+      <h2>Profile</h2>
+      <p id="pName" style="margin-bottom:6px"></p>
+      <p id="pMail" class="note" style="margin-bottom:14px"></p>
+      <button class="ghost" onclick="logout()">Log out</button>
+      <button class="ghost" id="adminBtn" style="display:none" onclick="location.href='admin.html'">Open Admin Panel</button>
+    </div>
+    <div class="card"><h2>Support</h2><button onclick="window.open('https://wa.me/966562727459','_blank')">Chat on WhatsApp</button></div>
+  </div>
+
+  <nav>
+    <div class="on" data-p="home" onclick="go('home')">Home</div>
+    <div data-p="order" onclick="go('order')">Order</div>
+    <div data-p="orders" onclick="go('orders')">Orders</div>
+    <div data-p="wallet" onclick="go('wallet')">Wallet</div>
+    <div data-p="profile" onclick="go('profile')">Profile</div>
+  </nav>
+</div>
+
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import {getAuth,GoogleAuthProvider,signInWithPopup,onAuthStateChanged,signOut} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import {getFirestore,doc,getDoc,setDoc,addDoc,collection,query,where,onSnapshot,serverTimestamp,runTransaction} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+const firebaseConfig={
+  apiKey:"AIzaSyBQMxPwrpXhnKmWKCqm_DO8Wbnnu2wgWsY",
+  authDomain:"likenovabd.firebaseapp.com",
+  projectId:"likenovabd",
+  storageBucket:"likenovabd.firebasestorage.app",
+  messagingSenderId:"501341291834",
+  appId:"1:501341291834:web:06a75ba883aa85892bbc03"
+};
+const ADMIN_EMAIL="nuralom016087@gmail.com";
+
+const app=initializeApp(firebaseConfig);
+const auth=getAuth(app);
+const db=getFirestore(app);
+
+const PACKAGES=[
+  {name:"Single Pack (220 Likes)",price:8,desc:"220 Likes, once"},
+  {name:"Weekly Plan",price:42,desc:"7 days, 220 Likes/day"},
+  {name:"15 Days Plan",price:85,desc:"15 days, 220 Likes/day"},
+  {name:"Monthly Plan",price:180,desc:"30 days, 220 Likes/day"},
+  {name:"3 Months Plan",price:520,desc:"90 days, 220 Likes/day"}
+];
+let chosen=null,user=null,balance=0;
+
+window.loginGoogle=()=>signInWithPopup(auth,new GoogleAuthProvider()).catch(e=>alert(e.message));
+window.logout=()=>signOut(auth);
+window.go=(p)=>{
+  document.querySelectorAll('.page').forEach(x=>x.classList.remove('show'));
+  document.getElementById('p-'+p).classList.add('show');
+  document.querySelectorAll('nav div').forEach(x=>x.classList.toggle('on',x.dataset.p===p));
+  window.scrollTo(0,0);
+};
+
+const box=document.getElementById('pkgs');
+PACKAGES.forEach((p,i)=>{
+  const d=document.createElement('div');d.className='pkg';
+  d.innerHTML='<div><b>'+p.name+'</b><small>'+p.desc+'</small></div><div class="price">'+p.price+' BDT</div>';
+  d.onclick=()=>{document.querySelectorAll('#pkgs .pkg').forEach(x=>x.classList.remove('active'));d.classList.add('active');chosen=p;};
+  box.appendChild(d);
+});
+
+onAuthStateChanged(auth,async(u)=>{
+  if(!u){document.getElementById('login').style.display='block';document.getElementById('app').style.display='none';return;}
+  user=u;
+  const ref=doc(db,'users',u.uid);
+  const snap=await getDoc(ref);
+  if(!snap.exists()){await setDoc(ref,{name:u.displayName||'',email:u.email,balance:0,created:serverTimestamp()});}
+  document.getElementById('login').style.display='none';
+  document.getElementById('app').style.display='block';
+  document.getElementById('hello').innerText='Hi, '+(u.displayName||'there');
+  document.getElementById('pName').innerText=u.displayName||'';
+  document.getElementById('pMail').innerText=u.email;
+  if(u.email===ADMIN_EMAIL)document.getElementById('adminBtn').style.display='block';
+
+  onSnapshot(ref,(s)=>{balance=(s.data()||{}).balance||0;
+    document.getElementById('hdrBal').innerText=balance+' BDT';
+    document.getElementById('bigBal').innerText=balance+' BDT';});
+
+  onSnapshot(query(collection(db,'orders'),where('uid','==',u.uid)),(qs)=>{
+    const items=qs.docs.map(d=>d.data()).sort((a,b)=>(b.created?.seconds||0)-(a.created?.seconds||0));
+    const html=items.map(o=>'<div class="row"><b>'+o.pkg+'</b> - '+o.price+' BDT<br>UID: '+o.ffuid+'<br><span class="tag '+o.status+'">'+o.status+'</span></div>').join('')||'<p class="note">No orders yet.</p>';
+    document.getElementById('orderList').innerHTML=html;
+    document.getElementById('recent').innerHTML=items.slice(0,3).map(o=>'<div class="row"><b>'+o.pkg+'</b> <span class="tag '+o.status+'">'+o.status+'</span></div>').join('')||'<p class="note">No orders yet.</p>';
+  });
+
+  onSnapshot(query(collection(db,'topups'),where('uid','==',u.uid)),(qs)=>{
+    const items=qs.docs.map(d=>d.data()).sort((a,b)=>(b.created?.seconds||0)-(a.created?.seconds||0));
+    document.getElementById('topupList').innerHTML=items.map(t=>'<div class="row">'+t.amount+' BDT - TrxID '+t.trx+'<br><span class="tag '+t.status+'">'+t.status+'</span></div>').join('')||'<p class="note">No payments yet.</p>';
+  });
+});
+
+window.sendTopup=async()=>{
+  const amt=Number(document.getElementById('tAmt').value);
+  const trx=document.getElementById('tTrx').value.trim();
+  if(!(amt>0)){alert('Enter the amount.');return;}
+  if(trx.length<6){alert('Enter a valid TrxID.');return;}
+  await addDoc(collection(db,'topups'),{uid:user.uid,email:user.email,amount:amt,trx:trx,status:'pending',created:serverTimestamp()});
+  document.getElementById('tAmt').value='';document.getElementById('tTrx').value='';
+  alert('Payment submitted. It will be approved after verification.');
+};
+
+window.placeOrder=async()=>{
+  const ffuid=document.getElementById('uid').value.trim();
+  if(!chosen){alert('Please select a package.');return;}
+  if(ffuid.length<6){alert('Enter a valid Free Fire UID.');return;}
+  if(balance<chosen.price){alert('Not enough balance. Please add funds first.');go('wallet');return;}
+  await addDoc(collection(db,'orders'),{uid:user.uid,email:user.email,pkg:chosen.name,price:chosen.price,ffuid:ffuid,status:'pending',created:serverTimestamp()});
+  alert('Order placed. We will start it soon.');
+  go('orders');
+};
+
+if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js'));}
+</script>
+</body>
+</html>
