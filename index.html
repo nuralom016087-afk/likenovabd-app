@@ -114,7 +114,7 @@ nav div.on{color:#19c6ff;font-weight:bold}
 
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import {getAuth,GoogleAuthProvider,signInWithPopup,onAuthStateChanged,signOut} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import {getAuth,GoogleAuthProvider,signInWithRedirect,getRedirectResult,onAuthStateChanged,signOut} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 import {getFirestore,doc,getDoc,setDoc,addDoc,collection,query,where,onSnapshot,serverTimestamp,runTransaction} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 const firebaseConfig={
@@ -140,7 +140,9 @@ const PACKAGES=[
 ];
 let chosen=null,user=null,balance=0;
 
-window.loginGoogle=()=>signInWithPopup(auth,new GoogleAuthProvider()).catch(e=>alert(e.message));
+window.loginGoogle=()=>signInWithRedirect(auth,new GoogleAuthProvider()).catch(e=>alert(e.message));
+
+getRedirectResult(auth).catch(e=>alert(e.message));
 window.logout=()=>signOut(auth);
 window.go=(p)=>{
   document.querySelectorAll('.page').forEach(x=>x.classList.remove('show'));
