@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LikeNovaBD Admin</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:Arial,Helvetica,sans-serif}
+body{background:linear-gradient(180deg,#050b14,#0b1a2b);color:#e8f1f8;min-height:100vh;padding-bottom:40px}
+header{background:rgba(255,255,255,.06);padding:14px 16px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid rgba(25,198,255,.25);position:sticky;top:0}
+.logo{font-size:18px;font-weight:bold}.logo span{color:#19c6ff}
+.card{margin:16px;padding:16px;border-radius:16px;background:rgba(255,255,255,.07);border:1px solid rgba(25,198,255,.25)}
+.card h2{color:#19c6ff;font-size:18px;margin-bottom:12px}
+.row{background:rgba(255,255,255,.06);border-radius:12px;padding:12px;margin-bottom:10px;font-size:14px;line-height:1.6}
+button{padding:10px 14px;border:none;border-radius:10px;background:linear-gradient(135deg,#0f8fc4,#19c6ff);color:#04121f;font-size:14px;font-weight:bold;cursor:pointer;margin:6px 6px 0 0}
+button.red{background:#b83a3a;color:#fff}
+button.ghost{background:transparent;color:#19c6ff;border:1px solid #19c6ff}
+.tag{display:inline-block;padding:2px 10px;border-radius:10px;font-size:12px;font-weight:bold}
+.pending{background:#5c4a00;color:#ffd24d}.processing{background:#0d3b66;color:#6cc4ff}.completed,.approved{background:#0b4a2a;color:#5be38f}.rejected,.cancelled{background:#5c1414;color:#ff7a7a}
+.note{font-size:13px;color:#8fb0c6}
+#login,#denied{text-align:center;padding:60px 20px}
+</style>
+</head>
+<body>
+
+<div id="login">
+  <h1 style="margin-bottom:20px">Admin Login</h1>
+  <button onclick="loginGoogle()">Continue with Google</button>
+</div>
+
+<div id="denied" style="display:none">
+  <h2>Access denied</h2>
+  <p class="note" style="margin:10px 0 20px">This page is only for the admin.</p>
+  <button class="ghost" onclick="location.href='index.html'">Back to app</button>
+</div>
+
+<div id="panel" style="display:none">
+  <header>
+    <div class="logo">Like<span>Nova</span>BD Admin</div>
+    <button class="ghost" onclick="location.href='index.html'">Back</button>
+  </header>
+
+  <div class="card">
+    <h2>Pending Payments</h2>
+    <div id="topupList"></div>
+  </div>
+
+  <div class="card">
+    <h2>Orders</h2>
+    <div id="orderList"></div>
+  </div>
+</div>
+
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import {getAuth,GoogleAuthProvider,signInWithPopup,onAuthStateChanged} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import {getFirestore,doc,collection,query,onSnapshot,runTransaction,updateDoc} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+const firebaseConfig={
+  apiKey:"AIzaSyBQMxPwrpXhnKmWKCqm_DO8Wbnnu2wgWsY",
+  authDomain:"likenovabd.firebaseapp.com",
+  projectId:"likenovabd",
+  storageBucket:"likenovabd.firebasestorage.app",
+  messagingSenderId:"501341291834",
+  appId:"1:501341291834:web:06a75ba883aa85892bbc03"
+};
+const ADMIN_EMAIL="nuralom016087@gmail.com";
+
+const app=initializeApp(firebaseConfig);
+const auth=getAuth(app);
+const db=getFirestore(app);
+
+window.loginGoogle=()=>signInWithPopup(auth,new GoogleAuthProvider()).catch(e=>alert(e.code+": "+e.message));
+
+onAuthStateChanged(auth,(u)=>{
+  const show=(id,on)=>document.getElementById(id).style.display=on?'block':'none';
+  if(!u){show('login',true);show('denied',false);show('panel',false);return;}
+  if(u.email!==ADMIN_EMAIL){show('login',false);show('denied',true);show('panel',false);return;}
+  show('login',false);show('denied',false);show('panel',true);
+  startListeners();
+});
+
+function sortNew(a,b){return (b.data.created?.seconds||0)-(a.data.created?.seconds||0);}
+
+function startListeners(){
+  onSnapshot(query(collection(db,'topups')),(qs)=>{
+    const items=qs.docs.map(d=>({id:d.id,data:d.data()})).sort(sortNew);
+    document.getElementById('topupList').innerHTML=items.map(t=>{
+      const x=t.data;
+      let btns='';
+      if(x.status==='pending'){
+        btns='<button onclick="approveTopup(\''+t.id+'\')">Approve</button><button class="red" onclick="rejectTopup(\''+t.id+'\')">Reject</button>';
+      }
+      return '<div class="row"><b>'+x.amount+' BDT</b> - TrxID '+x.trx+'<br>'+x.email+'<br><span class="tag '+x.status+'">'+x.status+'</span><br>'+btns+'</div>';
+    }).join('')||'<p class="note">No payments yet.</p>';
+  });
+
+  onSnapshot(query(collection(db,'orders')),(qs)=>{
+    const items=qs.docs.map(d=>({id:d.id,data:d.data()})).sort(sortNew);
+    document.getElementById('orderList').innerHTML=items.map(o=>{
+      const x=o.data;
+      let btns='';
+      if(x.status==='pending'){
+        btns='<button onclick="setOrder(\''+o.id+'\',\'processing\')">Processing</button><button class="red" onclick="refundOrder(\''+o.id+'\')">Cancel and Refund</button>';
+      }else if(x.status==='processing'){
+        btns='<button onclick="setOrder(\''+o.id+'\',\'completed\')">Completed</button><button class="red" onclick="refundOrder(\''+o.id+'\')">Cancel and Refund</button>';
+      }
+      return '<div class="row"><b>'+x.pkg+'</b> - '+x.price+' BDT<br>FF UID: '+x.ffuid+'<br>'+x.email+'<br><span class="tag '+x.status+'">'+x.status+'</span><br>'+btns+'</div>';
+    }).join('')||'<p class="note">No orders yet.</p>';
+  });
+}
+
+window.approveTopup=async(id)=>{
+  if(!confirm('Approve this payment and add balance?'))return;
+  try{
+    await runTransaction(db,async(tx)=>{
+      const tRef=doc(db,'topups',id);
+      const tSnap=await tx.get(tRef);
+      const t=tSnap.data();
+      if(!t||t.status!=='pending')throw new Error('Already handled');
+      const uRef=doc(db,'users',t.uid);
+      const uSnap=await tx.get(uRef);
+      const bal=(uSnap.data()||{}).balance||0;
+      tx.update(uRef,{balance:bal+Number(t.amount)});
+      tx.update(tRef,{status:'approved'});
+    });
+  }catch(e){alert('Failed: '+e.message);}
+};
+
+window.rejectTopup=async(id)=>{
+  if(!confirm('Reject this payment?'))return;
+  try{await updateDoc(doc(db,'topups',id),{status:'rejected'});}catch(e){alert('Failed: '+e.message);}
+};
+
+window.setOrder=async(id,status)=>{
+  try{await updateDoc(doc(db,'orders',id),{status:status});}catch(e){alert('Failed: '+e.message);}
+};
+
+window.refundOrder=async(id)=>{
+  if(!confirm('Cancel this order and refund the balance?'))return;
+  try{
+    await runTransaction(db,async(tx)=>{
+      const oRef=doc(db,'orders',id);
+      const oSnap=await tx.get(oRef);
+      const o=oSnap.data();
+      if(!o||(o.status!=='pending'&&o.status!=='processing'))throw new Error('Cannot refund this order');
+      const uRef=doc(db,'users',o.uid);
+      const uSnap=await tx.get(uRef);
+      const bal=(uSnap.data()||{}).balance||0;
+      tx.update(uRef,{balance:bal+Number(o.price)});
+      tx.update(oRef,{status:'cancelled'});
+    });
+  }catch(e){alert('Failed: '+e.message);}
+};
+</script>
+</body>
+</html>
