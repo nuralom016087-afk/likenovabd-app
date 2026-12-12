@@ -18,6 +18,8 @@ button.ghost{background:transparent;color:#19c6ff;border:1px solid #19c6ff}
 .tag{display:inline-block;padding:2px 10px;border-radius:10px;font-size:12px;font-weight:bold}
 .pending{background:#5c4a00;color:#ffd24d}.processing{background:#0d3b66;color:#6cc4ff}.completed,.approved{background:#0b4a2a;color:#5be38f}.rejected,.cancelled{background:#5c1414;color:#ff7a7a}
 .note{font-size:13px;color:#8fb0c6}
+.bal{float:right;background:rgba(25,198,255,.18);color:#19c6ff;padding:4px 12px;border-radius:10px;font-weight:bold}
+#custSearch{width:100%;padding:12px;border:1px solid rgba(25,198,255,.35);background:#0e2236;color:#fff;border-radius:12px;font-size:15px;margin-bottom:12px;outline:none}
 #login,#denied{text-align:center;padding:60px 20px}
 </style>
 </head>
@@ -39,6 +41,13 @@ button.ghost{background:transparent;color:#19c6ff;border:1px solid #19c6ff}
     <div class="logo">Like<span>Nova</span>BD Admin</div>
     <button class="ghost" onclick="location.href='index.html'">Back</button>
   </header>
+
+  <div class="card">
+    <h2>Customers</h2>
+    <input id="custSearch" type="text" placeholder="Search by name or email">
+    <div class="note" id="custCount" style="margin-bottom:10px"></div>
+    <div id="custList"></div>
+  </div>
 
   <div class="card">
     <h2>Pending Payments</h2>
@@ -82,7 +91,23 @@ onAuthStateChanged(auth,(u)=>{
 
 function sortNew(a,b){return (b.data.created?.seconds||0)-(a.data.created?.seconds||0);}
 
+let allUsers=[];
+function renderCustomers(){
+  const term=document.getElementById('custSearch').value.trim().toLowerCase();
+  const list=allUsers.filter(x=>!term||(x.name||'').toLowerCase().includes(term)||(x.email||'').toLowerCase().includes(term));
+  document.getElementById('custCount').innerText='Total customers: '+allUsers.length;
+  document.getElementById('custList').innerHTML=list.map(x=>'<div class="row"><span class="bal">'+(x.balance||0)+' BDT</span><b>'+(x.name||'No name')+'</b><br>'+(x.email||'')+'</div>').join('')||'<p class="note">No customers found.</p>';
+}
+document.getElementById('custSearch').addEventListener('input',renderCustomers);
+
 function startListeners(){
+  onSnapshot(query(collection(db,'users')),(qs)=>{
+    allUsers=qs.docs.map(d=>d.data()).sort((a,b)=>(Number(b.balance)||0)-(Number(a.balance)||0));
+    renderCustomers();
+  },(e)=>{
+    document.getElementById('custList').innerHTML='<p class="note">Cannot read customers: '+e.message+'</p>';
+  });
+
   onSnapshot(query(collection(db,'topups')),(qs)=>{
     const items=qs.docs.map(d=>({id:d.id,data:d.data()})).sort(sortNew);
     document.getElementById('topupList').innerHTML=items.map(t=>{
