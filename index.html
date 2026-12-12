@@ -4,11 +4,15 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>LikeNovaBD - Free Fire Likes</title>
-<meta name="google-site-verification" content="-Zdyy_PB2_16QVIwU5Lql6Lz1Cqq__jI0QKgRG7yVdw" />
 <meta name="theme-color" content="#0b1a2b">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="1796940023581.jpg">
 <link rel="apple-touch-icon" href="1796940023581.jpg">
+<script>
+window.addEventListener('error',function(e){alert('ERROR: '+(e.message||'script failed to load')+' '+(e.filename||''));});
+window.addEventListener('unhandledrejection',function(e){alert('PROMISE ERROR: '+(e.reason&&e.reason.message?e.reason.message:e.reason));});
+window.testClick=function(){alert('Button works. Now trying Google login...');if(window.loginGoogle){window.loginGoogle();}else{alert('PROBLEM: loginGoogle is missing. The main script did not load.');}};
+</script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:Arial,Helvetica,sans-serif}
 body{background:linear-gradient(180deg,#050b14,#0b1a2b);color:#e8f1f8;min-height:100vh;padding-bottom:90px}
@@ -46,7 +50,7 @@ nav div.on{color:#19c6ff;font-weight:bold}
   <img src="1796940023581.jpg" alt="LikeNovaBD">
   <h1 style="margin-bottom:8px">Like<span style="color:#19c6ff">Nova</span>BD</h1>
   <p style="margin-bottom:24px;color:#a9c4d8">Free Fire Likes, fast and affordable</p>
-  <button onclick="loginGoogle()">Continue with Google</button>
+  <button onclick="testClick()">Continue with Google</button>
 </div>
 
 <div id="app" style="display:none">
@@ -149,3 +153,67 @@ window.go=(p)=>{
   document.getElementById('p-'+p).classList.add('show');
   document.querySelectorAll('nav div').forEach(x=>x.classList.toggle('on',x.dataset.p===p));
   window.scrollTo(0,0);
+};
+
+const box=document.getElementById('pkgs');
+PACKAGES.forEach((p,i)=>{
+  const d=document.createElement('div');d.className='pkg';
+  d.innerHTML='<div><b>'+p.name+'</b><small>'+p.desc+'</small></div><div class="price">'+p.price+' BDT</div>';
+  d.onclick=()=>{document.querySelectorAll('#pkgs .pkg').forEach(x=>x.classList.remove('active'));d.classList.add('active');chosen=p;};
+  box.appendChild(d);
+});
+
+onAuthStateChanged(auth,async(u)=>{
+  if(!u){document.getElementById('login').style.display='block';document.getElementById('app').style.display='none';return;}
+  user=u;
+  const ref=doc(db,'users',u.uid);
+  const snap=await getDoc(ref);
+  if(!snap.exists()){await setDoc(ref,{name:u.displayName||'',email:u.email,balance:0,created:serverTimestamp()});}
+  document.getElementById('login').style.display='none';
+  document.getElementById('app').style.display='block';
+  document.getElementById('hello').innerText='Hi, '+(u.displayName||'there');
+  document.getElementById('pName').innerText=u.displayName||'';
+  document.getElementById('pMail').innerText=u.email;
+  if(u.email===ADMIN_EMAIL)document.getElementById('adminBtn').style.display='block';
+
+  onSnapshot(ref,(s)=>{balance=(s.data()||{}).balance||0;
+    document.getElementById('hdrBal').innerText=balance+' BDT';
+    document.getElementById('bigBal').innerText=balance+' BDT';});
+
+  onSnapshot(query(collection(db,'orders'),where('uid','==',u.uid)),(qs)=>{
+    const items=qs.docs.map(d=>d.data()).sort((a,b)=>(b.created?.seconds||0)-(a.created?.seconds||0));
+    const html=items.map(o=>'<div class="row"><b>'+o.pkg+'</b> - '+o.price+' BDT<br>UID: '+o.ffuid+'<br><span class="tag '+o.status+'">'+o.status+'</span></div>').join('')||'<p class="note">No orders yet.</p>';
+    document.getElementById('orderList').innerHTML=html;
+    document.getElementById('recent').innerHTML=items.slice(0,3).map(o=>'<div class="row"><b>'+o.pkg+'</b> <span class="tag '+o.status+'">'+o.status+'</span></div>').join('')||'<p class="note">No orders yet.</p>';
+  });
+
+  onSnapshot(query(collection(db,'topups'),where('uid','==',u.uid)),(qs)=>{
+    const items=qs.docs.map(d=>d.data()).sort((a,b)=>(b.created?.seconds||0)-(a.created?.seconds||0));
+    document.getElementById('topupList').innerHTML=items.map(t=>'<div class="row">'+t.amount+' BDT - TrxID '+t.trx+'<br><span class="tag '+t.status+'">'+t.status+'</span></div>').join('')||'<p class="note">No payments yet.</p>';
+  });
+});
+
+window.sendTopup=async()=>{
+  const amt=Number(document.getElementById('tAmt').value);
+  const trx=document.getElementById('tTrx').value.trim();
+  if(!(amt>0)){alert('Enter the amount.');return;}
+  if(trx.length<6){alert('Enter a valid TrxID.');return;}
+  await addDoc(collection(db,'topups'),{uid:user.uid,email:user.email,amount:amt,trx:trx,status:'pending',created:serverTimestamp()});
+  document.getElementById('tAmt').value='';document.getElementById('tTrx').value='';
+  alert('Payment submitted. It will be approved after verification.');
+};
+
+window.placeOrder=async()=>{
+  const ffuid=document.getElementById('uid').value.trim();
+  if(!chosen){alert('Please select a package.');return;}
+  if(ffuid.length<6){alert('Enter a valid Free Fire UID.');return;}
+  if(balance<chosen.price){alert('Not enough balance. Please add funds first.');go('wallet');return;}
+  await addDoc(collection(db,'orders'),{uid:user.uid,email:user.email,pkg:chosen.name,price:chosen.price,ffuid:ffuid,status:'pending',created:serverTimestamp()});
+  alert('Order placed. We will start it soon.');
+  go('orders');
+};
+
+if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js'));}
+</script>
+</body>
+</html>
