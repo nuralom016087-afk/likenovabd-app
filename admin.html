@@ -101,9 +101,9 @@ function startListeners(){
       const x=o.data;
       let btns='';
       if(x.status==='pending'){
-        btns='<button onclick="setOrder(\''+o.id+'\',\'processing\')">Processing</button><button class="red" onclick="refundOrder(\''+o.id+'\')">Cancel and Refund</button>';
+        btns='<button onclick="setOrder(\''+o.id+'\',\'processing\')">Processing</button><button class="red" onclick="refundOrder(\''+o.id+'\')">Cancel</button>';
       }else if(x.status==='processing'){
-        btns='<button onclick="setOrder(\''+o.id+'\',\'completed\')">Completed</button><button class="red" onclick="refundOrder(\''+o.id+'\')">Cancel and Refund</button>';
+        btns='<button onclick="setOrder(\''+o.id+'\',\'completed\')">Completed</button><button class="red" onclick="refundOrder(\''+o.id+'\')">Cancel</button>';
       }
       return '<div class="row"><b>'+x.pkg+'</b> - '+x.price+' BDT<br>FF UID: '+x.ffuid+'<br>'+x.email+'<br><span class="tag '+x.status+'">'+x.status+'</span><br>'+btns+'</div>';
     }).join('')||'<p class="note">No orders yet.</p>';
@@ -132,22 +132,39 @@ window.rejectTopup=async(id)=>{
   try{await updateDoc(doc(db,'topups',id),{status:'rejected'});}catch(e){alert('Failed: '+e.message);}
 };
 
+// Processing চাপলে শুধু স্ট্যাটাস বদলায়। Completed চাপলে ওয়ালেট থেকে দাম কাটে।
 window.setOrder=async(id,status)=>{
-  try{await updateDoc(doc(db,'orders',id),{status:status});}catch(e){alert('Failed: '+e.message);}
+  if(status==='completed'&&!confirm('Complete this order and deduct the price from the wallet?'))return;
+  try{
+    await runTransaction(db,async(tx)=>{
+      const oRef=doc(db,'orders',id);
+      const oSnap=await tx.get(oRef);
+      if(!oSnap.exists())throw new Error('Order not found');
+      const o=oSnap.data();
+      if(o.status!=='pending'&&o.status!=='processing')throw new Error('Order already finished');
+
+      if(status==='completed'){
+        const uRef=doc(db,'users',o.uid);
+        const uSnap=await tx.get(uRef);
+        const bal=(uSnap.data()||{}).balance||0;
+        const price=Number(o.price);
+        if(bal<price)throw new Error('Customer balance is not enough. Cancel this order.');
+        tx.update(uRef,{balance:bal-price});
+      }
+      tx.update(oRef,{status:status});
+    });
+  }catch(e){alert('Failed: '+e.message);}
 };
 
+// Cancel চাপলে শুধু অর্ডার বাতিল হয়, টাকা ফেরত দেয় না কারণ টাকা এখনো কাটা হয়নি।
 window.refundOrder=async(id)=>{
-  if(!confirm('Cancel this order and refund the balance?'))return;
+  if(!confirm('Cancel this order?'))return;
   try{
     await runTransaction(db,async(tx)=>{
       const oRef=doc(db,'orders',id);
       const oSnap=await tx.get(oRef);
       const o=oSnap.data();
-      if(!o||(o.status!=='pending'&&o.status!=='processing'))throw new Error('Cannot refund this order');
-      const uRef=doc(db,'users',o.uid);
-      const uSnap=await tx.get(uRef);
-      const bal=(uSnap.data()||{}).balance||0;
-      tx.update(uRef,{balance:bal+Number(o.price)});
+      if(!o||(o.status!=='pending'&&o.status!=='processing'))throw new Error('Cannot cancel this order');
       tx.update(oRef,{status:'cancelled'});
     });
   }catch(e){alert('Failed: '+e.message);}
