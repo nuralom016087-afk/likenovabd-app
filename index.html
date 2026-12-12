@@ -8,11 +8,6 @@
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="1796940023581.jpg">
 <link rel="apple-touch-icon" href="1796940023581.jpg">
-<script>
-window.addEventListener('error',function(e){alert('ERROR: '+(e.message||'script failed to load')+' '+(e.filename||''));});
-window.addEventListener('unhandledrejection',function(e){alert('PROMISE ERROR: '+(e.reason&&e.reason.message?e.reason.message:e.reason));});
-window.testClick=function(){alert('Button works. Now trying Google login...');if(window.loginGoogle){window.loginGoogle();}else{alert('PROBLEM: loginGoogle is missing. The main script did not load.');}};
-</script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:Arial,Helvetica,sans-serif}
 body{background:linear-gradient(180deg,#050b14,#0b1a2b);color:#e8f1f8;min-height:100vh;padding-bottom:90px}
@@ -50,7 +45,7 @@ nav div.on{color:#19c6ff;font-weight:bold}
   <img src="1796940023581.jpg" alt="LikeNovaBD">
   <h1 style="margin-bottom:8px">Like<span style="color:#19c6ff">Nova</span>BD</h1>
   <p style="margin-bottom:24px;color:#a9c4d8">Free Fire Likes, fast and affordable</p>
-  <button onclick="testClick()">Continue with Google</button>
+  <button onclick="loginGoogle()">Continue with Google</button>
 </div>
 
 <div id="app" style="display:none">
