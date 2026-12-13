@@ -38,6 +38,8 @@ nav div.on{color:#19c6ff;font-weight:bold}
 #login img{width:150px;height:150px;border-radius:50%;border:3px solid #19c6ff;box-shadow:0 0 25px rgba(25,198,255,.6);margin-bottom:18px}
 .note{font-size:13px;color:#8fb0c6;margin-top:8px}
 </style>
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<script>emailjs.init({publicKey:"FiFGNfF1j85vCQfRb"});</script>
 </head>
 <body>
 
@@ -204,6 +206,15 @@ window.placeOrder=async()=>{
   if(ffuid.length<6){alert('Enter a valid Free Fire UID.');return;}
   if(balance<chosen.price){alert('Not enough balance. Please add funds first.');go('wallet');return;}
   await addDoc(collection(db,'orders'),{uid:user.uid,email:user.email,pkg:chosen.name,price:chosen.price,ffuid:ffuid,status:'pending',created:serverTimestamp()});
+  try{
+    await emailjs.send('service_2e24ltk','template_mw99aun',{
+      package:chosen.name,
+      price:chosen.price,
+      ff_uid:ffuid,
+      user_email:user.email,
+      user_name:user.displayName||''
+    });
+  }catch(e){console.log('Email failed',e);}
   alert('Order placed. We will start it soon.');
   go('orders');
 };
