@@ -22,10 +22,14 @@ header{background:#ffffff;padding:10px 16px;display:flex;justify-content:space-b
 input,select{width:100%;padding:14px;border:1px solid #9fcbe3;background:#f4f8fc;color:#12263a;border-radius:12px;font-size:16px;margin-bottom:10px;outline:none}
 button{width:100%;padding:14px;border:none;border-radius:12px;background:linear-gradient(135deg,#0f8fc4,#19c6ff);color:#ffffff;font-size:16px;font-weight:bold;cursor:pointer;margin-bottom:8px}
 button.ghost{background:#ffffff;color:#0a6e99;border:2px solid #0f8fc4}
-.pkg{background:#f4f8fc;border-radius:14px;padding:14px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;border:2px solid #d6e6f2;cursor:pointer}
+.pkg{background:#f4f8fc;border-radius:14px;padding:14px;margin-bottom:10px;border:2px solid #d6e6f2;cursor:pointer}
 .pkg.active{border-color:#0f8fc4;background:#e3f4fc}
+.pkg .top{display:flex;justify-content:space-between;align-items:center}
 .pkg b{display:block;font-size:16px}.pkg small{color:#5a7a92}
 .price{font-weight:bold;color:#0a6e99;white-space:nowrap}
+.feat{list-style:none;margin-top:10px;padding-top:10px;border-top:1px solid #d6e6f2}
+.feat li{font-size:14px;color:#12263a;margin-bottom:6px;padding-left:22px;position:relative}
+.feat li:before{content:"\2713";position:absolute;left:0;color:#0b6b35;font-weight:bold}
 .row{background:#f4f8fc;border-radius:12px;padding:12px;margin-bottom:8px;font-size:14px;line-height:1.5;border:1px solid #d6e6f2}
 .tag{display:inline-block;padding:2px 10px;border-radius:10px;font-size:12px;font-weight:bold}
 .pending{background:#fff0c2;color:#8a6100}.processing{background:#d6ecff;color:#0a5a99}.completed,.approved{background:#d3f5e0;color:#0b6b35}.rejected,.cancelled{background:#ffdcdc;color:#a31f1f}
@@ -134,11 +138,16 @@ const auth=getAuth(app);
 const db=getFirestore(app);
 
 const PACKAGES=[
-  {name:"Single Pack (220 Likes)",price:8,desc:"220 Likes, once"},
-  {name:"Weekly Plan",price:42,desc:"7 days, 220 Likes/day"},
-  {name:"15 Days Plan",price:85,desc:"15 days, 220 Likes/day"},
-  {name:"Monthly Plan",price:180,desc:"30 days, 220 Likes/day"},
-  {name:"3 Months Plan",price:520,desc:"90 days, 220 Likes/day"}
+  {name:"Single Pack (220 Likes)",price:8,desc:"220 Likes, once",
+    feat:["220 likes, one time","Notify order results"]},
+  {name:"Weekly Plan",price:42,desc:"7 days, 220 Likes/day",
+    feat:["220 likes every day","7 days, 1,540 likes total","Daily report in your order","Notify auto like results"]},
+  {name:"15 Days Plan",price:85,desc:"15 days, 220 Likes/day",
+    feat:["220 likes every day","15 days, 3,300 likes total","Daily report in your order","Notify auto like results"]},
+  {name:"Monthly Plan",price:180,desc:"30 days, 220 Likes/day",
+    feat:["220 likes every day","30 days, 6,600 likes total","Daily report in your order","Notify auto like results"]},
+  {name:"3 Months Plan",price:520,desc:"90 days, 220 Likes/day",
+    feat:["220 likes every day","90 days, 19,800 likes total","Daily report in your order","Notify auto like results"]}
 ];
 let chosen=null,user=null,balance=0;
 
@@ -155,7 +164,8 @@ window.go=(p)=>{
 const box=document.getElementById('pkgs');
 PACKAGES.forEach((p,i)=>{
   const d=document.createElement('div');d.className='pkg';
-  d.innerHTML='<div><b>'+p.name+'</b><small>'+p.desc+'</small></div><div class="price">'+p.price+' BDT</div>';
+  d.innerHTML='<div class="top"><div><b>'+p.name+'</b><small>'+p.desc+'</small></div><div class="price">'+p.price+' BDT</div></div>'
+    +'<ul class="feat">'+p.feat.map(f=>'<li>'+f+'</li>').join('')+'</ul>';
   d.onclick=()=>{document.querySelectorAll('#pkgs .pkg').forEach(x=>x.classList.remove('active'));d.classList.add('active');chosen=p;};
   box.appendChild(d);
 });
