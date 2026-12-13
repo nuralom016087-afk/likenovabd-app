@@ -4,39 +4,39 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>LikeNovaBD - Free Fire Likes</title>
-<meta name="theme-color" content="#0b1a2b">
+<meta name="theme-color" content="#ffffff">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="1796940023581.jpg">
 <link rel="apple-touch-icon" href="1796940023581.jpg">
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:Arial,Helvetica,sans-serif}
-body{background:linear-gradient(180deg,#050b14,#0b1a2b);color:#e8f1f8;min-height:100vh;padding-bottom:90px}
-header{background:rgba(255,255,255,.06);padding:10px 16px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid rgba(25,198,255,.25);position:sticky;top:0;z-index:10}
+body{background:#f4f8fc;color:#12263a;min-height:100vh;padding-bottom:120px}
+header{background:#ffffff;padding:10px 16px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #d6e6f2;position:sticky;top:0;z-index:10}
 .brand{display:flex;align-items:center;gap:10px}
-.brand img{width:42px;height:42px;border-radius:50%;object-fit:cover;border:2px solid #19c6ff}
-.logo{font-size:20px;font-weight:bold}.logo span{color:#19c6ff}
-.wallet{background:rgba(25,198,255,.15);color:#19c6ff;padding:8px 14px;border-radius:20px;font-size:14px;font-weight:bold;border:1px solid rgba(25,198,255,.4)}
-.card{margin:16px;padding:18px;border-radius:18px;background:rgba(255,255,255,.07);border:1px solid rgba(25,198,255,.25)}
-.card h2{color:#19c6ff;font-size:18px;margin-bottom:12px}
-.big{font-size:34px;font-weight:bold;color:#fff;margin:6px 0 14px}
-input,select{width:100%;padding:14px;border:1px solid rgba(25,198,255,.35);background:#0e2236;color:#fff;border-radius:12px;font-size:16px;margin-bottom:10px;outline:none}
-button{width:100%;padding:14px;border:none;border-radius:12px;background:linear-gradient(135deg,#0f8fc4,#19c6ff);color:#04121f;font-size:16px;font-weight:bold;cursor:pointer;margin-bottom:8px}
-button.ghost{background:transparent;color:#19c6ff;border:1px solid #19c6ff}
-.pkg{background:rgba(255,255,255,.07);border-radius:14px;padding:14px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;border:2px solid transparent;cursor:pointer}
-.pkg.active{border-color:#19c6ff;background:rgba(25,198,255,.14)}
-.pkg b{display:block;font-size:16px}.pkg small{color:#a9c4d8}
-.price{font-weight:bold;color:#19c6ff;white-space:nowrap}
-.row{background:rgba(255,255,255,.06);border-radius:12px;padding:12px;margin-bottom:8px;font-size:14px;line-height:1.5}
+.brand img{width:42px;height:42px;border-radius:50%;object-fit:cover;border:2px solid #0f8fc4}
+.logo{font-size:20px;font-weight:bold;color:#12263a}.logo span{color:#0f8fc4}
+.wallet{background:#e3f4fc;color:#0a6e99;padding:8px 14px;border-radius:20px;font-size:14px;font-weight:bold;border:1px solid #8fd3f0}
+.card{margin:16px;padding:18px;border-radius:18px;background:#ffffff;border:1px solid #d6e6f2;box-shadow:0 2px 8px rgba(15,143,196,.08)}
+.card h2{color:#0a6e99;font-size:18px;margin-bottom:12px}
+.big{font-size:34px;font-weight:bold;color:#12263a;margin:6px 0 14px}
+input,select{width:100%;padding:14px;border:1px solid #9fcbe3;background:#f4f8fc;color:#12263a;border-radius:12px;font-size:16px;margin-bottom:10px;outline:none}
+button{width:100%;padding:14px;border:none;border-radius:12px;background:linear-gradient(135deg,#0f8fc4,#19c6ff);color:#ffffff;font-size:16px;font-weight:bold;cursor:pointer;margin-bottom:8px}
+button.ghost{background:#ffffff;color:#0a6e99;border:2px solid #0f8fc4}
+.pkg{background:#f4f8fc;border-radius:14px;padding:14px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;border:2px solid #d6e6f2;cursor:pointer}
+.pkg.active{border-color:#0f8fc4;background:#e3f4fc}
+.pkg b{display:block;font-size:16px}.pkg small{color:#5a7a92}
+.price{font-weight:bold;color:#0a6e99;white-space:nowrap}
+.row{background:#f4f8fc;border-radius:12px;padding:12px;margin-bottom:8px;font-size:14px;line-height:1.5;border:1px solid #d6e6f2}
 .tag{display:inline-block;padding:2px 10px;border-radius:10px;font-size:12px;font-weight:bold}
-.pending{background:#5c4a00;color:#ffd24d}.processing{background:#0d3b66;color:#6cc4ff}.completed,.approved{background:#0b4a2a;color:#5be38f}.rejected,.cancelled{background:#5c1414;color:#ff7a7a}
-nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:#08121f;border-top:1px solid rgba(25,198,255,.3);z-index:20}
-nav div{flex:1;text-align:center;padding:12px 4px;font-size:12px;color:#8fb0c6;cursor:pointer}
-nav div.on{color:#19c6ff;font-weight:bold}
+.pending{background:#fff0c2;color:#8a6100}.processing{background:#d6ecff;color:#0a5a99}.completed,.approved{background:#d3f5e0;color:#0b6b35}.rejected,.cancelled{background:#ffdcdc;color:#a31f1f}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;gap:6px;padding:8px 8px 12px;background:#ffffff;border-top:1px solid #d6e6f2;box-shadow:0 -2px 10px rgba(15,143,196,.12);z-index:20}
+nav div{flex:1;text-align:center;padding:16px 2px;font-size:15px;font-weight:bold;color:#0a6e99;background:#e3f4fc;border:1px solid #8fd3f0;border-radius:16px;cursor:pointer}
+nav div.on{color:#ffffff;background:linear-gradient(135deg,#0f8fc4,#19c6ff);border-color:#0f8fc4}
 .page{display:none}.page.show{display:block}
-.num{background:rgba(25,198,255,.18);padding:6px 10px;border-radius:8px;font-weight:bold;letter-spacing:1px}
+.num{background:#e3f4fc;color:#0a6e99;padding:6px 10px;border-radius:8px;font-weight:bold;letter-spacing:1px}
 #login{text-align:center;padding:50px 20px}
-#login img{width:150px;height:150px;border-radius:50%;border:3px solid #19c6ff;box-shadow:0 0 25px rgba(25,198,255,.6);margin-bottom:18px}
-.note{font-size:13px;color:#8fb0c6;margin-top:8px}
+#login img{width:150px;height:150px;border-radius:50%;border:3px solid #0f8fc4;box-shadow:0 0 25px rgba(15,143,196,.35);margin-bottom:18px}
+.note{font-size:13px;color:#5a7a92;margin-top:8px}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
 <script>emailjs.init({publicKey:"FiFGNfF1j85vCQfRb"});</script>
@@ -45,8 +45,8 @@ nav div.on{color:#19c6ff;font-weight:bold}
 
 <div id="login">
   <img src="1796940023581.jpg" alt="LikeNovaBD">
-  <h1 style="margin-bottom:8px">Like<span style="color:#19c6ff">Nova</span>BD</h1>
-  <p style="margin-bottom:24px;color:#a9c4d8">Free Fire Likes, fast and affordable</p>
+  <h1 style="margin-bottom:8px">Like<span style="color:#0f8fc4">Nova</span>BD</h1>
+  <p style="margin-bottom:24px;color:#5a7a92">Free Fire Likes, fast and affordable</p>
   <button onclick="loginGoogle()">Continue with Google</button>
 </div>
 
