@@ -1,6 +1,39 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<script>
+/* Messenger / Facebook in-app browser -> open in Chrome */
+(function(){
+  var ua=navigator.userAgent||'';
+  if(!/FBAN|FBAV|FB_IAB|FBIOS|Messenger/i.test(ua))return;
+  var url=location.href;
+  var isAndroid=/Android/i.test(ua);
+  var isIOS=/iPhone|iPad|iPod/i.test(ua);
+  function openChrome(){
+    if(isAndroid){
+      var clean=url.replace(/^https?:\/\//,'');
+      var scheme=location.protocol.replace(':','');
+      location.href='intent://'+clean+'#Intent;scheme='+scheme+';package=com.android.chrome;end';
+    }else if(isIOS){
+      location.href=url.replace(/^http/,'googlechrome');
+    }
+  }
+  openChrome();
+  document.addEventListener('DOMContentLoaded',function(){
+    var b=document.createElement('div');
+    b.style.cssText='position:fixed;top:0;left:0;right:0;z-index:99999;background:#fff3cd;color:#5c4400;padding:12px 14px;font:14px/1.5 Arial,sans-serif;border-bottom:2px solid #e0b100;text-align:center';
+    b.innerHTML='Google login এই ব্রাউজারে কাজ করে না। Chrome বা Safari-তে খুলুন।<br>'
+      +'<button id="__oc" style="margin:8px 4px 0;padding:8px 14px;border:0;border-radius:8px;background:#0f8fc4;color:#fff;font-weight:bold;width:auto">Chrome-এ খুলুন</button>'
+      +'<button id="__cp" style="margin:8px 4px 0;padding:8px 14px;border:0;border-radius:8px;background:#fff;color:#0a6e99;border:1px solid #0f8fc4;font-weight:bold;width:auto">লিঙ্ক কপি করুন</button>';
+    document.body.appendChild(b);
+    document.getElementById('__oc').onclick=openChrome;
+    document.getElementById('__cp').onclick=function(){
+      try{navigator.clipboard.writeText(url).then(function(){alert('লিঙ্ক কপি হয়েছে। এখন ব্রাউজারে পেস্ট করুন।');});}
+      catch(e){prompt('লিঙ্কটি কপি করুন',url);}
+    };
+  });
+})();
+</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>LikeNovaBD - Free Fire Likes</title>
@@ -120,7 +153,7 @@ nav div.on{color:#ffffff;background:linear-gradient(135deg,#0f8fc4,#19c6ff);bord
 
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import {getAuth,GoogleAuthProvider,signInWithPopup,onAuthStateChanged,signOut} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import {getAuth,GoogleAuthProvider,signInWithPopup,signInWithRedirect,onAuthStateChanged,signOut} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 import {getFirestore,doc,getDoc,setDoc,addDoc,collection,query,where,onSnapshot,serverTimestamp,runTransaction} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 const firebaseConfig={
@@ -151,7 +184,19 @@ const PACKAGES=[
 ];
 let chosen=null,user=null,balance=0;
 
-window.loginGoogle=()=>signInWithPopup(auth,new GoogleAuthProvider()).catch(e=>alert(e.code+": "+e.message));
+window.loginGoogle=async()=>{
+  const provider=new GoogleAuthProvider();
+  try{
+    await signInWithPopup(auth,provider);
+  }catch(e){
+    const fallback=['auth/popup-blocked','auth/operation-not-supported-in-this-environment','auth/cancelled-popup-request'];
+    if(fallback.includes(e.code)){
+      signInWithRedirect(auth,provider);
+    }else if(e.code!=='auth/popup-closed-by-user'){
+      alert(e.code+": "+e.message);
+    }
+  }
+};
 
 window.logout=()=>signOut(auth);
 window.go=(p)=>{
