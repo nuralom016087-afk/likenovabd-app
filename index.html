@@ -138,15 +138,15 @@ const auth=getAuth(app);
 const db=getFirestore(app);
 
 const PACKAGES=[
-  {name:"Single Pack (220 Likes)",price:8,desc:"220 Likes, once",
+  {name:"Single Pack (220 Likes)",price:4,desc:"220 Likes, once",
     feat:["220 likes, one time","Notify order results"]},
-  {name:"Weekly Plan",price:42,desc:"7 days, 220 Likes/day",
+  {name:"Weekly Plan",price:30,desc:"7 days, 220 Likes/day",
     feat:["220 likes every day","7 days, 1,540 likes total","Daily report in your order","Notify auto like results"]},
-  {name:"15 Days Plan",price:85,desc:"15 days, 220 Likes/day",
+  {name:"15 Days Plan",price:65,desc:"15 days, 220 Likes/day",
     feat:["220 likes every day","15 days, 3,300 likes total","Daily report in your order","Notify auto like results"]},
-  {name:"Monthly Plan",price:180,desc:"30 days, 220 Likes/day",
+  {name:"Monthly Plan",price:130,desc:"30 days, 220 Likes/day",
     feat:["220 likes every day","30 days, 6,600 likes total","Daily report in your order","Notify auto like results"]},
-  {name:"3 Months Plan",price:520,desc:"90 days, 220 Likes/day",
+  {name:"3 Months Plan",price:370,desc:"90 days, 220 Likes/day",
     feat:["220 likes every day","90 days, 19,800 likes total","Daily report in your order","Notify auto like results"]}
 ];
 let chosen=null,user=null,balance=0;
