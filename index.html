@@ -74,6 +74,12 @@ nav div.on{color:#ffffff;background:linear-gradient(135deg,#0f8fc4,#19c6ff);bord
 #login{text-align:center;padding:50px 20px}
 #login img{width:150px;height:150px;border-radius:50%;border:3px solid #0f8fc4;box-shadow:0 0 25px rgba(15,143,196,.35);margin-bottom:18px}
 .note{font-size:13px;color:#5a7a92;margin-top:8px}
+.bar{height:8px;background:#d6e6f2;border-radius:6px;overflow:hidden;margin:8px 0}
+.bar i{display:block;height:100%;background:linear-gradient(135deg,#0f8fc4,#19c6ff)}
+.kv{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid #d6e6f2;font-size:14px}
+.kv b{text-align:right}
+.logt{width:100%;border-collapse:collapse;font-size:14px}
+.logt td,.logt th{padding:8px 4px;border-bottom:1px solid #d6e6f2;text-align:left}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
 <script>emailjs.init({publicKey:"FiFGNfF1j85vCQfRb"});</script>
@@ -114,6 +120,7 @@ nav div.on{color:#ffffff;background:linear-gradient(135deg,#0f8fc4,#19c6ff);bord
     <div class="card">
       <h2>Order Likes</h2>
       <div id="pkgs"></div>
+      <select id="srv"><option>BD</option><option>IND</option><option>SG</option><option>ID</option></select>
       <input id="uid" type="number" placeholder="Free Fire UID">
       <button onclick="placeOrder()">Place Order</button>
       <p class="note">The price is taken from your wallet balance.</p>
@@ -122,6 +129,10 @@ nav div.on{color:#ffffff;background:linear-gradient(135deg,#0f8fc4,#19c6ff);bord
 
   <div class="page" id="p-orders">
     <div class="card"><h2>My Orders</h2><div id="orderList"></div></div>
+  </div>
+
+  <div class="page" id="p-detail">
+    <div class="card"><button class="ghost" onclick="go('orders')">&larr; All orders</button><div id="detailBox"></div></div>
   </div>
 
   <div class="page" id="p-wallet">
@@ -177,15 +188,15 @@ const auth=getAuth(app);
 const db=getFirestore(app);
 
 const PACKAGES=[
-  {name:"Single Pack (220 Likes)",price:4,desc:"220 Likes, once",
+  {name:"Single Pack (220 Likes)",price:4,days:1,desc:"220 Likes, once",
     feat:["220 likes, one time","Notify order results"]},
-  {name:"Weekly Plan",price:30,desc:"7 days, 220 Likes/day",
+  {name:"Weekly Plan",price:30,days:7,desc:"7 days, 220 Likes/day",
     feat:["220 likes every day","7 days, 1,540 likes total","Daily report in your order","Notify auto like results"]},
-  {name:"15 Days Plan",price:65,desc:"15 days, 220 Likes/day",
+  {name:"15 Days Plan",price:65,days:15,desc:"15 days, 220 Likes/day",
     feat:["220 likes every day","15 days, 3,300 likes total","Daily report in your order","Notify auto like results"]},
-  {name:"Monthly Plan",price:130,desc:"30 days, 220 Likes/day",
+  {name:"Monthly Plan",price:130,days:30,desc:"30 days, 220 Likes/day",
     feat:["220 likes every day","30 days, 6,600 likes total","Daily report in your order","Notify auto like results"]},
-  {name:"3 Months Plan",price:370,desc:"90 days, 220 Likes/day",
+  {name:"3 Months Plan",price:370,days:90,desc:"90 days, 220 Likes/day",
     feat:["220 likes every day","90 days, 19,800 likes total","Daily report in your order","Notify auto like results"]}
 ];
 let chosen=null,user=null,balance=0;
@@ -241,7 +252,33 @@ window.go=(p)=>{
   document.querySelectorAll('.page').forEach(x=>x.classList.remove('show'));
   document.getElementById('p-'+p).classList.add('show');
   document.querySelectorAll('nav div').forEach(x=>x.classList.toggle('on',x.dataset.p===p));
+  if(p!=='detail')window.openIdx=null;
   window.scrollTo(0,0);
+};
+
+function fmt(ms){return new Date(ms).toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'});}
+function fmtT(ms){return new Date(ms).toLocaleString('en-GB',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'});}
+window.showOrder=(i,quiet)=>{
+  const o=(window.ORD||[])[i];if(!o)return;
+  if(!quiet)go('detail');
+  window.openIdx=i;
+  const days=o.days||1,logs=o.logs||[],total=o.total||0;
+  let passed=0,dur='Not started yet';
+  if(o.start){
+    passed=Math.min(days,Math.max(0,Math.floor((Date.now()-o.start)/86400000)+1));
+    dur=days+' days ('+fmt(o.start)+' → '+fmt(o.end)+')';
+  }
+  const pct=Math.round(passed/days*100);
+  const kv=(k,v)=>'<div class="kv"><span>'+k+'</span><b>'+v+'</b></div>';
+  const ord=o.created?fmtT(o.created.seconds*1000):'';
+  document.getElementById('detailBox').innerHTML=
+    '<h2 style="margin-top:12px">'+o.pkg+'</h2><span class="tag '+o.status+'">'+o.status+'</span>'
+    +'<div class="note" style="margin-top:10px">Day '+passed+'/'+days+'</div><div class="bar"><i style="width:'+pct+'%"></i></div>'
+    +kv('Player UID',o.ffuid)+kv('Nickname',o.nick||'-')+kv('Server',o.server||'-')
+    +kv('Likes delivered',total)+kv('Daily likes',o.daily||220)+kv('Duration',dur)
+    +kv('Days left',o.start?Math.max(0,days-passed):days)+kv('Price',o.price+' BDT')+kv('Ordered',ord)
+    +'<h2 style="margin-top:16px">Daily report</h2>'
+    +(logs.length?'<table class="logt"><tr><th>Date</th><th>Likes</th><th>Total</th></tr>'+logs.slice().reverse().map(l=>'<tr><td>'+fmtT(l.t)+'</td><td><b>+'+l.likes+'</b></td><td>'+l.total+'</td></tr>').join('')+'</table>':'<p class="note">No likes sent yet.</p>');
 };
 
 const box=document.getElementById('pkgs');
@@ -272,7 +309,9 @@ onAuthStateChanged(auth,async(u)=>{
 
   onSnapshot(query(collection(db,'orders'),where('uid','==',u.uid)),(qs)=>{
     const items=qs.docs.map(d=>d.data()).sort((a,b)=>(b.created?.seconds||0)-(a.created?.seconds||0));
-    const html=items.map(o=>'<div class="row"><b>'+o.pkg+'</b> - '+o.price+' BDT<br>UID: '+o.ffuid+'<br><span class="tag '+o.status+'">'+o.status+'</span></div>').join('')||'<p class="note">No orders yet.</p>';
+    window.ORD=items;
+    const html=items.map((o,i)=>'<div class="row" style="cursor:pointer" onclick="showOrder('+i+')"><b>'+o.pkg+'</b> - '+o.price+' BDT<br>UID: '+o.ffuid+'<br><span class="tag '+o.status+'">'+o.status+'</span> <span class="note">Details &rsaquo;</span></div>').join('')||'<p class="note">No orders yet.</p>';
+    if(window.openIdx!=null)showOrder(window.openIdx,true);
     document.getElementById('orderList').innerHTML=html;
     document.getElementById('recent').innerHTML=items.slice(0,3).map(o=>'<div class="row"><b>'+o.pkg+'</b> <span class="tag '+o.status+'">'+o.status+'</span></div>').join('')||'<p class="note">No orders yet.</p>';
   });
@@ -307,7 +346,7 @@ window.placeOrder=async()=>{
   if(!chosen){alert('Please select a package.');return;}
   if(ffuid.length<6){alert('Enter a valid Free Fire UID.');return;}
   if(balance<chosen.price){alert('Not enough balance. Please add funds first.');go('wallet');return;}
-  await addDoc(collection(db,'orders'),{uid:user.uid,email:user.email,pkg:chosen.name,price:chosen.price,ffuid:ffuid,status:'pending',created:serverTimestamp()});
+  await addDoc(collection(db,'orders'),{uid:user.uid,email:user.email,pkg:chosen.name,price:chosen.price,ffuid:ffuid,server:document.getElementById('srv').value,days:chosen.days,daily:220,total:0,logs:[],status:'pending',created:serverTimestamp()});
   try{
     await emailjs.send('service_2e24ltk','template_mw99aun',{
       package:chosen.name,
