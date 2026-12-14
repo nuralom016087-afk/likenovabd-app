@@ -85,6 +85,12 @@ nav div.on{color:#ffffff;background:linear-gradient(135deg,#0f8fc4,#19c6ff);bord
   <h1 style="margin-bottom:8px">Like<span style="color:#0f8fc4">Nova</span>BD</h1>
   <p style="margin-bottom:24px;color:#5a7a92">Free Fire Likes, fast and affordable</p>
   <button onclick="loginGoogle()">Continue with Google</button>
+  <p class="note" style="margin:14px 0">অথবা ইমেল দিয়ে লগইন করুন</p>
+  <input id="em" type="email" placeholder="Email">
+  <input id="pw" type="password" placeholder="Password (কমপক্ষে ৬ অক্ষর)">
+  <button onclick="emailLogin()">Login</button>
+  <button class="ghost" onclick="emailSignup()">নতুন অ্যাকাউন্ট খুলুন (Sign up)</button>
+  <p class="note" style="cursor:pointer;text-decoration:underline" onclick="resetPw()">পাসওয়ার্ড ভুলে গেছেন?</p>
 </div>
 
 <div id="app" style="display:none">
@@ -153,7 +159,7 @@ nav div.on{color:#ffffff;background:linear-gradient(135deg,#0f8fc4,#19c6ff);bord
 
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import {getAuth,GoogleAuthProvider,signInWithPopup,signInWithRedirect,onAuthStateChanged,signOut} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import {getAuth,GoogleAuthProvider,signInWithPopup,signInWithRedirect,onAuthStateChanged,signOut,createUserWithEmailAndPassword,signInWithEmailAndPassword,sendPasswordResetEmail} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 import {getFirestore,doc,getDoc,setDoc,addDoc,collection,query,where,onSnapshot,serverTimestamp,runTransaction} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 const firebaseConfig={
@@ -196,6 +202,38 @@ window.loginGoogle=async()=>{
       alert(e.code+": "+e.message);
     }
   }
+};
+
+function authMsg(e){
+  const m={
+    'auth/invalid-email':'ইমেল ঠিক নেই।',
+    'auth/missing-password':'পাসওয়ার্ড দিন।',
+    'auth/weak-password':'পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের হতে হবে।',
+    'auth/email-already-in-use':'এই ইমেল দিয়ে আগেই অ্যাকাউন্ট আছে। Login করুন।',
+    'auth/invalid-credential':'ইমেল বা পাসওয়ার্ড ভুল।',
+    'auth/user-not-found':'এই ইমেলে অ্যাকাউন্ট নেই।',
+    'auth/wrong-password':'পাসওয়ার্ড ভুল।',
+    'auth/too-many-requests':'অনেকবার চেষ্টা হয়েছে। একটু পরে আবার চেষ্টা করুন।',
+    'auth/network-request-failed':'ইন্টারনেট সমস্যা।'
+  };
+  return m[e.code]||(e.code+': '+e.message);
+}
+window.emailSignup=async()=>{
+  const em=document.getElementById('em').value.trim();
+  const pw=document.getElementById('pw').value;
+  if(!em||!pw){alert('ইমেল আর পাসওয়ার্ড দিন।');return;}
+  try{await createUserWithEmailAndPassword(auth,em,pw);}catch(e){alert(authMsg(e));}
+};
+window.emailLogin=async()=>{
+  const em=document.getElementById('em').value.trim();
+  const pw=document.getElementById('pw').value;
+  if(!em||!pw){alert('ইমেল আর পাসওয়ার্ড দিন।');return;}
+  try{await signInWithEmailAndPassword(auth,em,pw);}catch(e){alert(authMsg(e));}
+};
+window.resetPw=async()=>{
+  const em=document.getElementById('em').value.trim();
+  if(!em){alert('উপরের ঘরে আগে ইমেল লিখুন।');return;}
+  try{await sendPasswordResetEmail(auth,em);alert('পাসওয়ার্ড রিসেটের লিঙ্ক ইমেলে পাঠানো হয়েছে।');}catch(e){alert(authMsg(e));}
 };
 
 window.logout=()=>signOut(auth);
