@@ -63,7 +63,7 @@ button.ghost{background:transparent;color:#19c6ff;border:1px solid #19c6ff}
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import {getAuth,GoogleAuthProvider,signInWithPopup,onAuthStateChanged} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import {getFirestore,doc,collection,query,onSnapshot,runTransaction,updateDoc} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import {getFirestore,doc,collection,query,onSnapshot,runTransaction,updateDoc,Timestamp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 const firebaseConfig={
   apiKey:"AIzaSyBQMxPwrpXhnKmWKCqm_DO8Wbnnu2wgWsY",
@@ -90,6 +90,12 @@ onAuthStateChanged(auth,(u)=>{
 });
 
 function sortNew(a,b){return (b.data.created?.seconds||0)-(a.data.created?.seconds||0);}
+
+// তারিখ সুন্দর করে দেখানোর ফাংশন
+function fmtDate(ts){
+  if(!ts||!ts.toDate)return '-';
+  return ts.toDate().toLocaleString('en-GB',{day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'});
+}
 
 let allUsers=[];
 function renderCustomers(){
@@ -130,7 +136,8 @@ function startListeners(){
       }else if(x.status==='processing'){
         btns='<button onclick="setOrder(\''+o.id+'\',\'completed\')">Completed</button><button class="red" onclick="refundOrder(\''+o.id+'\')">Cancel</button>';
       }
-      return '<div class="row"><b>'+x.pkg+'</b> - '+x.price+' BDT<br>FF UID: '+x.ffuid+'<br>'+x.email+'<br><span class="tag '+x.status+'">'+x.status+'</span><br>'+btns+'</div>';
+      const dates=x.startedAt?'<br>Start: '+fmtDate(x.startedAt)+'<br>End: '+fmtDate(x.endsAt):'';
+      return '<div class="row"><b>'+x.pkg+'</b> - '+x.price+' BDT<br>FF UID: '+x.ffuid+'<br>'+x.email+'<br><span class="tag '+x.status+'">'+x.status+'</span>'+dates+'<br>'+btns+'</div>';
     }).join('')||'<p class="note">No orders yet.</p>';
   });
 }
@@ -157,7 +164,7 @@ window.rejectTopup=async(id)=>{
   try{await updateDoc(doc(db,'topups',id),{status:'rejected'});}catch(e){alert('Failed: '+e.message);}
 };
 
-// Processing চাপলে শুধু স্ট্যাটাস বদলায়। Completed চাপলে ওয়ালেট থেকে দাম কাটে।
+// Processing চাপলে শুধু স্ট্যাটাস বদলায়। Completed চাপলে ওয়ালেট থেকে দাম কাটে এবং শুরু ও শেষ তারিখ সেভ হয়।
 window.setOrder=async(id,status)=>{
   if(status==='completed'&&!confirm('Complete this order and deduct the price from the wallet?'))return;
   try{
@@ -168,6 +175,8 @@ window.setOrder=async(id,status)=>{
       const o=oSnap.data();
       if(o.status!=='pending'&&o.status!=='processing')throw new Error('Order already finished');
 
+      const upd={status:status};
+
       if(status==='completed'){
         const uRef=doc(db,'users',o.uid);
         const uSnap=await tx.get(uRef);
@@ -175,8 +184,15 @@ window.setOrder=async(id,status)=>{
         const price=Number(o.price);
         if(bal<price)throw new Error('Customer balance is not enough. Cancel this order.');
         tx.update(uRef,{balance:bal-price});
+
+        // শুরু ও শেষ তারিখ (৭ দিনের প্ল্যান)
+        const start=new Date();
+        const end=new Date(start.getTime()+7*24*60*60*1000);
+        upd.startedAt=Timestamp.fromDate(start);
+        upd.endsAt=Timestamp.fromDate(end);
       }
-      tx.update(oRef,{status:status});
+
+      tx.update(oRef,upd);
     });
   }catch(e){alert('Failed: '+e.message);}
 };
