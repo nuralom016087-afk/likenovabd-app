@@ -63,7 +63,7 @@ button.ghost{background:transparent;color:#19c6ff;border:1px solid #19c6ff}
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import {getAuth,GoogleAuthProvider,signInWithPopup,onAuthStateChanged} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import {getFirestore,doc,collection,query,onSnapshot,runTransaction,updateDoc,Timestamp,arrayUnion,increment} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import {getFirestore,doc,collection,query,where,getDocs,onSnapshot,runTransaction,updateDoc,Timestamp,arrayUnion,increment} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 const firebaseConfig={
   apiKey:"AIzaSyBQMxPwrpXhnKmWKCqm_DO8Wbnnu2wgWsY",
@@ -149,6 +149,14 @@ function startListeners(){
 window.approveTopup=async(id)=>{
   if(!confirm('Approve this payment and add balance?'))return;
   try{
+    // একই TrxID আগে approved হয়েছে কি না চেক
+    const cur=await getDocs(query(collection(db,'topups'),where('status','==','approved')));
+    const thisTrx=(await getDocs(query(collection(db,'topups')))).docs.find(d=>d.id===id);
+    const trxVal=thisTrx?(thisTrx.data().trx||'').toUpperCase():'';
+    if(trxVal&&cur.docs.some(d=>(d.data().trx||'').toUpperCase()===trxVal)){
+      alert('এই TrxID আগেই approved হয়েছে। Reject করুন।');
+      return;
+    }
     await runTransaction(db,async(tx)=>{
       const tRef=doc(db,'topups',id);
       const tSnap=await tx.get(tRef);
