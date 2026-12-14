@@ -206,6 +206,15 @@ window.sendTopup=async()=>{
   if(!(amt>0)){alert('Enter the amount.');return;}
   if(trx.length<6){alert('Enter a valid TrxID.');return;}
   await addDoc(collection(db,'topups'),{uid:user.uid,email:user.email,amount:amt,trx:trx,status:'pending',created:serverTimestamp()});
+  try{
+    await emailjs.send('service_2e24ltk','template_mw99aun',{
+      package:'ADD FUNDS',
+      price:amt,
+      ff_uid:'TrxID: '+trx,
+      user_email:user.email,
+      user_name:user.displayName||''
+    });
+  }catch(e){console.log('Email failed',e);}
   document.getElementById('tAmt').value='';document.getElementById('tTrx').value='';
   alert('Payment submitted. It will be approved after verification.');
 };
