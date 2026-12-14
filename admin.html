@@ -136,7 +136,7 @@ function startListeners(){
       }else if(x.status==='processing'){
         btns='<button onclick="setOrder(\''+o.id+'\',\'completed\')">Completed</button><button class="red" onclick="refundOrder(\''+o.id+'\')">Cancel</button>';
       }
-      const dates=x.startedAt?'<br>Start: '+fmtDate(x.startedAt)+'<br>End: '+fmtDate(x.endsAt):'';
+      const dates=x.start?'<br>Start: '+new Date(x.start).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})+'<br>End: '+new Date(x.end).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}):'';
       return '<div class="row"><b>'+x.pkg+'</b> - '+x.price+' BDT<br>FF UID: '+x.ffuid+'<br>'+x.email+'<br><span class="tag '+x.status+'">'+x.status+'</span>'+dates+'<br>'+btns+'</div>';
     }).join('')||'<p class="note">No orders yet.</p>';
   });
@@ -186,10 +186,9 @@ window.setOrder=async(id,status)=>{
         tx.update(uRef,{balance:bal-price});
 
         // শুরু ও শেষ তারিখ (৭ দিনের প্ল্যান)
-        const start=new Date();
-        const end=new Date(start.getTime()+7*24*60*60*1000);
-        upd.startedAt=Timestamp.fromDate(start);
-        upd.endsAt=Timestamp.fromDate(end);
+        const startMs=Date.now();
+        upd.start=startMs;
+        upd.end=startMs+(Number(o.days)||1)*86400000;
       }
 
       tx.update(oRef,upd);
