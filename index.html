@@ -171,7 +171,7 @@ nav div.on{color:#ffffff;background:linear-gradient(135deg,#0f8fc4,#19c6ff);bord
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import {getAuth,GoogleAuthProvider,signInWithPopup,signInWithRedirect,onAuthStateChanged,signOut,createUserWithEmailAndPassword,signInWithEmailAndPassword,sendPasswordResetEmail} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import {getFirestore,doc,getDoc,setDoc,addDoc,collection,query,where,onSnapshot,serverTimestamp,runTransaction} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import {getFirestore,doc,getDoc,setDoc,addDoc,collection,query,where,getDocs,limit,onSnapshot,serverTimestamp,runTransaction} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 const firebaseConfig={
   apiKey:"AIzaSyBQMxPwrpXhnKmWKCqm_DO8Wbnnu2wgWsY",
@@ -324,9 +324,16 @@ onAuthStateChanged(auth,async(u)=>{
 
 window.sendTopup=async()=>{
   const amt=Number(document.getElementById('tAmt').value);
-  const trx=document.getElementById('tTrx').value.trim();
+  const trx=document.getElementById('tTrx').value.trim().toUpperCase();
   if(!(amt>0)){alert('Enter the amount.');return;}
-  if(trx.length<6){alert('Enter a valid TrxID.');return;}
+  if(!/^[A-Z0-9]{10}$/.test(trx)){alert('TrxID ঠিক নেই। bKash TrxID সাধারণত ডাই বড় হাতের অক্ষর আর সংখ্যা মিলিয়ে ১০ অক্ষরের হয়, যেমন ০০০০০০০০০০ নয়, কিন্তু দশ অক্ষরের। আবার দেখে লিখুন।');return;}
+
+  // এই TrxID আগে ব্যবহার হয়েছে কি না চেক
+  try{
+    const dup=await getDocs(query(collection(db,'topups'),where('trx','==',trx),limit(1)));
+    if(!dup.empty){alert('এই TrxID আগেই জমা দেওয়া হয়েছে। নতুন TrxID দিন।');return;}
+  }catch(e){console.log('Dup check failed',e);}
+
   await addDoc(collection(db,'topups'),{uid:user.uid,email:user.email,amount:amt,trx:trx,status:'pending',created:serverTimestamp()});
   try{
     await emailjs.send('service_2e24ltk','template_mw99aun',{
