@@ -21,6 +21,9 @@ button.ghost{background:transparent;color:#19c6ff;border:1px solid #19c6ff}
 .bal{float:right;background:rgba(25,198,255,.18);color:#19c6ff;padding:4px 12px;border-radius:10px;font-weight:bold}
 #custSearch{width:100%;padding:12px;border:1px solid rgba(25,198,255,.35);background:#0e2236;color:#fff;border-radius:12px;font-size:15px;margin-bottom:12px;outline:none}
 #login,#denied{text-align:center;padding:60px 20px}
+.tabs{display:flex;gap:6px;margin-bottom:12px}
+.tabs button{flex:1;margin:0;padding:12px 4px;background:transparent;color:#19c6ff;border:1px solid #19c6ff;font-size:14px}
+.tabs button.on{background:linear-gradient(135deg,#0f8fc4,#19c6ff);color:#04121f}
 </style>
 </head>
 <body>
@@ -56,6 +59,11 @@ button.ghost{background:transparent;color:#19c6ff;border:1px solid #19c6ff}
 
   <div class="card">
     <h2>Orders</h2>
+    <div class="tabs">
+      <button id="tab-new" class="on" onclick="setTab('new')">New</button>
+      <button id="tab-run" onclick="setTab('run')">Running</button>
+      <button id="tab-fin" onclick="setTab('fin')">Finished</button>
+    </div>
     <div id="orderList"></div>
   </div>
 </div>
@@ -127,7 +135,35 @@ function startListeners(){
   });
 
   onSnapshot(query(collection(db,'orders')),(qs)=>{
-    const items=qs.docs.map(d=>({id:d.id,data:d.data()})).sort(sortNew);
+    allOrders=qs.docs.map(d=>({id:d.id,data:d.data()})).sort(sortNew);
+    renderOrders();
+  });
+}
+
+// অর্ডার কোন ট্যাবে পড়বে তা ঠিক করে
+let allOrders=[],curTab='new';
+function orderTab(x){
+  if(x.status==='pending'||x.status==='processing')return 'new';
+  if(x.status==='completed'&&x.start){
+    const full=(Number(x.total)||0)>=(Number(x.days)||1)*(Number(x.daily)||220);
+    const expired=Date.now()>x.end+86400000;
+    if(!full&&!expired)return 'run';
+  }
+  return 'fin';
+}
+window.setTab=(t)=>{
+  curTab=t;
+  ['new','run','fin'].forEach(k=>document.getElementById('tab-'+k).classList.toggle('on',k===t));
+  renderOrders();
+};
+function renderOrders(){
+  const counts={new:0,run:0,fin:0};
+  allOrders.forEach(o=>counts[orderTab(o.data)]++);
+  document.getElementById('tab-new').innerText='New ('+counts.new+')';
+  document.getElementById('tab-run').innerText='Running ('+counts.run+')';
+  document.getElementById('tab-fin').innerText='Finished ('+counts.fin+')';
+  const items=allOrders.filter(o=>orderTab(o.data)===curTab);
+  {
     document.getElementById('orderList').innerHTML=items.map(o=>{
       const x=o.data;
       let btns='';
@@ -142,8 +178,8 @@ function startListeners(){
       const sent=x.start?'<br>Likes delivered: '+(x.total||0)+' / '+((Number(x.days)||1)*(Number(x.daily)||220)):'';
       const dates=x.start?'<br>Start: '+new Date(x.start).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})+'<br>End: '+new Date(x.end).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}):'';
       return '<div class="row"><b>'+x.pkg+'</b> - '+x.price+' BDT<br>FF UID: '+x.ffuid+'<br>'+x.email+'<br><span class="tag '+x.status+'">'+x.status+'</span>'+dates+sent+'<br>'+btns+'</div>';
-    }).join('')||'<p class="note">No orders yet.</p>';
-  });
+    }).join('')||'<p class="note">No orders here.</p>';
+  }
 }
 
 window.approveTopup=async(id)=>{
