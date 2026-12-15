@@ -195,4 +195,131 @@ window.setMain=(m)=>{
 };
 window.setTab=(t)=>{
   curTab=t;
-  ['new','run','fin'].
+  ['new','run','fin'].forEach(k=>document.getElementById('tab-'+k).classList.toggle('on',k===t));
+  renderOrders();
+};
+function renderOrders(){
+  const counts={new:0,run:0,fin:0};
+  allOrders.forEach(o=>counts[orderTab(o.data)]++);
+  document.getElementById('n-new').innerText=counts.new;
+  document.getElementById('n-run').innerText=counts.run;
+  document.getElementById('n-fin').innerText=counts.fin;
+  const items=allOrders.filter(o=>orderTab(o.data)===curTab);
+  {
+    document.getElementById('orderList').innerHTML=items.map(o=>{
+      const x=o.data;
+      let btns='';
+      if(x.status==='pending'){
+        btns='<button onclick="setOrder(\''+o.id+'\',\'processing\')">Processing</button><button class="red" onclick="refundOrder(\''+o.id+'\')">Cancel</button>';
+      }else if(x.status==='processing'){
+        btns='<button onclick="setOrder(\''+o.id+'\',\'completed\')">Completed</button><button class="red" onclick="refundOrder(\''+o.id+'\')">Cancel</button>';
+      }
+      if(x.status==='completed'&&x.start&&(Number(x.total)||0)<(Number(x.days)||1)*(Number(x.daily)||220)){
+        btns+='<button onclick="addLikes(\''+o.id+'\')">Add Likes</button>';
+      }
+      const sent=x.start?'<br>Likes delivered: '+(x.total||0)+' / '+((Number(x.days)||1)*(Number(x.daily)||220)):'';
+      const dates=x.start?'<br>Start: '+new Date(x.start).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})+'<br>End: '+new Date(x.end).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}):'';
+      return '<div class="row"><b>'+x.pkg+'</b> - '+x.price+' BDT<br>FF UID: '+x.ffuid+'<br>'+x.email+'<br><span class="tag '+x.status+'">'+x.status+'</span>'+dates+sent+'<br>'+btns+'</div>';
+    }).join('')||'<p class="note">No orders here.</p>';
+  }
+}
+
+window.approveTopup=async(id)=>{
+  if(!confirm('Approve this payment and add balance?'))return;
+  try{
+    // একই TrxID আগে approved হয়েছে কি না চেক
+    const cur=await getDocs(query(collection(db,'topups'),where('status','==','approved')));
+    const thisTrx=(await getDocs(query(collection(db,'topups')))).docs.find(d=>d.id===id);
+    const trxVal=thisTrx?(thisTrx.data().trx||'').toUpperCase():'';
+    if(trxVal&&cur.docs.some(d=>(d.data().trx||'').toUpperCase()===trxVal)){
+      alert('এই TrxID আগেই approved হয়েছে। Reject করুন।');
+      return;
+    }
+    await runTransaction(db,async(tx)=>{
+      const tRef=doc(db,'topups',id);
+      const tSnap=await tx.get(tRef);
+      const t=tSnap.data();
+      if(!t||t.status!=='pending')throw new Error('Already handled');
+      const uRef=doc(db,'users',t.uid);
+      const uSnap=await tx.get(uRef);
+      const bal=(uSnap.data()||{}).balance||0;
+      tx.update(uRef,{balance:bal+Number(t.amount)});
+      tx.update(tRef,{status:'approved'});
+    });
+  }catch(e){alert('Failed: '+e.message);}
+};
+
+window.rejectTopup=async(id)=>{
+  if(!confirm('Reject this payment?'))return;
+  try{await updateDoc(doc(db,'topups',id),{status:'rejected'});}catch(e){alert('Failed: '+e.message);}
+};
+
+// Processing চাপলে শুধু স্ট্যাটাস বদলায়। Completed চাপলে ওয়ালেট থেকে দাম কাটে এবং শুরু ও শেষ তারিখ সেভ হয়।
+window.setOrder=async(id,status)=>{
+  if(status==='completed'&&!confirm('Complete this order and deduct the price from the wallet?'))return;
+  try{
+    await runTransaction(db,async(tx)=>{
+      const oRef=doc(db,'orders',id);
+      const oSnap=await tx.get(oRef);
+      if(!oSnap.exists())throw new Error('Order not found');
+      const o=oSnap.data();
+      if(o.status!=='pending'&&o.status!=='processing')throw new Error('Order already finished');
+
+      const upd={status:status};
+
+      if(status==='completed'){
+        const uRef=doc(db,'users',o.uid);
+        const uSnap=await tx.get(uRef);
+        const bal=(uSnap.data()||{}).balance||0;
+        const price=Number(o.price);
+        if(bal<price)throw new Error('Customer balance is not enough. Cancel this order.');
+        tx.update(uRef,{balance:bal-price});
+
+        // শুরু ও শেষ তারিখ (৭ দিনের প্ল্যান)
+        const startMs=Date.now();
+        upd.start=startMs;
+        upd.end=startMs+(Number(o.days)||1)*86400000;
+      }
+
+      tx.update(oRef,upd);
+    });
+  }catch(e){alert('Failed: '+e.message);}
+};
+
+// Add Likes চাপলে ওই দিনের লাইক সংখ্যা জিজ্ঞেস করে logs এ সেভ করে এবং total বাড়ায়।
+window.addLikes=async(id)=>{
+  const v=prompt('Likes sent today?','220');
+  if(v===null)return;
+  const n=Number(v);
+  if(!(n>0)){alert('Enter a valid number.');return;}
+  try{
+    await runTransaction(db,async(tx)=>{
+      const oRef=doc(db,'orders',id);
+      const oSnap=await tx.get(oRef);
+      if(!oSnap.exists())throw new Error('Order not found');
+      const o=oSnap.data();
+      if(o.status!=='completed'||!o.start)throw new Error('Order is not running');
+      const lastLog=(o.logs||[]).slice(-1)[0];
+      if(lastLog&&new Date(lastLog.t).toDateString()===new Date().toDateString())throw new Error('Today likes already added for this order.');
+      const newTotal=(Number(o.total)||0)+n;
+      tx.update(oRef,{total:newTotal,logs:arrayUnion({t:Date.now(),likes:n,total:newTotal})});
+    });
+  }catch(e){alert('Failed: '+e.message);}
+};
+
+// Cancel চাপলে শুধু অর্ডার বাতিল হয়, টাকা ফেরত দেয় না কারণ টাকা এখনো কাটা হয়নি।
+window.refundOrder=async(id)=>{
+  if(!confirm('Cancel this order?'))return;
+  try{
+    await runTransaction(db,async(tx)=>{
+      const oRef=doc(db,'orders',id);
+      const oSnap=await tx.get(oRef);
+      const o=oSnap.data();
+      if(!o||(o.status!=='pending'&&o.status!=='processing'))throw new Error('Cannot cancel this order');
+      tx.update(oRef,{status:'cancelled'});
+    });
+  }catch(e){alert('Failed: '+e.message);}
+};
+</script>
+</body>
+</html>
