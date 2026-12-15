@@ -92,6 +92,10 @@ nav .mid svg{width:28px;height:28px;margin:0;fill:currentColor;stroke:none}
 .nb .n{font-size:28px;font-weight:700;color:#c2410c;letter-spacing:1px;margin:6px 0}
 .steps{font-size:15px;line-height:1.9;margin:12px 0}
 .steps b{color:#c2410c}
+#splash{position:fixed;inset:0;background:#f4f5fb;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;z-index:100000;transition:opacity .3s}
+#splash img{width:110px;height:110px;border-radius:30px;object-fit:cover}
+#splash .sp{width:34px;height:34px;border:4px solid #f9c4a3;border-top-color:#ea580c;border-radius:50%;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
 #toast{position:fixed;top:16px;left:50%;transform:translate(-50%,-160%);max-width:90%;background:#111827;color:#fff;padding:13px 20px;border-radius:16px;font-size:15px;font-weight:500;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.3);z-index:99999;transition:transform .3s;pointer-events:none}
 #toast.show{transform:translate(-50%,0)}
 #toast.ok{background:#15803d}
@@ -102,6 +106,7 @@ nav .mid svg{width:28px;height:28px;margin:0;fill:currentColor;stroke:none}
 </head>
 <body>
 
+<div id="splash"><img src="1796940023581.jpg" alt=""><div class="sp"></div></div>
 <div id="toast"></div>
 
 <div id="login">
@@ -360,13 +365,15 @@ window.showOrder=(i,quiet)=>{
     +(logs.length?'<table class="logt"><tr><th>Date</th><th>Likes</th><th>Total</th></tr>'+logs.slice().reverse().map(l=>'<tr><td>'+fmtT(l.t)+'</td><td><b>+'+l.likes+'</b></td><td>'+l.total+'</td></tr>').join('')+'</table>':'<p class="note">No likes sent yet.</p>');
 };
 
+function hideSplash(){const s=$('splash');if(!s)return;s.style.opacity='0';setTimeout(()=>s.remove(),300);}
 onAuthStateChanged(auth,async(u)=>{
-  if(!u){$('login').style.display='block';$('app').style.display='none';return;}
+  if(!u){$('login').style.display='block';$('app').style.display='none';hideSplash();return;}
   user=u;
   const ref=doc(db,'users',u.uid);
   const snap=await getDoc(ref);
   if(!snap.exists()){await setDoc(ref,{name:u.displayName||'',email:u.email,balance:0,created:serverTimestamp()});}
   $('login').style.display='none';$('app').style.display='block';
+  hideSplash();
   $('hello').innerText='Hi, '+(u.displayName||'there');
   $('av').innerText=(u.displayName||u.email||'N')[0].toUpperCase();
   $('pName').innerText=u.displayName||'';$('pMail').innerText=u.email;
