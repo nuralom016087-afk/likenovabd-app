@@ -424,9 +424,9 @@ window.placeOrder=async()=>{
   // একই UID তে ২৪ ঘণ্টায় একাধিক অর্ডার আটকানো
   try{
     const prev=await getDocs(query(collection(db,'orders'),where('uid','==',user.uid)));
-    const dayAgo=Date.now()-86400000;
+    const dayAgo=Math.floor((Date.now()+7200000)/86400000)*86400000-7200000;
     const dup=prev.docs.map(d=>d.data()).find(o=>String(o.ffuid)===ffuid&&o.status!=='cancelled'&&o.status!=='rejected'&&o.created&&o.created.seconds*1000>dayAgo);
-    if(dup){toast('এই UID তে ২৪ ঘণ্টার মধ্যে আগেই অর্ডার দেওয়া হয়েছে। ২৪ ঘণ্টা পর আবার চেষ্টা করুন।','err');return;}
+    if(dup){toast('এই UID তে আজ আগেই অর্ডার দেওয়া হয়েছে। ভোর ৪টার পর আবার চেষ্টা করুন।','err');return;}
   }catch(e){console.log('Dup order check failed',e);}
   try{
     await addDoc(collection(db,'orders'),{uid:user.uid,email:user.email,pkg:chosen.name,price:chosen.price,ffuid:ffuid,server:$('srv').value,days:chosen.days,daily:220,total:0,logs:[],status:'pending',created:serverTimestamp()});
