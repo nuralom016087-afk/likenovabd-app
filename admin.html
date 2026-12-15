@@ -4,37 +4,29 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>LikeNovaBD Admin</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box;margin:0;padding:0;font-family:'Outfit',Arial,Helvetica,sans-serif}
-body{background:#f4f5fb;color:#111827;min-height:100vh;padding-bottom:40px}
-header{background:#fff;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #d9deea;position:sticky;top:0;z-index:5}
-.logo{font-size:19px;font-weight:700}.logo span{color:#ea580c}
-.row{background:#fff;border:1px solid #e3e7f1;border-radius:18px;padding:14px;margin-bottom:10px;font-size:14px;line-height:1.7;color:#374151}
-.row b{color:#111827}
-button{padding:10px 16px;border:none;border-radius:12px;background:#111827;color:#fff;font-size:14px;font-weight:600;cursor:pointer;margin:6px 6px 0 0}
-button.red{background:#dc2626}
-button.ghost{background:#fff;color:#111827;border:1px solid #cdd3e2;margin:0}
-.tag{display:inline-block;padding:2px 10px;border-radius:10px;font-size:12px;font-weight:600}
-.pending{background:#fff1d6;color:#a16207}.processing{background:#dbeafe;color:#1d4ed8}.completed,.approved{background:#dcfce7;color:#15803d}.rejected,.cancelled{background:#fee2e2;color:#b91c1c}
-.note{font-size:13px;color:#6b7280}
-.bal{float:right;background:#e0ebff;color:#1d4ed8;padding:4px 12px;border-radius:10px;font-weight:600}
-#custSearch{width:100%;padding:12px 14px;border:1px solid #cdd3e2;background:#fff;color:#111827;border-radius:14px;font-size:15px;margin-bottom:12px;outline:none}
+*{box-sizing:border-box;margin:0;padding:0;font-family:Arial,Helvetica,sans-serif}
+body{background:linear-gradient(180deg,#050b14,#0b1a2b);color:#e8f1f8;min-height:100vh;padding-bottom:40px}
+header{background:rgba(255,255,255,.06);padding:14px 16px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid rgba(25,198,255,.25);position:sticky;top:0}
+.logo{font-size:18px;font-weight:bold}.logo span{color:#19c6ff}
+.card{margin:16px;padding:16px;border-radius:16px;background:rgba(255,255,255,.07);border:1px solid rgba(25,198,255,.25)}
+.card h2{color:#19c6ff;font-size:18px;margin-bottom:12px}
+.row{background:rgba(255,255,255,.06);border-radius:12px;padding:12px;margin-bottom:10px;font-size:14px;line-height:1.6}
+button{padding:10px 14px;border:none;border-radius:10px;background:linear-gradient(135deg,#0f8fc4,#19c6ff);color:#04121f;font-size:14px;font-weight:bold;cursor:pointer;margin:6px 6px 0 0}
+button.red{background:#b83a3a;color:#fff}
+button.ghost{background:transparent;color:#19c6ff;border:1px solid #19c6ff}
+.tag{display:inline-block;padding:2px 10px;border-radius:10px;font-size:12px;font-weight:bold}
+.pending{background:#5c4a00;color:#ffd24d}.processing{background:#0d3b66;color:#6cc4ff}.completed,.approved{background:#0b4a2a;color:#5be38f}.rejected,.cancelled{background:#5c1414;color:#ff7a7a}
+.note{font-size:13px;color:#8fb0c6}
+.bal{float:right;background:rgba(25,198,255,.18);color:#19c6ff;padding:4px 12px;border-radius:10px;font-weight:bold}
+#custSearch{width:100%;padding:12px;border:1px solid rgba(25,198,255,.35);background:#0e2236;color:#fff;border-radius:12px;font-size:15px;margin-bottom:12px;outline:none}
 #login,#denied{text-align:center;padding:60px 20px}
-
-.grid{padding:16px;display:flex;flex-direction:column;gap:16px}
-.box{position:relative;display:block;text-align:left;width:100%;margin:0;padding:20px 64px 20px 20px;border-radius:28px;border:1px solid #d9deea;background:linear-gradient(135deg,var(--g1),#fff 80%);color:#111827;cursor:pointer}
-.box::after{content:"\2192";position:absolute;right:22px;bottom:22px;font-size:26px;line-height:1;color:var(--a)}
-.ico{display:flex;align-items:center;justify-content:center;width:62px;height:62px;border-radius:20px;background:rgba(255,255,255,.6);color:var(--a)}
-.ico svg{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.box h2{display:flex;align-items:center;gap:10px;font-size:24px;font-weight:700;color:#111827;margin:16px 0 4px}
-.cnt{background:#fff;color:var(--a);border-radius:14px;padding:2px 12px;font-size:15px;font-weight:700;border:1px solid rgba(0,0,0,.06)}
-.sub{display:block;font-size:15px;color:#6b7280;font-weight:400}
-
-.subhead{background:#fff;padding:12px 16px;display:flex;align-items:center;gap:12px;border-bottom:1px solid #d9deea;position:sticky;top:0;z-index:5}
-.subhead h2{font-size:22px;font-weight:700}
-.subbody{padding:16px}
+.mainTabs{display:flex;gap:6px;margin:16px 16px 0}
+.mainTabs button{flex:1;margin:0;padding:14px 4px;background:transparent;color:#19c6ff;border:1px solid #19c6ff;font-size:15px}
+.mainTabs button.on{background:linear-gradient(135deg,#0f8fc4,#19c6ff);color:#04121f}
+.tabs{display:flex;gap:6px;margin-bottom:12px}
+.tabs button{flex:1;margin:0;padding:12px 4px;background:transparent;color:#19c6ff;border:1px solid #19c6ff;font-size:14px}
+.tabs button.on{background:linear-gradient(135deg,#0f8fc4,#19c6ff);color:#04121f}
 </style>
 </head>
 <body>
@@ -56,88 +48,32 @@ button.ghost{background:#fff;color:#111827;border:1px solid #cdd3e2;margin:0}
     <button class="ghost" onclick="location.href='index.html'">Back</button>
   </header>
 
-  <div class="grid">
-    <button class="box" style="--a:#2563eb;--g1:#cfe0ff" onclick="openPage('Cust')">
-      <span class="ico"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>
-      <h2>Customers<span class="cnt" id="cntCust">0</span></h2>
-      <span class="sub">All customer emails</span>
-    </button>
-
-    <button class="box" style="--a:#ea580c;--g1:#fbc8b6" onclick="openPage('Pending')">
-      <span class="ico"><svg viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></span>
-      <h2>New Payments<span class="cnt" id="cntPending">0</span></h2>
-      <span class="sub">Waiting for your approval</span>
-    </button>
-
-    <button class="box" style="--a:#16a34a;--g1:#c9f0d6" onclick="openPage('Approved')">
-      <span class="ico"><svg viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></span>
-      <h2>Approved Payments<span class="cnt" id="cntApproved">0</span></h2>
-      <span class="sub">Money added to wallet</span>
-    </button>
-
-    <button class="box" style="--a:#dc2626;--g1:#fecaca" onclick="openPage('Rejected')">
-      <span class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg></span>
-      <h2>Rejected Payments<span class="cnt" id="cntRejected">0</span></h2>
-      <span class="sub">Payments you rejected</span>
-    </button>
-
-    <button class="box" style="--a:#d97706;--g1:#ffe7c2" onclick="openPage('OrdNew')">
-      <span class="ico"><svg viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg></span>
-      <h2>New Orders<span class="cnt" id="cntOrdNew">0</span></h2>
-      <span class="sub">Waiting to be processed</span>
-    </button>
-
-    <button class="box" style="--a:#7c3aed;--g1:#e2d5ff" onclick="openPage('OrdRun')">
-      <span class="ico"><svg viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></span>
-      <h2>Running Orders<span class="cnt" id="cntOrdRun">0</span></h2>
-      <span class="sub">Daily likes in progress</span>
-    </button>
-
-    <button class="box" style="--a:#0d9488;--g1:#c5efe9" onclick="openPage('OrdFin')">
-      <span class="ico"><svg viewBox="0 0 24 24"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg></span>
-      <h2>Finished Orders<span class="cnt" id="cntOrdFin">0</span></h2>
-      <span class="sub">Completed or cancelled</span>
-    </button>
+  <div class="mainTabs">
+    <button id="mt-cust" class="on" onclick="setMain('cust')">Customers</button>
+    <button id="mt-pay" onclick="setMain('pay')">Payments</button>
+    <button id="mt-ord" onclick="setMain('ord')">Orders</button>
   </div>
-</div>
 
-<div id="pages" style="display:none">
-  <div class="page" id="page_Cust" style="display:none">
-    <div class="subhead"><button class="ghost" onclick="goHome()">&larr; Back</button><h2>Customers</h2></div>
-    <div class="subbody">
-      <input id="custSearch" type="text" placeholder="Search by name or email">
-      <div id="custList"></div>
+  <div class="card sec" id="sec-cust">
+    <h2>Customers</h2>
+    <input id="custSearch" type="text" placeholder="Search by name or email">
+    <div class="note" id="custCount" style="margin-bottom:10px"></div>
+    <div id="custList"></div>
+  </div>
+
+  <div class="card sec" id="sec-pay" style="display:none">
+    <h2>Pending Payments</h2>
+    <div id="topupList"></div>
+  </div>
+
+  <div class="card sec" id="sec-ord" style="display:none">
+    <h2>Orders</h2>
+    <div class="tabs">
+      <button id="tab-new" class="on" onclick="setTab('new')">New</button>
+      <button id="tab-run" onclick="setTab('run')">Running</button>
+      <button id="tab-fin" onclick="setTab('fin')">Finished</button>
     </div>
-  </div>
-
-  <div class="page" id="page_Pending" style="display:none">
-    <div class="subhead"><button class="ghost" onclick="goHome()">&larr; Back</button><h2>New Payments</h2></div>
-    <div class="subbody"><div id="topupPending"></div></div>
-  </div>
-
-  <div class="page" id="page_Approved" style="display:none">
-    <div class="subhead"><button class="ghost" onclick="goHome()">&larr; Back</button><h2>Approved Payments</h2></div>
-    <div class="subbody"><div id="topupApproved"></div></div>
-  </div>
-
-  <div class="page" id="page_Rejected" style="display:none">
-    <div class="subhead"><button class="ghost" onclick="goHome()">&larr; Back</button><h2>Rejected Payments</h2></div>
-    <div class="subbody"><div id="topupRejected"></div></div>
-  </div>
-
-  <div class="page" id="page_OrdNew" style="display:none">
-    <div class="subhead"><button class="ghost" onclick="goHome()">&larr; Back</button><h2>New Orders</h2></div>
-    <div class="subbody"><div id="ordNew"></div></div>
-  </div>
-
-  <div class="page" id="page_OrdRun" style="display:none">
-    <div class="subhead"><button class="ghost" onclick="goHome()">&larr; Back</button><h2>Running Orders</h2></div>
-    <div class="subbody"><div id="ordRun"></div></div>
-  </div>
-
-  <div class="page" id="page_OrdFin" style="display:none">
-    <div class="subhead"><button class="ghost" onclick="goHome()">&larr; Back</button><h2>Finished Orders</h2></div>
-    <div class="subbody"><div id="ordFin"></div></div>
+    <div id="orderList"></div>
   </div>
 </div>
 
@@ -162,52 +98,31 @@ const db=getFirestore(app);
 
 window.loginGoogle=()=>signInWithPopup(auth,new GoogleAuthProvider()).catch(e=>alert(e.code+": "+e.message));
 
-window.openPage=(name)=>{
-  document.getElementById('panel').style.display='none';
-  document.getElementById('pages').style.display='block';
-  document.querySelectorAll('.page').forEach(p=>p.style.display='none');
-  document.getElementById('page_'+name).style.display='block';
-  window.scrollTo(0,0);
-  history.pushState({p:name},'');
-};
-window.goHome=()=>{
-  document.getElementById('pages').style.display='none';
-  document.getElementById('panel').style.display='block';
-  window.scrollTo(0,0);
-};
-window.addEventListener('popstate',()=>{
-  if(document.getElementById('pages').style.display==='block')goHome();
-});
-
 onAuthStateChanged(auth,(u)=>{
   const show=(id,on)=>document.getElementById(id).style.display=on?'block':'none';
-  if(!u){show('login',true);show('denied',false);show('panel',false);show('pages',false);return;}
-  if(u.email!==ADMIN_EMAIL){show('login',false);show('denied',true);show('panel',false);show('pages',false);return;}
+  if(!u){show('login',true);show('denied',false);show('panel',false);return;}
+  if(u.email!==ADMIN_EMAIL){show('login',false);show('denied',true);show('panel',false);return;}
   show('login',false);show('denied',false);show('panel',true);
   startListeners();
 });
 
 function sortNew(a,b){return (b.data.created?.seconds||0)-(a.data.created?.seconds||0);}
 
+// তারিখ সুন্দর করে দেখানোর ফাংশন
+function fmtDate(ts){
+  if(!ts||!ts.toDate)return '-';
+  return ts.toDate().toLocaleString('en-GB',{day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'});
+}
+
 let allUsers=[];
 function renderCustomers(){
   const term=document.getElementById('custSearch').value.trim().toLowerCase();
   const list=allUsers.filter(x=>!term||(x.name||'').toLowerCase().includes(term)||(x.email||'').toLowerCase().includes(term));
-  document.getElementById('cntCust').innerText=allUsers.length;
+  document.getElementById('custCount').innerText='Total customers: '+allUsers.length;
   document.getElementById('custList').innerHTML=list.map(x=>'<div class="row"><span class="bal">'+(x.balance||0)+' BDT</span><b>'+(x.name||'No name')+'</b><br>'+(x.email||'')+'</div>').join('')||'<p class="note">No customers found.</p>';
 }
 document.getElementById('custSearch').addEventListener('input',renderCustomers);
 
-function topupRow(t){
-  const x=t.data;
-  let btns='';
-  if(x.status==='pending'){
-    btns='<button onclick="approveTopup(\''+t.id+'\')">Approve</button><button class="red" onclick="rejectTopup(\''+t.id+'\')">Reject</button>';
-  }
-  return '<div class="row"><b>'+x.amount+' BDT</b> - TrxID '+x.trx+'<br>'+x.email+'<br><span class="tag '+x.status+'">'+x.status+'</span><br>'+btns+'</div>';
-}
-
-let allOrders=[];
 function startListeners(){
   onSnapshot(query(collection(db,'users')),(qs)=>{
     allUsers=qs.docs.map(d=>d.data()).sort((a,b)=>(Number(b.balance)||0)-(Number(a.balance)||0));
@@ -218,15 +133,14 @@ function startListeners(){
 
   onSnapshot(query(collection(db,'topups')),(qs)=>{
     const items=qs.docs.map(d=>({id:d.id,data:d.data()})).sort(sortNew);
-    const groups={
-      Pending:items.filter(t=>t.data.status==='pending'),
-      Approved:items.filter(t=>t.data.status==='approved'),
-      Rejected:items.filter(t=>t.data.status==='rejected')
-    };
-    Object.keys(groups).forEach(k=>{
-      document.getElementById('cnt'+k).innerText=groups[k].length;
-      document.getElementById('topup'+k).innerHTML=groups[k].map(topupRow).join('')||'<p class="note">Nothing here.</p>';
-    });
+    document.getElementById('topupList').innerHTML=items.map(t=>{
+      const x=t.data;
+      let btns='';
+      if(x.status==='pending'){
+        btns='<button onclick="approveTopup(\''+t.id+'\')">Approve</button><button class="red" onclick="rejectTopup(\''+t.id+'\')">Reject</button>';
+      }
+      return '<div class="row"><b>'+x.amount+' BDT</b> - TrxID '+x.trx+'<br>'+x.email+'<br><span class="tag '+x.status+'">'+x.status+'</span><br>'+btns+'</div>';
+    }).join('')||'<p class="note">No payments yet.</p>';
   });
 
   onSnapshot(query(collection(db,'orders')),(qs)=>{
@@ -235,42 +149,58 @@ function startListeners(){
   });
 }
 
+// অর্ডার কোন ট্যাবে পড়বে তা ঠিক করে
+let allOrders=[],curTab='new';
 function orderTab(x){
-  if(x.status==='pending'||x.status==='processing')return 'New';
+  if(x.status==='pending'||x.status==='processing')return 'new';
   if(x.status==='completed'&&x.start){
     const full=(Number(x.total)||0)>=(Number(x.days)||1)*(Number(x.daily)||220);
     const expired=Date.now()>x.end+86400000;
-    if(!full&&!expired)return 'Run';
+    if(!full&&!expired)return 'run';
   }
-  return 'Fin';
+  return 'fin';
 }
-function orderRow(o){
-  const x=o.data;
-  let btns='';
-  if(x.status==='pending'){
-    btns='<button onclick="setOrder(\''+o.id+'\',\'processing\')">Processing</button><button class="red" onclick="refundOrder(\''+o.id+'\')">Cancel</button>';
-  }else if(x.status==='processing'){
-    btns='<button onclick="setOrder(\''+o.id+'\',\'completed\')">Completed</button><button class="red" onclick="refundOrder(\''+o.id+'\')">Cancel</button>';
-  }
-  if(x.status==='completed'&&x.start&&(Number(x.total)||0)<(Number(x.days)||1)*(Number(x.daily)||220)){
-    btns+='<button onclick="addLikes(\''+o.id+'\')">Add Likes</button>';
-  }
-  const sent=x.start?'<br>Likes delivered: '+(x.total||0)+' / '+((Number(x.days)||1)*(Number(x.daily)||220)):'';
-  const dates=x.start?'<br>Start: '+new Date(x.start).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})+'<br>End: '+new Date(x.end).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}):'';
-  return '<div class="row"><b>'+x.pkg+'</b> - '+x.price+' BDT<br>FF UID: '+x.ffuid+'<br>'+x.email+'<br><span class="tag '+x.status+'">'+x.status+'</span>'+dates+sent+'<br>'+btns+'</div>';
-}
-function renderOrders(){
-  const groups={New:[],Run:[],Fin:[]};
-  allOrders.forEach(o=>groups[orderTab(o.data)].push(o));
-  Object.keys(groups).forEach(k=>{
-    document.getElementById('cntOrd'+k).innerText=groups[k].length;
-    document.getElementById('ord'+k).innerHTML=groups[k].map(orderRow).join('')||'<p class="note">No orders here.</p>';
+window.setMain=(m)=>{
+  ['cust','pay','ord'].forEach(k=>{
+    document.getElementById('sec-'+k).style.display=(k===m)?'block':'none';
+    document.getElementById('mt-'+k).classList.toggle('on',k===m);
   });
+};
+window.setTab=(t)=>{
+  curTab=t;
+  ['new','run','fin'].forEach(k=>document.getElementById('tab-'+k).classList.toggle('on',k===t));
+  renderOrders();
+};
+function renderOrders(){
+  const counts={new:0,run:0,fin:0};
+  allOrders.forEach(o=>counts[orderTab(o.data)]++);
+  document.getElementById('tab-new').innerText='New ('+counts.new+')';
+  document.getElementById('tab-run').innerText='Running ('+counts.run+')';
+  document.getElementById('tab-fin').innerText='Finished ('+counts.fin+')';
+  const items=allOrders.filter(o=>orderTab(o.data)===curTab);
+  {
+    document.getElementById('orderList').innerHTML=items.map(o=>{
+      const x=o.data;
+      let btns='';
+      if(x.status==='pending'){
+        btns='<button onclick="setOrder(\''+o.id+'\',\'processing\')">Processing</button><button class="red" onclick="refundOrder(\''+o.id+'\')">Cancel</button>';
+      }else if(x.status==='processing'){
+        btns='<button onclick="setOrder(\''+o.id+'\',\'completed\')">Completed</button><button class="red" onclick="refundOrder(\''+o.id+'\')">Cancel</button>';
+      }
+      if(x.status==='completed'&&x.start&&(Number(x.total)||0)<(Number(x.days)||1)*(Number(x.daily)||220)){
+        btns+='<button onclick="addLikes(\''+o.id+'\')">Add Likes</button>';
+      }
+      const sent=x.start?'<br>Likes delivered: '+(x.total||0)+' / '+((Number(x.days)||1)*(Number(x.daily)||220)):'';
+      const dates=x.start?'<br>Start: '+new Date(x.start).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})+'<br>End: '+new Date(x.end).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}):'';
+      return '<div class="row"><b>'+x.pkg+'</b> - '+x.price+' BDT<br>FF UID: '+x.ffuid+'<br>'+x.email+'<br><span class="tag '+x.status+'">'+x.status+'</span>'+dates+sent+'<br>'+btns+'</div>';
+    }).join('')||'<p class="note">No orders here.</p>';
+  }
 }
 
 window.approveTopup=async(id)=>{
   if(!confirm('Approve this payment and add balance?'))return;
   try{
+    // একই TrxID আগে approved হয়েছে কি না চেক
     const cur=await getDocs(query(collection(db,'topups'),where('status','==','approved')));
     const thisTrx=(await getDocs(query(collection(db,'topups')))).docs.find(d=>d.id===id);
     const trxVal=thisTrx?(thisTrx.data().trx||'').toUpperCase():'';
@@ -297,6 +227,7 @@ window.rejectTopup=async(id)=>{
   try{await updateDoc(doc(db,'topups',id),{status:'rejected'});}catch(e){alert('Failed: '+e.message);}
 };
 
+// Processing চাপলে শুধু স্ট্যাটাস বদলায়। Completed চাপলে ওয়ালেট থেকে দাম কাটে এবং শুরু ও শেষ তারিখ সেভ হয়।
 window.setOrder=async(id,status)=>{
   if(status==='completed'&&!confirm('Complete this order and deduct the price from the wallet?'))return;
   try{
@@ -317,6 +248,7 @@ window.setOrder=async(id,status)=>{
         if(bal<price)throw new Error('Customer balance is not enough. Cancel this order.');
         tx.update(uRef,{balance:bal-price});
 
+        // শুরু ও শেষ তারিখ (৭ দিনের প্ল্যান)
         const startMs=Date.now();
         upd.start=startMs;
         upd.end=startMs+(Number(o.days)||1)*86400000;
@@ -327,6 +259,7 @@ window.setOrder=async(id,status)=>{
   }catch(e){alert('Failed: '+e.message);}
 };
 
+// Add Likes চাপলে ওই দিনের লাইক সংখ্যা জিজ্ঞেস করে logs এ সেভ করে এবং total বাড়ায়।
 window.addLikes=async(id)=>{
   const v=prompt('Likes sent today?','220');
   if(v===null)return;
@@ -347,6 +280,7 @@ window.addLikes=async(id)=>{
   }catch(e){alert('Failed: '+e.message);}
 };
 
+// Cancel চাপলে শুধু অর্ডার বাতিল হয়, টাকা ফেরত দেয় না কারণ টাকা এখনো কাটা হয়নি।
 window.refundOrder=async(id)=>{
   if(!confirm('Cancel this order?'))return;
   try{
