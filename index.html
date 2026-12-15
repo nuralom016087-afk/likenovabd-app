@@ -92,6 +92,7 @@ nav .mid svg{width:28px;height:28px;margin:0;fill:currentColor;stroke:none}
 .nb .n{font-size:28px;font-weight:700;color:#c2410c;letter-spacing:1px;margin:6px 0}
 .steps{font-size:15px;line-height:1.9;margin:12px 0}
 .steps b{color:#c2410c}
+.warn{background:#fff7ed;border:1px solid #fdba74;border-left:5px solid #ea580c;color:#9a3412;border-radius:14px;padding:12px 14px;margin:10px 0 4px;font-size:14px;line-height:1.5}
 #splash{position:fixed;inset:0;background:#f4f5fb;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;z-index:100000;transition:opacity .3s}
 #splash img{width:110px;height:110px;border-radius:30px;object-fit:cover}
 #splash .sp{width:34px;height:34px;border:4px solid #f9c4a3;border-top-color:#ea580c;border-radius:50%;animation:spin .8s linear infinite}
@@ -227,6 +228,7 @@ nav .mid svg{width:28px;height:28px;margin:0;fill:currentColor;stroke:none}
   <label>Player UID</label>
   <input id="uid" type="number" placeholder="e.g. 1203435801">
   <p class="note">Double-check your UID. Delivered likes can't be reversed.</p>
+  <div class="warn"><b>&#9888; Important:</b> One UID can receive likes only once every 24 hours. If you order more than once for the same UID within 24 hours, the extra likes will not be delivered and <b>no refund will be given</b>.</div>
   <label>Server</label>
   <select id="srv"><option value="BD">BD — Bangladesh</option><option value="IND">IND — India</option><option value="SG">SG — Singapore</option><option value="ID">ID — Indonesia</option></select>
   <label>Pay from</label>
@@ -419,6 +421,13 @@ window.placeOrder=async()=>{
   if(balance<chosen.price){go('wallet');return;}
   const ffuid=$('uid').value.trim();
   if(ffuid.length<6){toast('সঠিক Free Fire UID দিন।','err');return;}
+  // একই UID তে ২৪ ঘণ্টায় একাধিক অর্ডার আটকানো
+  try{
+    const prev=await getDocs(query(collection(db,'orders'),where('uid','==',user.uid)));
+    const dayAgo=Date.now()-86400000;
+    const dup=prev.docs.map(d=>d.data()).find(o=>String(o.ffuid)===ffuid&&o.status!=='cancelled'&&o.status!=='rejected'&&o.created&&o.created.seconds*1000>dayAgo);
+    if(dup){toast('এই UID তে ২৪ ঘণ্টার মধ্যে আগেই অর্ডার দেওয়া হয়েছে। ২৪ ঘণ্টা পর আবার চেষ্টা করুন।','err');return;}
+  }catch(e){console.log('Dup order check failed',e);}
   try{
     await addDoc(collection(db,'orders'),{uid:user.uid,email:user.email,pkg:chosen.name,price:chosen.price,ffuid:ffuid,server:$('srv').value,days:chosen.days,daily:220,total:0,logs:[],status:'pending',created:serverTimestamp()});
   }catch(e){toast('অর্ডার দেওয়া যায়নি। আবার চেষ্টা করুন।','err');return;}
