@@ -29,7 +29,6 @@ input:focus,select:focus{border-color:#ea580c}
 button{width:100%;padding:15px;border:none;border-radius:16px;background:linear-gradient(135deg,#ea580c,#f98a3d);color:#fff;font-size:16px;font-weight:600;cursor:pointer;margin:6px 0;box-shadow:0 8px 18px rgba(234,88,12,.28)}
 button.ghost{background:#fff;color:#111827;border:1px solid #cdd3e2;box-shadow:none}
 
-/* ছোট বক্স, পাশাপাশি দুইটা */
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:22px 12px;padding:14px 16px 4px}
 .pkg{position:relative;padding:16px 14px 18px;border-radius:26px;border:1px solid #d9deea;background:linear-gradient(135deg,var(--g),#fff 85%);cursor:pointer}
 .pkg:last-child:nth-child(odd){grid-column:1/-1}
@@ -52,7 +51,6 @@ button.ghost{background:#fff;color:#111827;border:1px solid #cdd3e2;box-shadow:n
 .page{display:none}.page.show{display:block}
 #login{text-align:center;padding:50px 20px}#login img{width:120px;height:120px;border-radius:32px;margin-bottom:16px}
 
-/* নিচের ভাসমান মেনু */
 nav{position:fixed;left:12px;right:12px;bottom:12px;background:#fff;border:1px solid #e3e7f1;border-radius:30px;box-shadow:0 10px 30px rgba(17,24,39,.2);display:flex;justify-content:space-around;align-items:flex-end;padding:10px 4px 8px;z-index:20}
 nav .it{flex:1;text-align:center;font-size:12px;font-weight:600;color:#6b7280;cursor:pointer}
 nav .it.on{color:#ea580c}
@@ -61,7 +59,6 @@ nav .sp{flex:1}
 nav .mid{position:absolute;left:50%;top:-28px;transform:translateX(-50%);width:68px;height:68px;border-radius:50%;background:linear-gradient(135deg,#ea580c,#f98a3d);border:6px solid #fff;color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 20px rgba(234,88,12,.45);cursor:pointer}
 nav .mid svg{width:28px;height:28px;margin:0;fill:currentColor;stroke:none}
 
-/* নিচ থেকে উঠে আসা অর্ডার পেজ */
 #ov{position:fixed;inset:0;background:rgba(15,23,42,.55);opacity:0;pointer-events:none;transition:opacity .25s;z-index:40}
 #ov.show{opacity:1;pointer-events:auto}
 #sheet{position:fixed;left:0;right:0;bottom:0;max-height:92vh;overflow:auto;background:#fff;border-radius:32px 32px 0 0;padding:12px 20px 26px;transform:translateY(105%);transition:transform .35s cubic-bezier(.2,.8,.2,1);z-index:41}
@@ -74,6 +71,35 @@ nav .mid svg{width:28px;height:28px;margin:0;fill:currentColor;stroke:none}
 .feat{list-style:none;margin:14px 0 4px}
 .feat li{display:flex;align-items:center;gap:10px;margin-bottom:9px;font-size:15px}
 .feat li::before{content:"\2713";width:22px;height:22px;border-radius:50%;background:#dcfce7;color:#16a34a;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;flex:none}
+
+/* ওয়ালেট পেজ */
+.wt{font-size:30px;font-weight:700;margin:18px 18px 0}.wt span{color:#ea580c}
+.wbal{display:flex;justify-content:space-between;align-items:center}
+.wbal .note{font-weight:600}
+.wbal b{display:block;font-size:30px;color:#c2410c;margin-top:4px}
+.mth{display:flex;align-items:center;gap:12px;padding:14px;border:2px solid #ea580c;border-radius:20px;background:#fff7f1;box-shadow:0 0 0 4px rgba(234,88,12,.12)}
+.mth .logo{font-weight:700;font-size:20px;color:#e2136e;flex:none}
+.mth .mt{flex:1}.mth .mt b{font-size:19px;display:block}
+.chk{width:28px;height:28px;border-radius:50%;background:#f98a3d;color:#fff;display:flex;align-items:center;justify-content:center;font-size:15px;flex:none}
+.amtbox{display:flex;align-items:center;gap:10px;border:1px solid #cdd3e2;border-radius:18px;padding:0 16px;background:#fff}
+.amtbox span{color:#ea580c;font-size:22px;font-weight:700}
+.amtbox input{border:0;margin:0;font-size:24px;font-weight:600;padding:16px 0}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0 4px}
+.chip{padding:12px 20px;border-radius:24px;background:#fff1e8;border:1px solid #f9c4a3;color:#c2410c;font-weight:700;cursor:pointer;font-size:16px}
+
+/* পেমেন্ট ধাপ ২ */
+.pay{margin:0 0 16px;padding:22px 20px;border-radius:28px;background:linear-gradient(135deg,#f97316,#b45309);color:#fff;position:relative;overflow:hidden}
+.pay::after{content:"";position:absolute;right:-40px;top:-40px;width:160px;height:160px;border-radius:50%;background:rgba(255,255,255,.14)}
+.pay .l{display:flex;align-items:center;gap:12px;padding-bottom:16px;border-bottom:1px dashed rgba(255,255,255,.5);margin-bottom:14px}
+.pay .l img{width:54px;height:54px;border-radius:16px;background:#fff;object-fit:cover}
+.pay .l b{font-size:21px;display:block}
+.pay .t{font-size:13px;letter-spacing:1px;opacity:.9}
+.pay .a{font-size:40px;font-weight:700}
+.sec{display:inline-flex;align-items:center;gap:6px;background:#dcfce7;color:#15803d;padding:8px 16px;border-radius:20px;font-weight:600;font-size:14px}
+.nb{background:#fff7f1;border:1px solid #f9c4a3;border-radius:20px;padding:16px;text-align:center;margin:12px 0}
+.nb .n{font-size:28px;font-weight:700;color:#c2410c;letter-spacing:1px;margin:6px 0}
+.steps{font-size:15px;line-height:1.9;margin:12px 0}
+.steps b{color:#c2410c}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
 <script>emailjs.init({publicKey:"FiFGNfF1j85vCQfRb"});</script>
@@ -115,17 +141,56 @@ nav .mid svg{width:28px;height:28px;margin:0;fill:currentColor;stroke:none}
 
   <div class="page" id="p-detail"><div class="card"><button class="ghost" onclick="go('orders')">&larr; All orders</button><div id="detailBox"></div></div></div>
 
+  <!-- ওয়ালেট: ধাপ ১ -->
   <div class="page" id="p-wallet">
+    <div class="wt">Add <span>funds</span></div>
+    <div class="card" style="margin-top:14px">
+      <div class="wbal"><div><div class="note">Deposit wallet</div><b id="wBal">৳0</b></div></div>
+    </div>
+    <p class="note" style="margin:0 20px">Deposit money is kept in your wallet. Packages are paid from it.</p>
+
     <div class="card">
-      <h2>Add funds</h2>
-      <p style="margin-bottom:8px">Send Money by bKash to:</p>
-      <p style="margin-bottom:12px"><span class="num">01825936253</span></p>
-      <input id="tAmt" type="number" placeholder="Amount sent (BDT)">
-      <input id="tTrx" type="text" placeholder="bKash Transaction ID (TrxID)">
-      <button onclick="sendTopup()">Submit payment</button>
-      <p class="note">Balance is added after we verify your payment.</p>
+      <h2>Choose payment method</h2>
+      <div class="mth"><span class="logo">bKash</span><div class="mt"><b>Bkash</b><span class="note">Minimum ৳20 · Maximum ৳500</span></div><div class="chk">&#10003;</div></div>
+      <label>Amount to deposit</label>
+      <div class="amtbox"><span>৳</span><input id="wAmt" type="number" inputmode="numeric" placeholder="100"></div>
+      <div class="chips">
+        <div class="chip" onclick="setAmt(20)">৳20</div>
+        <div class="chip" onclick="setAmt(50)">৳50</div>
+        <div class="chip" onclick="setAmt(100)">৳100</div>
+        <div class="chip" onclick="setAmt(200)">৳200</div>
+        <div class="chip" onclick="setAmt(500)">৳500</div>
+      </div>
+      <button onclick="toPay()" style="margin-top:14px">Pay with bKash</button>
     </div>
     <div class="card"><h2>My payments</h2><div id="topupList"></div></div>
+  </div>
+
+  <!-- ওয়ালেট: ধাপ ২ -->
+  <div class="page" id="p-pay">
+    <div class="card">
+      <button class="ghost" onclick="go('wallet')">&larr; Back</button>
+      <div style="text-align:center;margin:14px 0"><span class="sec">&#128274; Secure checkout</span></div>
+      <div class="pay">
+        <div class="l"><img src="1796940023581.jpg" alt=""><div><b>LikeNovaBD bKash</b><span class="t">Add funds</span></div></div>
+        <div class="t">TOTAL PAYABLE</div>
+        <div class="a" id="payAmt">৳0</div>
+      </div>
+      <div class="steps">
+        <b>১.</b> bKash অ্যাপ খুলে <b>Send Money</b> চাপুন।<br>
+        <b>২.</b> নিচের নম্বরে ঠিক <b id="payAmt2">৳0</b> সেন্ড মানি করুন।<br>
+        <b>৩.</b> পেমেন্ট শেষে পাওয়া Transaction ID নিচে লিখে Verify চাপুন।
+      </div>
+      <div class="nb">
+        <div class="note">bKash Personal</div>
+        <div class="n" id="bkNum">01825936253</div>
+        <button class="ghost" style="width:auto;padding:8px 18px;margin:4px 0 0" onclick="copyNum()">Copy number</button>
+      </div>
+      <label>Transaction ID (TrxID)</label>
+      <input id="tTrx" type="text" placeholder="e.g. 9MJOT5323848" autocapitalize="characters">
+      <button onclick="sendTopup()">Verify</button>
+      <p class="note" style="text-align:center">TrxID মিলিয়ে দেখার পর ব্যালেন্স যোগ হবে।</p>
+    </div>
   </div>
 
   <div class="page" id="p-profile">
@@ -187,6 +252,8 @@ const firebaseConfig={
   appId:"1:501341291834:web:06a75ba883aa85892bbc03"
 };
 const ADMIN_EMAIL="nuralom016087@gmail.com";
+const BKASH_NUMBER="01825936253";
+const MIN_AMT=20, MAX_AMT=500;
 const app=initializeApp(firebaseConfig);
 const auth=getAuth(app);
 const db=getFirestore(app);
@@ -200,7 +267,7 @@ const PACKAGES=[
   {name:"3 Months Plan",t:"90 Day Auto Like",price:370,days:90,g:"#fbc8b6",b:"ADVANCE"}
 ];
 const HEART='<svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>';
-let chosen=null,user=null,balance=0;
+let chosen=null,user=null,balance=0,payAmount=0;
 $('sIco').innerHTML=HEART;
 
 function desc(p){return p.days===1?'220 likes, one time':'220 likes every day · '+p.days+' days · '+(p.days*220).toLocaleString()+' likes total';}
@@ -229,10 +296,27 @@ window.go=(p)=>{
   closeSheet();
   document.querySelectorAll('.page').forEach(x=>x.classList.remove('show'));
   $('p-'+p).classList.add('show');
-  const n={detail:'orders'}[p]||p;
+  const n={detail:'orders',pay:'wallet'}[p]||p;
   document.querySelectorAll('nav .it').forEach(x=>x.classList.toggle('on',x.dataset.p===n));
   if(p!=='detail')window.openIdx=null;
   window.scrollTo(0,0);
+};
+
+/* ওয়ালেট ধাপ ১ ও ২ */
+window.setAmt=(n)=>{$('wAmt').value=n;};
+window.toPay=()=>{
+  const a=Number($('wAmt').value);
+  if(!(a>=MIN_AMT)){alert('সর্বনিম্ন ৳'+MIN_AMT+' দিতে হবে।');return;}
+  if(a>MAX_AMT){alert('সর্বোচ্চ ৳'+MAX_AMT+' দেওয়া যাবে।');return;}
+  payAmount=Math.round(a);
+  $('payAmt').innerText=$('payAmt2').innerText='৳'+payAmount;
+  $('bkNum').innerText=BKASH_NUMBER;
+  $('tTrx').value='';
+  go('pay');
+};
+window.copyNum=()=>{
+  try{navigator.clipboard.writeText(BKASH_NUMBER).then(()=>alert('নম্বর কপি হয়েছে।'));}
+  catch(e){prompt('নম্বরটি কপি করুন',BKASH_NUMBER);}
 };
 
 window.loginGoogle=async()=>{
@@ -283,7 +367,7 @@ onAuthStateChanged(auth,async(u)=>{
   if(u.email===ADMIN_EMAIL)$('adminBtn').style.display='block';
 
   onSnapshot(ref,(s)=>{balance=(s.data()||{}).balance||0;
-    $('hdrBal').innerText='৳'+balance;$('bigBal').innerText='৳'+balance;updOrder();});
+    $('hdrBal').innerText='৳'+balance;$('bigBal').innerText='৳'+balance;$('wBal').innerText='৳'+balance;updOrder();});
 
   onSnapshot(query(collection(db,'orders'),where('uid','==',u.uid)),(qs)=>{
     const items=qs.docs.map(d=>d.data()).sort((a,b)=>(b.created?.seconds||0)-(a.created?.seconds||0));
@@ -295,23 +379,24 @@ onAuthStateChanged(auth,async(u)=>{
 
   onSnapshot(query(collection(db,'topups'),where('uid','==',u.uid)),(qs)=>{
     const items=qs.docs.map(d=>d.data()).sort((a,b)=>(b.created?.seconds||0)-(a.created?.seconds||0));
-    $('topupList').innerHTML=items.map(t=>'<div class="row">'+t.amount+' BDT - TrxID '+t.trx+'<br><span class="tag '+t.status+'">'+t.status+'</span></div>').join('')||'<p class="note">No payments yet.</p>';
+    $('topupList').innerHTML=items.map(t=>'<div class="row"><b>৳'+t.amount+'</b> - TrxID '+t.trx+'<br><span class="tag '+t.status+'">'+t.status+'</span></div>').join('')||'<p class="note">No payments yet.</p>';
   });
 });
 
 window.sendTopup=async()=>{
-  const amt=Number($('tAmt').value);
+  const amt=payAmount;
   const trx=$('tTrx').value.trim().toUpperCase();
-  if(!(amt>0)){alert('Enter the amount.');return;}
-  if(!/^[A-Z0-9]{10}$/.test(trx)){alert('TrxID ঠিক নেই। ১০ অক্ষরের (বড় হাতের অক্ষর ও সংখ্যা) TrxID দিন।');return;}
+  if(!(amt>=MIN_AMT)){alert('আগে টাকার পরিমাণ দিন।');go('wallet');return;}
+  if(!/^[A-Z0-9]{10}$/.test(trx)){alert('TrxID ঠিক নেই। bKash-এর ১০ অক্ষরের (বড় হাতের অক্ষর ও সংখ্যা) TrxID দিন।');return;}
   try{
     const dup=await getDocs(query(collection(db,'topups'),where('trx','==',trx),limit(1)));
     if(!dup.empty){alert('এই TrxID আগেই জমা দেওয়া হয়েছে। নতুন TrxID দিন।');return;}
   }catch(e){console.log('Dup check failed',e);}
   await addDoc(collection(db,'topups'),{uid:user.uid,email:user.email,amount:amt,trx:trx,status:'pending',created:serverTimestamp()});
   try{await emailjs.send('service_2e24ltk','template_mw99aun',{package:'ADD FUNDS',price:amt,ff_uid:'TrxID: '+trx,user_email:user.email,user_name:user.displayName||''});}catch(e){console.log('Email failed',e);}
-  $('tAmt').value='';$('tTrx').value='';
-  alert('Payment submitted. It will be approved after verification.');
+  $('wAmt').value='';$('tTrx').value='';
+  alert('পেমেন্ট জমা হয়েছে। যাচাইয়ের পর ব্যালেন্স যোগ হবে।');
+  go('wallet');
 };
 
 window.placeOrder=async()=>{
