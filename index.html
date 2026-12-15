@@ -4,75 +4,38 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>LikeNovaBD Admin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box;margin:0;padding:0;font-family:Arial,Helvetica,sans-serif}
-body{background:linear-gradient(180deg,#050b14,#0b1a2b);color:#e8f1f8;min-height:100vh;padding-bottom:40px}
-header{background:rgba(255,255,255,.06);padding:14px 16px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid rgba(25,198,255,.25);position:sticky;top:0}
-.logo{font-size:18px;font-weight:bold}.logo span{color:#19c6ff}
-.card{margin:16px;padding:22px 18px;border-radius:6px;background:rgba(255,255,255,.07);border:1px solid rgba(25,198,255,.25)}
-.card h2{color:#19c6ff;font-size:22px;margin-bottom:12px}
-.row{background:rgba(255,255,255,.06);border-radius:6px;padding:12px;margin-bottom:10px;font-size:14px;line-height:1.6}
-button{padding:10px 14px;border:none;border-radius:10px;background:linear-gradient(135deg,#0f8fc4,#19c6ff);color:#04121f;font-size:14px;font-weight:bold;cursor:pointer;margin:6px 6px 0 0}
-button.red{background:#b83a3a;color:#fff}
-button.ghost{background:transparent;color:#19c6ff;border:1px solid #19c6ff}
-.tag{display:inline-block;padding:2px 10px;border-radius:10px;font-size:12px;font-weight:bold}
-.pending{background:#5c4a00;color:#ffd24d}.processing{background:#0d3b66;color:#6cc4ff}.completed,.approved{background:#0b4a2a;color:#5be38f}.rejected,.cancelled{background:#5c1414;color:#ff7a7a}
-.note{font-size:13px;color:#8fb0c6}
-.bal{float:right;background:rgba(25,198,255,.18);color:#19c6ff;padding:4px 12px;border-radius:10px;font-weight:bold}
-#custSearch{width:100%;padding:12px;border:1px solid rgba(25,198,255,.35);background:#0e2236;color:#fff;border-radius:12px;font-size:15px;margin-bottom:12px;outline:none}
+*{box-sizing:border-box;margin:0;padding:0;font-family:'Outfit',Arial,Helvetica,sans-serif}
+body{background:#f4f5fb;color:#111827;min-height:100vh;padding-bottom:40px}
+header{background:#fff;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #d9deea;position:sticky;top:0;z-index:5}
+.logo{font-size:19px;font-weight:700}.logo span{color:#ea580c}
+.row{background:#fff;border:1px solid #e3e7f1;border-radius:18px;padding:14px;margin-bottom:10px;font-size:14px;line-height:1.7;color:#374151}
+.row b{color:#111827}
+button{padding:10px 16px;border:none;border-radius:12px;background:#111827;color:#fff;font-size:14px;font-weight:600;cursor:pointer;margin:6px 6px 0 0}
+button.red{background:#dc2626}
+button.ghost{background:#fff;color:#111827;border:1px solid #cdd3e2;margin:0}
+.tag{display:inline-block;padding:2px 10px;border-radius:10px;font-size:12px;font-weight:600}
+.pending{background:#fff1d6;color:#a16207}.processing{background:#dbeafe;color:#1d4ed8}.completed,.approved{background:#dcfce7;color:#15803d}.rejected,.cancelled{background:#fee2e2;color:#b91c1c}
+.note{font-size:13px;color:#6b7280}
+.bal{float:right;background:#e0ebff;color:#1d4ed8;padding:4px 12px;border-radius:10px;font-weight:600}
+#custSearch{width:100%;padding:12px 14px;border:1px solid #cdd3e2;background:#fff;color:#111827;border-radius:14px;font-size:15px;margin-bottom:12px;outline:none}
 #login,#denied{text-align:center;padding:60px 20px}
-.tabs{display:flex;gap:6px;margin-bottom:12px}
-.tabs button{flex:1;margin:0;padding:12px 4px;background:transparent;color:#19c6ff;border:1px solid #19c6ff;font-size:14px}
-.tabs button.on{background:linear-gradient(135deg,#0f8fc4,#19c6ff);color:#04121f}
+#login h1,#denied h2{color:#111827}
 
-/* গুটানো বক্স */
-details.box>summary{list-style:none;cursor:pointer;min-height:56px;display:flex;justify-content:space-between;align-items:center;outline:none}
+/* বক্স: গোল কোণা, ওপরে আইকন, নিচে নাম, ডানে নিচে তীর */
+details.box{margin:16px;border-radius:28px;border:1px solid #d9deea;background:linear-gradient(135deg,var(--g1),#fff 80%);overflow:hidden}
+details.box>summary{list-style:none;cursor:pointer;position:relative;display:block;padding:20px 64px 20px 20px;outline:none}
 details.box>summary::-webkit-details-marker{display:none}
-details.box>summary h2{margin:0}
-details.box>summary .cnt{background:rgba(25,198,255,.18);color:#19c6ff;padding:3px 12px;border-radius:6px;font-size:16px;margin-left:10px}
-details.box>summary::after{content:"▼";color:#19c6ff;font-size:18px;transition:transform .2s}
-details.box[open]>summary::after{transform:rotate(180deg)}
-details.box[open]>summary{margin-bottom:12px}
-
-/* প্রতিটি বক্সের নিজস্ব রং */
-#boxCust{background:rgba(25,198,255,.10);border:1px solid rgba(25,198,255,.55);border-left:8px solid #19c6ff}
-#boxCust>summary h2{color:#19c6ff}
-#boxCust>summary::after{color:#19c6ff}
-#boxCust>summary .cnt{background:rgba(25,198,255,.25);color:#19c6ff}
-#boxPending{background:rgba(91,227,143,.10);border:1px solid rgba(91,227,143,.55);border-left:8px solid #5be38f}
-#boxPending>summary h2{color:#5be38f}
-#boxPending>summary::after{color:#5be38f}
-#boxPending>summary .cnt{background:rgba(91,227,143,.25);color:#5be38f}
-#boxApproved{background:rgba(255,210,77,.10);border:1px solid rgba(255,210,77,.55);border-left:8px solid #ffd24d}
-#boxApproved>summary h2{color:#ffd24d}
-#boxApproved>summary::after{color:#ffd24d}
-#boxApproved>summary .cnt{background:rgba(255,210,77,.25);color:#ffd24d}
-#boxRejected{background:rgba(255,122,122,.10);border:1px solid rgba(255,122,122,.55);border-left:8px solid #ff7a7a}
-#boxRejected>summary h2{color:#ff7a7a}
-#boxRejected>summary::after{color:#ff7a7a}
-#boxRejected>summary .cnt{background:rgba(255,122,122,.25);color:#ff7a7a}
-#boxOrdNew{background:rgba(91,227,143,.10);border:1px solid rgba(91,227,143,.55);border-left:8px solid #5be38f}
-#boxOrdNew>summary h2{color:#5be38f}
-#boxOrdNew>summary::after{color:#5be38f}
-#boxOrdNew>summary .cnt{background:rgba(91,227,143,.25);color:#5be38f}
-#boxOrdRun{background:rgba(255,154,60,.10);border:1px solid rgba(255,154,60,.55);border-left:8px solid #ff9a3c}
-#boxOrdRun>summary h2{color:#ff9a3c}
-#boxOrdRun>summary::after{color:#ff9a3c}
-#boxOrdRun>summary .cnt{background:rgba(255,154,60,.25);color:#ff9a3c}
-#boxOrdFin{background:rgba(255,210,77,.10);border:1px solid rgba(255,210,77,.55);border-left:8px solid #ffd24d}
-#boxOrdFin>summary h2{color:#ffd24d}
-#boxOrdFin>summary::after{color:#ffd24d}
-#boxOrdFin>summary .cnt{background:rgba(255,210,77,.25);color:#ffd24d}
-
-/* ইউনিক আকার: কোণা কাটা চৌকোনা বক্স */
-details.box{
-  border-radius:0 !important;
-  clip-path:polygon(0 0,calc(100% - 22px) 0,100% 22px,100% 100%,22px 100%,0 calc(100% - 22px));
-  box-shadow:inset 0 0 22px rgba(255,255,255,.05);
-}
-details.box>summary{padding-left:4px}
-details.box .row{border-radius:0;clip-path:polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,10px 100%,0 calc(100% - 10px))}
-details.box>summary .cnt{border-radius:0;clip-path:polygon(0 0,calc(100% - 6px) 0,100% 6px,100% 100%,6px 100%,0 calc(100% - 6px))}
+details.box>summary::after{content:"\2192";position:absolute;right:22px;bottom:22px;font-size:26px;line-height:1;color:var(--a);transition:transform .2s}
+details.box[open]>summary::after{transform:rotate(90deg)}
+.ico{display:flex;align-items:center;justify-content:center;width:62px;height:62px;border-radius:20px;background:rgba(255,255,255,.6);color:var(--a)}
+.ico svg{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+details.box>summary h2{display:flex;align-items:center;gap:10px;font-size:24px;font-weight:700;color:#111827;margin:16px 0 4px}
+.cnt{background:#fff;color:var(--a);border-radius:14px;padding:2px 12px;font-size:15px;font-weight:700;border:1px solid rgba(0,0,0,.06)}
+.sub{display:block;font-size:15px;color:#6b7280}
+details.box>.inner{padding:2px 16px 18px}
 </style>
 </head>
 <body>
@@ -94,47 +57,82 @@ details.box>summary .cnt{border-radius:0;clip-path:polygon(0 0,calc(100% - 6px) 
     <button class="ghost" onclick="location.href='index.html'">Back</button>
   </header>
 
-  <!-- ১. কাস্টমার (শুরুতে বন্ধ) -->
-  <details class="card box" id="boxCust">
-    <summary><h2>Customers<span class="cnt" id="cntCust">0</span></h2></summary>
-    <input id="custSearch" type="text" placeholder="Search by name or email">
-    <div id="custList"></div>
+  <details class="box" id="boxCust" style="--a:#2563eb;--g1:#cfe0ff">
+    <summary>
+      <span class="ico"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>
+      <h2>Customers<span class="cnt" id="cntCust">0</span></h2>
+      <span class="sub">Tap to see all customer emails</span>
+    </summary>
+    <div class="inner">
+      <input id="custSearch" type="text" placeholder="Search by name or email">
+      <div id="custList"></div>
+    </div>
   </details>
 
-  <!-- ২. নতুন পেন্ডিং পেমেন্ট (শুরুতে খোলা) -->
-  <details class="card box" id="boxPending" open>
-    <summary><h2>Pending Payments<span class="cnt" id="cntPending">0</span></h2></summary>
-    <div id="topupPending"></div>
+  <details class="box" id="boxPending" open style="--a:#ea580c;--g1:#fbc8b6">
+    <summary>
+      <span class="ico"><svg viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></span>
+      <h2>New Payments<span class="cnt" id="cntPending">0</span></h2>
+      <span class="sub">Waiting for your approval</span>
+    </summary>
+    <div class="inner">
+      <div id="topupPending"></div>
+    </div>
   </details>
 
-  <!-- ৩. অ্যাপ্রুভড (শুরুতে বন্ধ) -->
-  <details class="card box" id="boxApproved">
-    <summary><h2>Approved Payments<span class="cnt" id="cntApproved">0</span></h2></summary>
-    <div id="topupApproved"></div>
+  <details class="box" id="boxApproved" style="--a:#16a34a;--g1:#c9f0d6">
+    <summary>
+      <span class="ico"><svg viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></span>
+      <h2>Approved Payments<span class="cnt" id="cntApproved">0</span></h2>
+      <span class="sub">Money added to wallet</span>
+    </summary>
+    <div class="inner">
+      <div id="topupApproved"></div>
+    </div>
   </details>
 
-  <!-- ৪. রিজেক্টেড (শুরুতে বন্ধ) -->
-  <details class="card box" id="boxRejected">
-    <summary><h2>Rejected Payments<span class="cnt" id="cntRejected">0</span></h2></summary>
-    <div id="topupRejected"></div>
+  <details class="box" id="boxRejected" style="--a:#dc2626;--g1:#fecaca">
+    <summary>
+      <span class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg></span>
+      <h2>Rejected Payments<span class="cnt" id="cntRejected">0</span></h2>
+      <span class="sub">Payments you rejected</span>
+    </summary>
+    <div class="inner">
+      <div id="topupRejected"></div>
+    </div>
   </details>
 
-  <!-- অর্ডার: নতুন (শুরুতে খোলা) -->
-  <details class="card box" id="boxOrdNew" open>
-    <summary><h2>New Orders<span class="cnt" id="cntOrdNew">0</span></h2></summary>
-    <div id="ordNew"></div>
+  <details class="box" id="boxOrdNew" open style="--a:#d97706;--g1:#ffe7c2">
+    <summary>
+      <span class="ico"><svg viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg></span>
+      <h2>New Orders<span class="cnt" id="cntOrdNew">0</span></h2>
+      <span class="sub">Waiting to be processed</span>
+    </summary>
+    <div class="inner">
+      <div id="ordNew"></div>
+    </div>
   </details>
 
-  <!-- অর্ডার: চলমান (শুরুতে বন্ধ) -->
-  <details class="card box" id="boxOrdRun">
-    <summary><h2>Running Orders<span class="cnt" id="cntOrdRun">0</span></h2></summary>
-    <div id="ordRun"></div>
+  <details class="box" id="boxOrdRun" style="--a:#7c3aed;--g1:#e2d5ff">
+    <summary>
+      <span class="ico"><svg viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></span>
+      <h2>Running Orders<span class="cnt" id="cntOrdRun">0</span></h2>
+      <span class="sub">Daily likes in progress</span>
+    </summary>
+    <div class="inner">
+      <div id="ordRun"></div>
+    </div>
   </details>
 
-  <!-- অর্ডার: শেষ (শুরুতে বন্ধ) -->
-  <details class="card box" id="boxOrdFin">
-    <summary><h2>Finished Orders<span class="cnt" id="cntOrdFin">0</span></h2></summary>
-    <div id="ordFin"></div>
+  <details class="box" id="boxOrdFin" style="--a:#0d9488;--g1:#c5efe9">
+    <summary>
+      <span class="ico"><svg viewBox="0 0 24 24"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg></span>
+      <h2>Finished Orders<span class="cnt" id="cntOrdFin">0</span></h2>
+      <span class="sub">Completed or cancelled</span>
+    </summary>
+    <div class="inner">
+      <div id="ordFin"></div>
+    </div>
   </details>
 </div>
 
@@ -169,7 +167,6 @@ onAuthStateChanged(auth,(u)=>{
 
 function sortNew(a,b){return (b.data.created?.seconds||0)-(a.data.created?.seconds||0);}
 
-// তারিখ সুন্দর করে দেখানোর ফাংশন
 function fmtDate(ts){
   if(!ts||!ts.toDate)return '-';
   return ts.toDate().toLocaleString('en-GB',{day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'});
@@ -184,7 +181,6 @@ function renderCustomers(){
 }
 document.getElementById('custSearch').addEventListener('input',renderCustomers);
 
-// একটি পেমেন্টের কার্ড
 function topupRow(t){
   const x=t.data;
   let btns='';
@@ -202,7 +198,6 @@ function startListeners(){
     document.getElementById('custList').innerHTML='<p class="note">Cannot read customers: '+e.message+'</p>';
   });
 
-  // পেমেন্ট তিন ভাগে: pending / approved / rejected
   onSnapshot(query(collection(db,'topups')),(qs)=>{
     const items=qs.docs.map(d=>({id:d.id,data:d.data()})).sort(sortNew);
     const groups={
@@ -222,7 +217,6 @@ function startListeners(){
   });
 }
 
-// অর্ডার কোন ট্যাবে পড়বে তা ঠিক করে
 let allOrders=[];
 function orderTab(x){
   if(x.status==='pending'||x.status==='processing')return 'new';
@@ -260,7 +254,6 @@ function renderOrders(){
 window.approveTopup=async(id)=>{
   if(!confirm('Approve this payment and add balance?'))return;
   try{
-    // একই TrxID আগে approved হয়েছে কি না চেক
     const cur=await getDocs(query(collection(db,'topups'),where('status','==','approved')));
     const thisTrx=(await getDocs(query(collection(db,'topups')))).docs.find(d=>d.id===id);
     const trxVal=thisTrx?(thisTrx.data().trx||'').toUpperCase():'';
@@ -287,7 +280,6 @@ window.rejectTopup=async(id)=>{
   try{await updateDoc(doc(db,'topups',id),{status:'rejected'});}catch(e){alert('Failed: '+e.message);}
 };
 
-// Processing চাপলে শুধু স্ট্যাটাস বদলায়। Completed চাপলে ওয়ালেট থেকে দাম কাটে এবং শুরু ও শেষ তারিখ সেভ হয়।
 window.setOrder=async(id,status)=>{
   if(status==='completed'&&!confirm('Complete this order and deduct the price from the wallet?'))return;
   try{
@@ -308,7 +300,6 @@ window.setOrder=async(id,status)=>{
         if(bal<price)throw new Error('Customer balance is not enough. Cancel this order.');
         tx.update(uRef,{balance:bal-price});
 
-        // শুরু ও শেষ তারিখ (৭ দিনের প্ল্যান)
         const startMs=Date.now();
         upd.start=startMs;
         upd.end=startMs+(Number(o.days)||1)*86400000;
@@ -319,7 +310,6 @@ window.setOrder=async(id,status)=>{
   }catch(e){alert('Failed: '+e.message);}
 };
 
-// Add Likes চাপলে ওই দিনের লাইক সংখ্যা জিজ্ঞেস করে logs এ সেভ করে এবং total বাড়ায়।
 window.addLikes=async(id)=>{
   const v=prompt('Likes sent today?','220');
   if(v===null)return;
@@ -340,7 +330,6 @@ window.addLikes=async(id)=>{
   }catch(e){alert('Failed: '+e.message);}
 };
 
-// Cancel চাপলে শুধু অর্ডার বাতিল হয়, টাকা ফেরত দেয় না কারণ টাকা এখনো কাটা হয়নি।
 window.refundOrder=async(id)=>{
   if(!confirm('Cancel this order?'))return;
   try{
