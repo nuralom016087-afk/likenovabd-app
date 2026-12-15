@@ -2,84 +2,78 @@
 <html lang="en">
 <head>
 <script>
-/* Messenger / Facebook in-app browser -> open in Chrome */
-(function(){
-  var ua=navigator.userAgent||'';
-  if(!/FBAN|FBAV|FB_IAB|FBIOS|Messenger/i.test(ua))return;
-  var url=location.href;
-  var isAndroid=/Android/i.test(ua);
-  var isIOS=/iPhone|iPad|iPod/i.test(ua);
-  function openChrome(){
-    if(isAndroid){
-      var clean=url.replace(/^https?:\/\//,'');
-      var scheme=location.protocol.replace(':','');
-      location.href='intent://'+clean+'#Intent;scheme='+scheme+';package=com.android.chrome;end';
-    }else if(isIOS){
-      location.href=url.replace(/^http/,'googlechrome');
-    }
-  }
-  openChrome();
-  document.addEventListener('DOMContentLoaded',function(){
-    var b=document.createElement('div');
-    b.style.cssText='position:fixed;top:0;left:0;right:0;z-index:99999;background:#fff3cd;color:#5c4400;padding:12px 14px;font:14px/1.5 Arial,sans-serif;border-bottom:2px solid #e0b100;text-align:center';
-    b.innerHTML='Google login এই ব্রাউজারে কাজ করে না। Chrome বা Safari-তে খুলুন।<br>'
-      +'<button id="__oc" style="margin:8px 4px 0;padding:8px 14px;border:0;border-radius:8px;background:#0f8fc4;color:#fff;font-weight:bold;width:auto">Chrome-এ খুলুন</button>'
-      +'<button id="__cp" style="margin:8px 4px 0;padding:8px 14px;border:0;border-radius:8px;background:#fff;color:#0a6e99;border:1px solid #0f8fc4;font-weight:bold;width:auto">লিঙ্ক কপি করুন</button>';
-    document.body.appendChild(b);
-    document.getElementById('__oc').onclick=openChrome;
-    document.getElementById('__cp').onclick=function(){
-      try{navigator.clipboard.writeText(url).then(function(){alert('লিঙ্ক কপি হয়েছে। এখন ব্রাউজারে পেস্ট করুন।');});}
-      catch(e){prompt('লিঙ্কটি কপি করুন',url);}
-    };
-  });
-})();
+(function(){var u=navigator.userAgent||'';if(!/FBAN|FBAV|FB_IAB|FBIOS|Messenger/i.test(u))return;var l=location.href,A=/Android/i.test(u),I=/iPhone|iPad|iPod/i.test(u);function o(){if(A)location.href='intent://'+l.replace(/^https?:\/\//,'')+'#Intent;scheme='+location.protocol.replace(':','')+';package=com.android.chrome;end';else if(I)location.href=l.replace(/^http/,'googlechrome')}o();document.addEventListener('DOMContentLoaded',function(){var b=document.createElement('div');b.style.cssText='position:fixed;top:0;left:0;right:0;z-index:99999;background:#fff3cd;color:#5c4400;padding:12px;font:14px Arial;text-align:center';b.innerHTML='Google login এই ব্রাউজারে কাজ করে না। Chrome-এ খুলুন।<br><button id="__oc" style="margin-top:8px;padding:8px 14px;border:0;border-radius:8px;background:#ea580c;color:#fff;width:auto">Chrome-এ খুলুন</button>';document.body.appendChild(b);document.getElementById('__oc').onclick=o})})();
 </script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>LikeNovaBD - Free Fire Likes</title>
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#ea580c">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="1796940023581.jpg">
 <link rel="apple-touch-icon" href="1796940023581.jpg">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box;margin:0;padding:0;font-family:Arial,Helvetica,sans-serif}
-body{background:#f4f8fc;color:#12263a;min-height:100vh;padding-bottom:120px}
-header{background:#ffffff;padding:10px 16px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #d6e6f2;position:sticky;top:0;z-index:10}
-.brand{display:flex;align-items:center;gap:10px}
-.brand img{width:42px;height:42px;border-radius:50%;object-fit:cover;border:2px solid #0f8fc4}
-.logo{font-size:20px;font-weight:bold;color:#12263a}.logo span{color:#0f8fc4}
-.wallet{background:#e3f4fc;color:#0a6e99;padding:8px 14px;border-radius:20px;font-size:14px;font-weight:bold;border:1px solid #8fd3f0}
-.card{margin:16px;padding:18px;border-radius:18px;background:#ffffff;border:1px solid #d6e6f2;box-shadow:0 2px 8px rgba(15,143,196,.08)}
-.card h2{color:#0a6e99;font-size:18px;margin-bottom:12px}
-.big{font-size:34px;font-weight:bold;color:#12263a;margin:6px 0 14px}
-input,select{width:100%;padding:14px;border:1px solid #9fcbe3;background:#f4f8fc;color:#12263a;border-radius:12px;font-size:16px;margin-bottom:10px;outline:none}
-button{width:100%;padding:14px;border:none;border-radius:12px;background:linear-gradient(135deg,#0f8fc4,#19c6ff);color:#ffffff;font-size:16px;font-weight:bold;cursor:pointer;margin-bottom:8px}
-button.ghost{background:#ffffff;color:#0a6e99;border:2px solid #0f8fc4}
-.pkg{background:#f4f8fc;border-radius:14px;padding:14px;margin-bottom:10px;border:2px solid #d6e6f2;cursor:pointer}
-.pkg.active{border-color:#0f8fc4;background:#e3f4fc}
-.pkg .top{display:flex;justify-content:space-between;align-items:center}
-.pkg b{display:block;font-size:16px}.pkg small{color:#5a7a92}
-.price{font-weight:bold;color:#0a6e99;white-space:nowrap}
-.feat{list-style:none;margin-top:10px;padding-top:10px;border-top:1px solid #d6e6f2}
-.feat li{font-size:14px;color:#12263a;margin-bottom:6px;padding-left:22px;position:relative}
-.feat li:before{content:"\2713";position:absolute;left:0;color:#0b6b35;font-weight:bold}
-.row{background:#f4f8fc;border-radius:12px;padding:12px;margin-bottom:8px;font-size:14px;line-height:1.5;border:1px solid #d6e6f2}
-.tag{display:inline-block;padding:2px 10px;border-radius:10px;font-size:12px;font-weight:bold}
-.pending{background:#fff0c2;color:#8a6100}.processing{background:#d6ecff;color:#0a5a99}.completed,.approved{background:#d3f5e0;color:#0b6b35}.rejected,.cancelled{background:#ffdcdc;color:#a31f1f}
-nav{position:fixed;bottom:0;left:0;right:0;display:flex;gap:6px;padding:8px 8px 12px;background:#ffffff;border-top:1px solid #d6e6f2;box-shadow:0 -2px 10px rgba(15,143,196,.12);z-index:20}
-nav div{flex:1;text-align:center;padding:16px 2px;font-size:15px;font-weight:bold;color:#0a6e99;background:#e3f4fc;border:1px solid #8fd3f0;border-radius:16px;cursor:pointer}
-nav div.on{color:#ffffff;background:linear-gradient(135deg,#0f8fc4,#19c6ff);border-color:#0f8fc4}
+*{box-sizing:border-box;margin:0;padding:0;font-family:'Outfit',Arial,sans-serif}
+body{background:#f4f5fb;color:#111827;min-height:100vh;padding-bottom:130px}
+header{background:#fff;padding:10px 16px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #d9deea;position:sticky;top:0;z-index:10}
+.brand{display:flex;align-items:center;gap:10px;font-size:20px;font-weight:700}.brand img{width:42px;height:42px;border-radius:14px;object-fit:cover}.brand span{color:#ea580c}
+.hr{display:flex;gap:8px;align-items:center}
+.wallet{background:#fff1e8;color:#c2410c;padding:8px 14px;border-radius:20px;font-weight:600;border:1px solid #f9c4a3;cursor:pointer}
+.av{width:40px;height:40px;border-radius:14px;background:#9a3412;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;cursor:pointer}
+.card{margin:16px;padding:18px;border-radius:26px;background:#fff;border:1px solid #d9deea}
+.card h2{font-size:20px;margin-bottom:12px}
+.big{font-size:34px;font-weight:700;margin:6px 0 14px}
+label{display:block;font-weight:600;margin:12px 0 6px}
+input,select{width:100%;padding:14px;border:1px solid #cdd3e2;background:#fff;border-radius:14px;font-size:16px;margin-bottom:6px;outline:none}
+input:focus,select:focus{border-color:#ea580c}
+button{width:100%;padding:15px;border:none;border-radius:16px;background:linear-gradient(135deg,#ea580c,#f98a3d);color:#fff;font-size:16px;font-weight:600;cursor:pointer;margin:6px 0;box-shadow:0 8px 18px rgba(234,88,12,.28)}
+button.ghost{background:#fff;color:#111827;border:1px solid #cdd3e2;box-shadow:none}
+
+/* ছোট বক্স, পাশাপাশি দুইটা */
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:22px 12px;padding:14px 16px 4px}
+.pkg{position:relative;padding:16px 14px 18px;border-radius:26px;border:1px solid #d9deea;background:linear-gradient(135deg,var(--g),#fff 85%);cursor:pointer}
+.pkg:last-child:nth-child(odd){grid-column:1/-1}
+.pkg::after{content:"\2192";position:absolute;right:14px;bottom:12px;font-size:22px;color:#ea580c}
+.bd{position:absolute;top:-11px;left:14px;background:linear-gradient(135deg,#ea580c,#f98a3d);color:#fff;font-size:11px;font-weight:700;letter-spacing:.5px;padding:4px 12px;border-radius:14px}
+.ico{width:46px;height:46px;border-radius:16px;background:rgba(255,255,255,.75);display:flex;align-items:center;justify-content:center;color:#ea580c;flex:none}
+.ico svg{width:24px;height:24px;fill:currentColor}
+.pkg h3{font-size:17px;margin:10px 0 2px}
+.pp{font-size:24px;font-weight:700;color:#c2410c}.pp small{font-size:12px;font-weight:500;color:#6b7280}
+
+.row{background:#fff;border:1px solid #e3e7f1;border-radius:18px;padding:12px 14px;margin-bottom:8px;font-size:14px;line-height:1.6}
+.row.sel{border:2px solid #ea580c;background:#fff7f1}
+.tag{display:inline-block;padding:2px 10px;border-radius:10px;font-size:12px;font-weight:600}
+.pending{background:#fff1d6;color:#a16207}.processing{background:#dbeafe;color:#1d4ed8}.completed,.approved{background:#dcfce7;color:#15803d}.rejected,.cancelled{background:#fee2e2;color:#b91c1c}
+.note{font-size:13px;color:#6b7280}
+.kv{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid #eceff5;font-size:15px}.kv b{text-align:right}
+.bar{height:8px;background:#eceff5;border-radius:6px;overflow:hidden;margin:8px 0}.bar i{display:block;height:100%;background:#ea580c}
+.logt{width:100%;border-collapse:collapse;font-size:14px}.logt td,.logt th{padding:8px 4px;border-bottom:1px solid #eceff5;text-align:left}
+.num{background:#fff1e8;color:#c2410c;padding:6px 10px;border-radius:10px;font-weight:700}
 .page{display:none}.page.show{display:block}
-.num{background:#e3f4fc;color:#0a6e99;padding:6px 10px;border-radius:8px;font-weight:bold;letter-spacing:1px}
-#login{text-align:center;padding:50px 20px}
-#login img{width:150px;height:150px;border-radius:50%;border:3px solid #0f8fc4;box-shadow:0 0 25px rgba(15,143,196,.35);margin-bottom:18px}
-.note{font-size:13px;color:#5a7a92;margin-top:8px}
-.bar{height:8px;background:#d6e6f2;border-radius:6px;overflow:hidden;margin:8px 0}
-.bar i{display:block;height:100%;background:linear-gradient(135deg,#0f8fc4,#19c6ff)}
-.kv{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid #d6e6f2;font-size:14px}
-.kv b{text-align:right}
-.logt{width:100%;border-collapse:collapse;font-size:14px}
-.logt td,.logt th{padding:8px 4px;border-bottom:1px solid #d6e6f2;text-align:left}
+#login{text-align:center;padding:50px 20px}#login img{width:120px;height:120px;border-radius:32px;margin-bottom:16px}
+
+/* নিচের ভাসমান মেনু */
+nav{position:fixed;left:12px;right:12px;bottom:12px;background:#fff;border:1px solid #e3e7f1;border-radius:30px;box-shadow:0 10px 30px rgba(17,24,39,.2);display:flex;justify-content:space-around;align-items:flex-end;padding:10px 4px 8px;z-index:20}
+nav .it{flex:1;text-align:center;font-size:12px;font-weight:600;color:#6b7280;cursor:pointer}
+nav .it.on{color:#ea580c}
+nav svg{width:24px;height:24px;display:block;margin:0 auto 3px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+nav .sp{flex:1}
+nav .mid{position:absolute;left:50%;top:-28px;transform:translateX(-50%);width:68px;height:68px;border-radius:50%;background:linear-gradient(135deg,#ea580c,#f98a3d);border:6px solid #fff;color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 20px rgba(234,88,12,.45);cursor:pointer}
+nav .mid svg{width:28px;height:28px;margin:0;fill:currentColor;stroke:none}
+
+/* নিচ থেকে উঠে আসা অর্ডার পেজ */
+#ov{position:fixed;inset:0;background:rgba(15,23,42,.55);opacity:0;pointer-events:none;transition:opacity .25s;z-index:40}
+#ov.show{opacity:1;pointer-events:auto}
+#sheet{position:fixed;left:0;right:0;bottom:0;max-height:92vh;overflow:auto;background:#fff;border-radius:32px 32px 0 0;padding:12px 20px 26px;transform:translateY(105%);transition:transform .35s cubic-bezier(.2,.8,.2,1);z-index:41}
+#sheet.show{transform:none}
+.grab{width:56px;height:6px;border-radius:6px;background:#d5dbe8;margin:0 auto 14px;cursor:pointer}
+.sh{display:flex;align-items:center;gap:12px}
+.sh .ico{background:#fff1e8;width:54px;height:54px}
+.sh .mt{flex:1}
+.sh .mt b{font-size:19px}
+.feat{list-style:none;margin:14px 0 4px}
+.feat li{display:flex;align-items:center;gap:10px;margin-bottom:9px;font-size:15px}
+.feat li::before{content:"\2713";width:22px;height:22px;border-radius:50%;background:#dcfce7;color:#16a34a;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;flex:none}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
 <script>emailjs.init({publicKey:"FiFGNfF1j85vCQfRb"});</script>
@@ -88,8 +82,8 @@ nav div.on{color:#ffffff;background:linear-gradient(135deg,#0f8fc4,#19c6ff);bord
 
 <div id="login">
   <img src="1796940023581.jpg" alt="LikeNovaBD">
-  <h1 style="margin-bottom:8px">Like<span style="color:#0f8fc4">Nova</span>BD</h1>
-  <p style="margin-bottom:24px;color:#5a7a92">Free Fire Likes, fast and affordable</p>
+  <h1 style="margin-bottom:6px">Like<span style="color:#ea580c">Nova</span>BD</h1>
+  <p class="note" style="margin-bottom:22px">Free Fire Likes, fast and affordable</p>
   <button onclick="loginGoogle()">Continue with Google</button>
   <p class="note" style="margin:14px 0">অথবা ইমেল দিয়ে লগইন করুন</p>
   <input id="em" type="email" placeholder="Email">
@@ -101,77 +95,88 @@ nav div.on{color:#ffffff;background:linear-gradient(135deg,#0f8fc4,#19c6ff);bord
 
 <div id="app" style="display:none">
   <header>
-    <div class="brand"><img src="1796940023581.jpg" alt=""><div class="logo">Like<span>Nova</span>BD</div></div>
-    <div class="wallet" id="hdrBal">0 BDT</div>
+    <div class="brand"><img src="1796940023581.jpg" alt="">Like<span>Nova</span>BD</div>
+    <div class="hr"><div class="wallet" id="hdrBal" onclick="go('wallet')">৳0</div><div class="av" id="av" onclick="go('profile')">N</div></div>
   </header>
 
   <div class="page show" id="p-home">
     <div class="card">
-      <div id="hello">Hi</div>
+      <div id="hello"></div>
       <div class="note">Available balance</div>
-      <div class="big" id="bigBal">0 BDT</div>
-      <button onclick="go('order')">Order Likes</button>
-      <button class="ghost" onclick="go('wallet')">Add Funds</button>
+      <div class="big" id="bigBal">৳0</div>
+      <button class="ghost" onclick="go('wallet')">Add funds</button>
     </div>
-    <div class="card"><h2>Recent Orders</h2><div id="recent"></div></div>
+    <h2 style="margin:20px 18px 0">Choose a plan</h2>
+    <div class="grid" id="pkgs"></div>
+    <div class="card"><h2>Recent orders</h2><div id="recent"></div></div>
   </div>
 
-  <div class="page" id="p-order">
-    <div class="card">
-      <h2>Order Likes</h2>
-      <div id="pkgs"></div>
-      <select id="srv"><option>BD</option><option>IND</option><option>SG</option><option>ID</option></select>
-      <input id="uid" type="number" placeholder="Free Fire UID">
-      <button onclick="placeOrder()">Place Order</button>
-      <p class="note">The price is taken from your wallet balance.</p>
-    </div>
-  </div>
+  <div class="page" id="p-orders"><div class="card"><h2>My orders</h2><div id="orderList"></div></div></div>
 
-  <div class="page" id="p-orders">
-    <div class="card"><h2>My Orders</h2><div id="orderList"></div></div>
-  </div>
-
-  <div class="page" id="p-detail">
-    <div class="card"><button class="ghost" onclick="go('orders')">&larr; All orders</button><div id="detailBox"></div></div>
-  </div>
+  <div class="page" id="p-detail"><div class="card"><button class="ghost" onclick="go('orders')">&larr; All orders</button><div id="detailBox"></div></div></div>
 
   <div class="page" id="p-wallet">
     <div class="card">
-      <h2>Add Funds</h2>
+      <h2>Add funds</h2>
       <p style="margin-bottom:8px">Send Money by bKash to:</p>
       <p style="margin-bottom:12px"><span class="num">01825936253</span></p>
       <input id="tAmt" type="number" placeholder="Amount sent (BDT)">
       <input id="tTrx" type="text" placeholder="bKash Transaction ID (TrxID)">
-      <button onclick="sendTopup()">Submit Payment</button>
+      <button onclick="sendTopup()">Submit payment</button>
       <p class="note">Balance is added after we verify your payment.</p>
     </div>
-    <div class="card"><h2>My Payments</h2><div id="topupList"></div></div>
+    <div class="card"><h2>My payments</h2><div id="topupList"></div></div>
   </div>
 
   <div class="page" id="p-profile">
     <div class="card">
       <h2>Profile</h2>
-      <p id="pName" style="margin-bottom:6px"></p>
+      <p id="pName" style="margin-bottom:4px"></p>
       <p id="pMail" class="note" style="margin-bottom:14px"></p>
       <button class="ghost" onclick="logout()">Log out</button>
-      <button class="ghost" id="adminBtn" style="display:none" onclick="location.href='admin.html'">Open Admin Panel</button>
+      <button class="ghost" id="adminBtn" style="display:none" onclick="location.href='admin.html'">Open admin panel</button>
     </div>
     <div class="card"><h2>Support</h2><button onclick="window.open('https://wa.me/966562727459','_blank')">Chat on WhatsApp</button></div>
   </div>
 
   <nav>
-    <div class="on" data-p="home" onclick="go('home')">Home</div>
-    <div data-p="order" onclick="go('order')">Order</div>
-    <div data-p="orders" onclick="go('orders')">Orders</div>
-    <div data-p="wallet" onclick="go('wallet')">Wallet</div>
-    <div data-p="profile" onclick="go('profile')">Profile</div>
+    <div class="it on" data-p="home" onclick="go('home')"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v9a2 2 0 0 1-2 2h-4v-7H9v7H5a2 2 0 0 1-2-2z"/></svg>Home</div>
+    <div class="it" data-p="orders" onclick="go('orders')"><svg viewBox="0 0 24 24"><path d="M21 8l-9-5-9 5v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg>Orders</div>
+    <div class="sp"></div>
+    <div class="it" data-p="wallet" onclick="go('wallet')"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="14" rx="3"/><path d="M3 10h18"/><circle cx="16.5" cy="14.5" r="1"/></svg>Wallet</div>
+    <div class="it" data-p="profile" onclick="go('profile')"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Profile</div>
+    <div class="mid" onclick="goPlans()"><svg viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div>
   </nav>
+</div>
+
+<div id="ov" onclick="closeSheet()"></div>
+<div id="sheet">
+  <div class="grab" onclick="closeSheet()"></div>
+  <div class="sh">
+    <span class="ico" id="sIco"></span>
+    <div class="mt"><div class="note">Selected package</div><b id="oName"></b><div class="note" id="oDesc"></div></div>
+    <b id="oPrice" style="font-size:24px;color:#c2410c"></b>
+  </div>
+  <ul class="feat" id="oFeat"></ul>
+  <label>Player UID</label>
+  <input id="uid" type="number" placeholder="e.g. 1203435801">
+  <p class="note">Double-check your UID. Delivered likes can't be reversed.</p>
+  <label>Server</label>
+  <select id="srv"><option value="BD">BD — Bangladesh</option><option value="IND">IND — India</option><option value="SG">SG — Singapore</option><option value="ID">ID — Indonesia</option></select>
+  <label>Pay from</label>
+  <div class="row sel"><b>Deposit wallet</b><br>Available <b id="oBal"></b></div>
+  <div class="card" style="margin:12px 0;padding:6px 16px">
+    <div class="kv"><span>Subtotal</span><b id="oSub"></b></div>
+    <div class="kv"><span>Service fee</span><b style="color:#16a34a">FREE</b></div>
+    <div class="kv" style="border:0"><b style="font-size:19px">Total due</b><b style="font-size:22px;color:#c2410c" id="oTot"></b></div>
+  </div>
+  <button id="oBtn" onclick="placeOrder()">Place order</button>
 </div>
 
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import {getAuth,GoogleAuthProvider,signInWithPopup,signInWithRedirect,onAuthStateChanged,signOut,createUserWithEmailAndPassword,signInWithEmailAndPassword,sendPasswordResetEmail} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import {getFirestore,doc,getDoc,setDoc,addDoc,collection,query,where,getDocs,limit,onSnapshot,serverTimestamp,runTransaction} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import {getFirestore,doc,getDoc,setDoc,addDoc,collection,query,where,getDocs,limit,onSnapshot,serverTimestamp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 const firebaseConfig={
   apiKey:"AIzaSyBQMxPwrpXhnKmWKCqm_DO8Wbnnu2wgWsY",
@@ -182,187 +187,141 @@ const firebaseConfig={
   appId:"1:501341291834:web:06a75ba883aa85892bbc03"
 };
 const ADMIN_EMAIL="nuralom016087@gmail.com";
-
 const app=initializeApp(firebaseConfig);
 const auth=getAuth(app);
 const db=getFirestore(app);
+const $=id=>document.getElementById(id);
 
 const PACKAGES=[
-  {name:"Single Pack (220 Likes)",price:4,days:1,desc:"220 Likes, once",
-    feat:["220 likes, one time","Notify order results"]},
-  {name:"Weekly Plan",price:30,days:7,desc:"7 days, 220 Likes/day",
-    feat:["220 likes every day","7 days, 1,540 likes total","Daily report in your order","Notify auto like results"]},
-  {name:"15 Days Plan",price:65,days:15,desc:"15 days, 220 Likes/day",
-    feat:["220 likes every day","15 days, 3,300 likes total","Daily report in your order","Notify auto like results"]},
-  {name:"Monthly Plan",price:130,days:30,desc:"30 days, 220 Likes/day",
-    feat:["220 likes every day","30 days, 6,600 likes total","Daily report in your order","Notify auto like results"]},
-  {name:"3 Months Plan",price:370,days:90,desc:"90 days, 220 Likes/day",
-    feat:["220 likes every day","90 days, 19,800 likes total","Daily report in your order","Notify auto like results"]}
+  {name:"Single Pack (220 Likes)",t:"Single Pack",price:4,days:1,g:"#fbc8b6"},
+  {name:"Weekly Plan",t:"7 Day Auto Like",price:30,days:7,g:"#ffe7c2"},
+  {name:"15 Days Plan",t:"15 Day Auto Like",price:65,days:15,g:"#fbc8b6",b:"BASIC"},
+  {name:"Monthly Plan",t:"30 Day Auto Like",price:130,days:30,g:"#ffe7c2",b:"POPULAR"},
+  {name:"3 Months Plan",t:"90 Day Auto Like",price:370,days:90,g:"#fbc8b6",b:"ADVANCE"}
 ];
+const HEART='<svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>';
 let chosen=null,user=null,balance=0;
+$('sIco').innerHTML=HEART;
 
-window.loginGoogle=async()=>{
-  const provider=new GoogleAuthProvider();
-  try{
-    await signInWithPopup(auth,provider);
-  }catch(e){
-    const fallback=['auth/popup-blocked','auth/operation-not-supported-in-this-environment','auth/cancelled-popup-request'];
-    if(fallback.includes(e.code)){
-      signInWithRedirect(auth,provider);
-    }else if(e.code!=='auth/popup-closed-by-user'){
-      alert(e.code+": "+e.message);
-    }
-  }
-};
+function desc(p){return p.days===1?'220 likes, one time':'220 likes every day · '+p.days+' days · '+(p.days*220).toLocaleString()+' likes total';}
+function feats(p){return p.days===1?['220 likes, one time','Notify order results']:['220 likes every day',p.days+' days · '+(p.days*220).toLocaleString()+' likes total','Fully automatic','Daily report in your order','Notify auto like results'];}
 
-function authMsg(e){
-  const m={
-    'auth/invalid-email':'ইমেল ঠিক নেই।',
-    'auth/missing-password':'পাসওয়ার্ড দিন।',
-    'auth/weak-password':'পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের হতে হবে।',
-    'auth/email-already-in-use':'এই ইমেল দিয়ে আগেই অ্যাকাউন্ট আছে। Login করুন।',
-    'auth/invalid-credential':'ইমেল বা পাসওয়ার্ড ভুল।',
-    'auth/user-not-found':'এই ইমেলে অ্যাকাউন্ট নেই।',
-    'auth/wrong-password':'পাসওয়ার্ড ভুল।',
-    'auth/too-many-requests':'অনেকবার চেষ্টা হয়েছে। একটু পরে আবার চেষ্টা করুন।',
-    'auth/network-request-failed':'ইন্টারনেট সমস্যা।'
-  };
-  return m[e.code]||(e.code+': '+e.message);
+PACKAGES.forEach((p,i)=>{
+  const d=document.createElement('div');d.className='pkg';d.style.setProperty('--g',p.g);
+  d.innerHTML=(p.b?'<div class="bd">'+p.b+'</div>':'')+'<span class="ico">'+HEART+'</span><h3>'+p.t+'</h3><div class="pp">৳'+p.price+' <small>'+(p.days===1?'one-time':p.days+' days')+'</small></div>';
+  d.onclick=()=>openOrder(i);
+  $('pkgs').appendChild(d);
+});
+
+function updOrder(){
+  if(!chosen)return;
+  $('oName').innerText=chosen.name;$('oDesc').innerText=desc(chosen);
+  $('oPrice').innerText=$('oSub').innerText=$('oTot').innerText='৳'+chosen.price;
+  $('oBal').innerText='৳'+balance;
+  $('oFeat').innerHTML=feats(chosen).map(f=>'<li>'+f+'</li>').join('');
+  $('oBtn').innerText=balance<chosen.price?'Add funds to continue':'Place order';
 }
-window.emailSignup=async()=>{
-  const em=document.getElementById('em').value.trim();
-  const pw=document.getElementById('pw').value;
-  if(!em||!pw){alert('ইমেল আর পাসওয়ার্ড দিন।');return;}
-  try{await createUserWithEmailAndPassword(auth,em,pw);}catch(e){alert(authMsg(e));}
-};
-window.emailLogin=async()=>{
-  const em=document.getElementById('em').value.trim();
-  const pw=document.getElementById('pw').value;
-  if(!em||!pw){alert('ইমেল আর পাসওয়ার্ড দিন।');return;}
-  try{await signInWithEmailAndPassword(auth,em,pw);}catch(e){alert(authMsg(e));}
-};
-window.resetPw=async()=>{
-  const em=document.getElementById('em').value.trim();
-  if(!em){alert('উপরের ঘরে আগে ইমেল লিখুন।');return;}
-  try{await sendPasswordResetEmail(auth,em);alert('পাসওয়ার্ড রিসেটের লিঙ্ক ইমেলে পাঠানো হয়েছে।');}catch(e){alert(authMsg(e));}
-};
+window.openOrder=(i)=>{chosen=PACKAGES[i];updOrder();$('ov').classList.add('show');$('sheet').classList.add('show');$('sheet').scrollTop=0;};
+window.closeSheet=()=>{$('ov').classList.remove('show');$('sheet').classList.remove('show');};
+window.goPlans=()=>{go('home');$('pkgs').scrollIntoView({behavior:'smooth',block:'center'});};
 
-window.logout=()=>signOut(auth);
 window.go=(p)=>{
+  closeSheet();
   document.querySelectorAll('.page').forEach(x=>x.classList.remove('show'));
-  document.getElementById('p-'+p).classList.add('show');
-  document.querySelectorAll('nav div').forEach(x=>x.classList.toggle('on',x.dataset.p===p));
+  $('p-'+p).classList.add('show');
+  const n={detail:'orders'}[p]||p;
+  document.querySelectorAll('nav .it').forEach(x=>x.classList.toggle('on',x.dataset.p===n));
   if(p!=='detail')window.openIdx=null;
   window.scrollTo(0,0);
 };
 
-function fmt(ms){return new Date(ms).toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'});}
-function fmtT(ms){return new Date(ms).toLocaleString('en-GB',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'});}
+window.loginGoogle=async()=>{
+  const pr=new GoogleAuthProvider();
+  try{await signInWithPopup(auth,pr);}catch(e){
+    if(['auth/popup-blocked','auth/operation-not-supported-in-this-environment','auth/cancelled-popup-request'].includes(e.code))signInWithRedirect(auth,pr);
+    else if(e.code!=='auth/popup-closed-by-user')alert(e.code+": "+e.message);
+  }
+};
+function authMsg(e){
+  const m={'auth/invalid-email':'ইমেল ঠিক নেই।','auth/missing-password':'পাসওয়ার্ড দিন।','auth/weak-password':'পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের হতে হবে।','auth/email-already-in-use':'এই ইমেল দিয়ে আগেই অ্যাকাউন্ট আছে। Login করুন।','auth/invalid-credential':'ইমেল বা পাসওয়ার্ড ভুল।','auth/user-not-found':'এই ইমেলে অ্যাকাউন্ট নেই।','auth/wrong-password':'পাসওয়ার্ড ভুল।','auth/too-many-requests':'অনেকবার চেষ্টা হয়েছে। একটু পরে আবার চেষ্টা করুন।','auth/network-request-failed':'ইন্টারনেট সমস্যা।'};
+  return m[e.code]||(e.code+': '+e.message);
+}
+window.emailSignup=async()=>{const em=$('em').value.trim(),pw=$('pw').value;if(!em||!pw){alert('ইমেল আর পাসওয়ার্ড দিন।');return;}try{await createUserWithEmailAndPassword(auth,em,pw);}catch(e){alert(authMsg(e));}};
+window.emailLogin=async()=>{const em=$('em').value.trim(),pw=$('pw').value;if(!em||!pw){alert('ইমেল আর পাসওয়ার্ড দিন।');return;}try{await signInWithEmailAndPassword(auth,em,pw);}catch(e){alert(authMsg(e));}};
+window.resetPw=async()=>{const em=$('em').value.trim();if(!em){alert('উপরের ঘরে আগে ইমেল লিখুন।');return;}try{await sendPasswordResetEmail(auth,em);alert('পাসওয়ার্ড রিসেটের লিঙ্ক ইমেলে পাঠানো হয়েছে।');}catch(e){alert(authMsg(e));}};
+window.logout=()=>signOut(auth);
+
+const fmt=ms=>new Date(ms).toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'});
+const fmtT=ms=>new Date(ms).toLocaleString('en-GB',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'});
 window.showOrder=(i,quiet)=>{
   const o=(window.ORD||[])[i];if(!o)return;
   if(!quiet)go('detail');
   window.openIdx=i;
   const days=o.days||1,logs=o.logs||[],total=o.total||0;
   let passed=0,dur='Not started yet';
-  if(o.start){
-    passed=Math.min(days,Math.max(0,Math.floor((Date.now()-o.start)/86400000)+1));
-    dur=days+' days ('+fmt(o.start)+' → '+fmt(o.end)+')';
-  }
+  if(o.start){passed=Math.min(days,Math.max(0,Math.floor((Date.now()-o.start)/86400000)+1));dur=days+' days ('+fmt(o.start)+' → '+fmt(o.end)+')';}
   const pct=Math.round(passed/days*100);
   const kv=(k,v)=>'<div class="kv"><span>'+k+'</span><b>'+v+'</b></div>';
-  const ord=o.created?fmtT(o.created.seconds*1000):'';
-  document.getElementById('detailBox').innerHTML=
-    '<h2 style="margin-top:12px">'+o.pkg+'</h2><span class="tag '+o.status+'">'+o.status+'</span>'
+  $('detailBox').innerHTML='<h2 style="margin-top:12px">'+o.pkg+'</h2><span class="tag '+o.status+'">'+o.status+'</span>'
     +'<div class="note" style="margin-top:10px">Day '+passed+'/'+days+'</div><div class="bar"><i style="width:'+pct+'%"></i></div>'
-    +kv('Player UID',o.ffuid)+kv('Nickname',o.nick||'-')+kv('Server',o.server||'-')
-    +kv('Likes delivered',total)+kv('Daily likes',o.daily||220)+kv('Duration',dur)
-    +kv('Days left',o.start?Math.max(0,days-passed):days)+kv('Price',o.price+' BDT')+kv('Ordered',ord)
+    +kv('Player UID',o.ffuid)+kv('Server',o.server||'-')+kv('Likes delivered',total)+kv('Daily likes',o.daily||220)+kv('Duration',dur)
+    +kv('Days left',o.start?Math.max(0,days-passed):days)+kv('Price',o.price+' BDT')+kv('Ordered',o.created?fmtT(o.created.seconds*1000):'')
     +'<h2 style="margin-top:16px">Daily report</h2>'
     +(logs.length?'<table class="logt"><tr><th>Date</th><th>Likes</th><th>Total</th></tr>'+logs.slice().reverse().map(l=>'<tr><td>'+fmtT(l.t)+'</td><td><b>+'+l.likes+'</b></td><td>'+l.total+'</td></tr>').join('')+'</table>':'<p class="note">No likes sent yet.</p>');
 };
 
-const box=document.getElementById('pkgs');
-PACKAGES.forEach((p,i)=>{
-  const d=document.createElement('div');d.className='pkg';
-  d.innerHTML='<div class="top"><div><b>'+p.name+'</b><small>'+p.desc+'</small></div><div class="price">'+p.price+' BDT</div></div>'
-    +'<ul class="feat">'+p.feat.map(f=>'<li>'+f+'</li>').join('')+'</ul>';
-  d.onclick=()=>{document.querySelectorAll('#pkgs .pkg').forEach(x=>x.classList.remove('active'));d.classList.add('active');chosen=p;};
-  box.appendChild(d);
-});
-
 onAuthStateChanged(auth,async(u)=>{
-  if(!u){document.getElementById('login').style.display='block';document.getElementById('app').style.display='none';return;}
+  if(!u){$('login').style.display='block';$('app').style.display='none';return;}
   user=u;
   const ref=doc(db,'users',u.uid);
   const snap=await getDoc(ref);
   if(!snap.exists()){await setDoc(ref,{name:u.displayName||'',email:u.email,balance:0,created:serverTimestamp()});}
-  document.getElementById('login').style.display='none';
-  document.getElementById('app').style.display='block';
-  document.getElementById('hello').innerText='Hi, '+(u.displayName||'there');
-  document.getElementById('pName').innerText=u.displayName||'';
-  document.getElementById('pMail').innerText=u.email;
-  if(u.email===ADMIN_EMAIL)document.getElementById('adminBtn').style.display='block';
+  $('login').style.display='none';$('app').style.display='block';
+  $('hello').innerText='Hi, '+(u.displayName||'there');
+  $('av').innerText=(u.displayName||u.email||'N')[0].toUpperCase();
+  $('pName').innerText=u.displayName||'';$('pMail').innerText=u.email;
+  if(u.email===ADMIN_EMAIL)$('adminBtn').style.display='block';
 
   onSnapshot(ref,(s)=>{balance=(s.data()||{}).balance||0;
-    document.getElementById('hdrBal').innerText=balance+' BDT';
-    document.getElementById('bigBal').innerText=balance+' BDT';});
+    $('hdrBal').innerText='৳'+balance;$('bigBal').innerText='৳'+balance;updOrder();});
 
   onSnapshot(query(collection(db,'orders'),where('uid','==',u.uid)),(qs)=>{
     const items=qs.docs.map(d=>d.data()).sort((a,b)=>(b.created?.seconds||0)-(a.created?.seconds||0));
     window.ORD=items;
-    const html=items.map((o,i)=>'<div class="row" style="cursor:pointer" onclick="showOrder('+i+')"><b>'+o.pkg+'</b> - '+o.price+' BDT<br>UID: '+o.ffuid+'<br><span class="tag '+o.status+'">'+o.status+'</span> <span class="note">Details &rsaquo;</span></div>').join('')||'<p class="note">No orders yet.</p>';
+    $('orderList').innerHTML=items.map((o,i)=>'<div class="row" style="cursor:pointer" onclick="showOrder('+i+')"><b>'+o.pkg+'</b> - '+o.price+' BDT<br>UID: '+o.ffuid+'<br><span class="tag '+o.status+'">'+o.status+'</span> <span class="note">Details &rsaquo;</span></div>').join('')||'<p class="note">No orders yet.</p>';
     if(window.openIdx!=null)showOrder(window.openIdx,true);
-    document.getElementById('orderList').innerHTML=html;
-    document.getElementById('recent').innerHTML=items.slice(0,3).map(o=>'<div class="row"><b>'+o.pkg+'</b> <span class="tag '+o.status+'">'+o.status+'</span></div>').join('')||'<p class="note">No orders yet.</p>';
+    $('recent').innerHTML=items.slice(0,3).map(o=>'<div class="row"><b>'+o.pkg+'</b> <span class="tag '+o.status+'">'+o.status+'</span></div>').join('')||'<p class="note">No orders yet.</p>';
   });
 
   onSnapshot(query(collection(db,'topups'),where('uid','==',u.uid)),(qs)=>{
     const items=qs.docs.map(d=>d.data()).sort((a,b)=>(b.created?.seconds||0)-(a.created?.seconds||0));
-    document.getElementById('topupList').innerHTML=items.map(t=>'<div class="row">'+t.amount+' BDT - TrxID '+t.trx+'<br><span class="tag '+t.status+'">'+t.status+'</span></div>').join('')||'<p class="note">No payments yet.</p>';
+    $('topupList').innerHTML=items.map(t=>'<div class="row">'+t.amount+' BDT - TrxID '+t.trx+'<br><span class="tag '+t.status+'">'+t.status+'</span></div>').join('')||'<p class="note">No payments yet.</p>';
   });
 });
 
 window.sendTopup=async()=>{
-  const amt=Number(document.getElementById('tAmt').value);
-  const trx=document.getElementById('tTrx').value.trim().toUpperCase();
+  const amt=Number($('tAmt').value);
+  const trx=$('tTrx').value.trim().toUpperCase();
   if(!(amt>0)){alert('Enter the amount.');return;}
-  if(!/^[A-Z0-9]{10}$/.test(trx)){alert('TrxID ঠিক নেই। bKash TrxID সাধারণত ডাই বড় হাতের অক্ষর আর সংখ্যা মিলিয়ে ১০ অক্ষরের হয়, যেমন ০০০০০০০০০০ নয়, কিন্তু দশ অক্ষরের। আবার দেখে লিখুন।');return;}
-
-  // এই TrxID আগে ব্যবহার হয়েছে কি না চেক
+  if(!/^[A-Z0-9]{10}$/.test(trx)){alert('TrxID ঠিক নেই। ১০ অক্ষরের (বড় হাতের অক্ষর ও সংখ্যা) TrxID দিন।');return;}
   try{
     const dup=await getDocs(query(collection(db,'topups'),where('trx','==',trx),limit(1)));
     if(!dup.empty){alert('এই TrxID আগেই জমা দেওয়া হয়েছে। নতুন TrxID দিন।');return;}
   }catch(e){console.log('Dup check failed',e);}
-
   await addDoc(collection(db,'topups'),{uid:user.uid,email:user.email,amount:amt,trx:trx,status:'pending',created:serverTimestamp()});
-  try{
-    await emailjs.send('service_2e24ltk','template_mw99aun',{
-      package:'ADD FUNDS',
-      price:amt,
-      ff_uid:'TrxID: '+trx,
-      user_email:user.email,
-      user_name:user.displayName||''
-    });
-  }catch(e){console.log('Email failed',e);}
-  document.getElementById('tAmt').value='';document.getElementById('tTrx').value='';
+  try{await emailjs.send('service_2e24ltk','template_mw99aun',{package:'ADD FUNDS',price:amt,ff_uid:'TrxID: '+trx,user_email:user.email,user_name:user.displayName||''});}catch(e){console.log('Email failed',e);}
+  $('tAmt').value='';$('tTrx').value='';
   alert('Payment submitted. It will be approved after verification.');
 };
 
 window.placeOrder=async()=>{
-  const ffuid=document.getElementById('uid').value.trim();
-  if(!chosen){alert('Please select a package.');return;}
+  if(!chosen)return;
+  if(balance<chosen.price){go('wallet');return;}
+  const ffuid=$('uid').value.trim();
   if(ffuid.length<6){alert('Enter a valid Free Fire UID.');return;}
-  if(balance<chosen.price){alert('Not enough balance. Please add funds first.');go('wallet');return;}
-  await addDoc(collection(db,'orders'),{uid:user.uid,email:user.email,pkg:chosen.name,price:chosen.price,ffuid:ffuid,server:document.getElementById('srv').value,days:chosen.days,daily:220,total:0,logs:[],status:'pending',created:serverTimestamp()});
-  try{
-    await emailjs.send('service_2e24ltk','template_mw99aun',{
-      package:chosen.name,
-      price:chosen.price,
-      ff_uid:ffuid,
-      user_email:user.email,
-      user_name:user.displayName||''
-    });
-  }catch(e){console.log('Email failed',e);}
+  await addDoc(collection(db,'orders'),{uid:user.uid,email:user.email,pkg:chosen.name,price:chosen.price,ffuid:ffuid,server:$('srv').value,days:chosen.days,daily:220,total:0,logs:[],status:'pending',created:serverTimestamp()});
+  try{await emailjs.send('service_2e24ltk','template_mw99aun',{package:chosen.name,price:chosen.price,ff_uid:ffuid,user_email:user.email,user_name:user.displayName||''});}catch(e){console.log('Email failed',e);}
+  $('uid').value='';
   alert('Order placed. We will start it soon.');
   go('orders');
 };
