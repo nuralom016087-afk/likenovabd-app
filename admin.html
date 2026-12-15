@@ -4,29 +4,50 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>LikeNovaBD Admin</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box;margin:0;padding:0;font-family:Arial,Helvetica,sans-serif}
-body{background:linear-gradient(180deg,#050b14,#0b1a2b);color:#e8f1f8;min-height:100vh;padding-bottom:40px}
-header{background:rgba(255,255,255,.06);padding:14px 16px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid rgba(25,198,255,.25);position:sticky;top:0}
-.logo{font-size:18px;font-weight:bold}.logo span{color:#19c6ff}
-.card{margin:16px;padding:16px;border-radius:16px;background:rgba(255,255,255,.07);border:1px solid rgba(25,198,255,.25)}
-.card h2{color:#19c6ff;font-size:18px;margin-bottom:12px}
-.row{background:rgba(255,255,255,.06);border-radius:12px;padding:12px;margin-bottom:10px;font-size:14px;line-height:1.6}
-button{padding:10px 14px;border:none;border-radius:10px;background:linear-gradient(135deg,#0f8fc4,#19c6ff);color:#04121f;font-size:14px;font-weight:bold;cursor:pointer;margin:6px 6px 0 0}
-button.red{background:#b83a3a;color:#fff}
-button.ghost{background:transparent;color:#19c6ff;border:1px solid #19c6ff}
-.tag{display:inline-block;padding:2px 10px;border-radius:10px;font-size:12px;font-weight:bold}
-.pending{background:#5c4a00;color:#ffd24d}.processing{background:#0d3b66;color:#6cc4ff}.completed,.approved{background:#0b4a2a;color:#5be38f}.rejected,.cancelled{background:#5c1414;color:#ff7a7a}
-.note{font-size:13px;color:#8fb0c6}
-.bal{float:right;background:rgba(25,198,255,.18);color:#19c6ff;padding:4px 12px;border-radius:10px;font-weight:bold}
-#custSearch{width:100%;padding:12px;border:1px solid rgba(25,198,255,.35);background:#0e2236;color:#fff;border-radius:12px;font-size:15px;margin-bottom:12px;outline:none}
+*{box-sizing:border-box;margin:0;padding:0;font-family:"Outfit",Arial,Helvetica,sans-serif}
+body{background:#f1f3f9;color:#1a2233;min-height:100vh;padding-bottom:40px}
+header{background:#fff;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #e6e8f0;position:sticky;top:0;z-index:5}
+.logo{font-size:20px;font-weight:700}.logo span{color:#ea580c}
+
+/* উপরের মেনু বক্স */
+.menu{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:16px}
+.mbox{position:relative;border-radius:24px;padding:16px;min-height:130px;display:flex;flex-direction:column;justify-content:space-between;cursor:pointer;border:2px solid transparent;background:linear-gradient(135deg,#fbd3c9,#fff6f2);transition:border-color .15s}
+.mbox.alt{background:linear-gradient(135deg,#fde6c0,#fffaf0)}
+.mbox.wide{grid-column:span 2;min-height:110px}
+.mbox.on{border-color:#ea580c}
+.ico{width:48px;height:48px;border-radius:14px;background:#fff7f2;display:grid;place-items:center;font-size:22px}
+.mbox b{font-size:19px;font-weight:600}
+.arrow{position:absolute;right:16px;bottom:14px;color:#ea580c;font-size:24px}
+
+.sec{margin:0 16px 16px}
+.sec h2{font-size:22px;font-weight:700;margin-bottom:12px}
+
+/* অর্ডারের ভেতরের বক্স */
+.sub{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
+.sbox{border-radius:20px;padding:14px 6px;text-align:center;cursor:pointer;border:2px solid transparent;background:linear-gradient(135deg,#fbd3c9,#fff6f2)}
+.sbox:nth-child(2){background:linear-gradient(135deg,#fde6c0,#fffaf0)}
+.sbox.on{border-color:#ea580c}
+.sbox .n{font-size:28px;font-weight:700;color:#c2410c;line-height:1.1}
+.sbox .l{font-size:14px;font-weight:500;margin-top:2px}
+
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.row{background:linear-gradient(135deg,#fde8de,#fff);border:1px solid #efe3de;border-radius:22px;padding:16px;font-size:14px;line-height:1.7;word-break:break-word}
+.row:nth-child(even){background:linear-gradient(135deg,#fdeccd,#fff)}
+.row b{font-size:16px}
+
+button{padding:10px 14px;border:none;border-radius:12px;background:#ea580c;color:#fff;font-size:14px;font-weight:600;cursor:pointer;margin:8px 6px 0 0}
+button.red{background:#b91c1c}
+button.ghost{background:transparent;color:#ea580c;border:1px solid #ea580c;margin:0}
+.tag{display:inline-block;padding:2px 10px;border-radius:10px;font-size:12px;font-weight:600}
+.pending{background:#fff1c2;color:#8a6100}.processing{background:#dbeafe;color:#1e40af}.completed,.approved{background:#d1fae5;color:#065f46}.rejected,.cancelled{background:#fee2e2;color:#991b1b}
+.note{font-size:13px;color:#7a8499}
+.bal{float:right;background:#fff;color:#c2410c;border:1px solid #f3c9b8;padding:4px 12px;border-radius:12px;font-weight:700;margin-left:8px}
+#custSearch{width:100%;padding:14px;border:1px solid #ecd9d0;background:#fff;color:#1a2233;border-radius:16px;font-size:15px;margin-bottom:12px;outline:none}
+#custSearch:focus{border-color:#ea580c}
 #login,#denied{text-align:center;padding:60px 20px}
-.mainTabs{display:flex;gap:6px;margin:16px 16px 0}
-.mainTabs button{flex:1;margin:0;padding:14px 4px;background:transparent;color:#19c6ff;border:1px solid #19c6ff;font-size:15px}
-.mainTabs button.on{background:linear-gradient(135deg,#0f8fc4,#19c6ff);color:#04121f}
-.tabs{display:flex;gap:6px;margin-bottom:12px}
-.tabs button{flex:1;margin:0;padding:12px 4px;background:transparent;color:#19c6ff;border:1px solid #19c6ff;font-size:14px}
-.tabs button.on{background:linear-gradient(135deg,#0f8fc4,#19c6ff);color:#04121f}
+#login button,#denied button{margin:0}
 </style>
 </head>
 <body>
@@ -44,36 +65,42 @@ button.ghost{background:transparent;color:#19c6ff;border:1px solid #19c6ff}
 
 <div id="panel" style="display:none">
   <header>
-    <div class="logo">Like<span>Nova</span>BD Admin</div>
+    <div class="logo">Like <span>Nova</span> BD Admin</div>
     <button class="ghost" onclick="location.href='index.html'">Back</button>
   </header>
 
-  <div class="mainTabs">
-    <button id="mt-cust" class="on" onclick="setMain('cust')">Customers</button>
-    <button id="mt-pay" onclick="setMain('pay')">Payments</button>
-    <button id="mt-ord" onclick="setMain('ord')">Orders</button>
+  <div class="menu">
+    <div class="mbox on" id="mt-cust" onclick="setMain('cust')">
+      <div class="ico">👥</div><b>Customers</b><span class="arrow">→</span>
+    </div>
+    <div class="mbox alt" id="mt-pay" onclick="setMain('pay')">
+      <div class="ico">💳</div><b>Payments</b><span class="arrow">→</span>
+    </div>
+    <div class="mbox wide" id="mt-ord" onclick="setMain('ord')">
+      <div class="ico">📦</div><b>Orders</b><span class="arrow">→</span>
+    </div>
   </div>
 
-  <div class="card sec" id="sec-cust">
+  <div class="sec" id="sec-cust">
     <h2>Customers</h2>
     <input id="custSearch" type="text" placeholder="Search by name or email">
     <div class="note" id="custCount" style="margin-bottom:10px"></div>
-    <div id="custList"></div>
+    <div class="list" id="custList"></div>
   </div>
 
-  <div class="card sec" id="sec-pay" style="display:none">
+  <div class="sec" id="sec-pay" style="display:none">
     <h2>Pending Payments</h2>
-    <div id="topupList"></div>
+    <div class="list" id="topupList"></div>
   </div>
 
-  <div class="card sec" id="sec-ord" style="display:none">
+  <div class="sec" id="sec-ord" style="display:none">
     <h2>Orders</h2>
-    <div class="tabs">
-      <button id="tab-new" class="on" onclick="setTab('new')">New</button>
-      <button id="tab-run" onclick="setTab('run')">Running</button>
-      <button id="tab-fin" onclick="setTab('fin')">Finished</button>
+    <div class="sub">
+      <div class="sbox on" id="tab-new" onclick="setTab('new')"><div class="n" id="n-new">0</div><div class="l">New</div></div>
+      <div class="sbox" id="tab-run" onclick="setTab('run')"><div class="n" id="n-run">0</div><div class="l">Running</div></div>
+      <div class="sbox" id="tab-fin" onclick="setTab('fin')"><div class="n" id="n-fin">0</div><div class="l">Finished</div></div>
     </div>
-    <div id="orderList"></div>
+    <div class="list" id="orderList"></div>
   </div>
 </div>
 
@@ -168,131 +195,4 @@ window.setMain=(m)=>{
 };
 window.setTab=(t)=>{
   curTab=t;
-  ['new','run','fin'].forEach(k=>document.getElementById('tab-'+k).classList.toggle('on',k===t));
-  renderOrders();
-};
-function renderOrders(){
-  const counts={new:0,run:0,fin:0};
-  allOrders.forEach(o=>counts[orderTab(o.data)]++);
-  document.getElementById('tab-new').innerText='New ('+counts.new+')';
-  document.getElementById('tab-run').innerText='Running ('+counts.run+')';
-  document.getElementById('tab-fin').innerText='Finished ('+counts.fin+')';
-  const items=allOrders.filter(o=>orderTab(o.data)===curTab);
-  {
-    document.getElementById('orderList').innerHTML=items.map(o=>{
-      const x=o.data;
-      let btns='';
-      if(x.status==='pending'){
-        btns='<button onclick="setOrder(\''+o.id+'\',\'processing\')">Processing</button><button class="red" onclick="refundOrder(\''+o.id+'\')">Cancel</button>';
-      }else if(x.status==='processing'){
-        btns='<button onclick="setOrder(\''+o.id+'\',\'completed\')">Completed</button><button class="red" onclick="refundOrder(\''+o.id+'\')">Cancel</button>';
-      }
-      if(x.status==='completed'&&x.start&&(Number(x.total)||0)<(Number(x.days)||1)*(Number(x.daily)||220)){
-        btns+='<button onclick="addLikes(\''+o.id+'\')">Add Likes</button>';
-      }
-      const sent=x.start?'<br>Likes delivered: '+(x.total||0)+' / '+((Number(x.days)||1)*(Number(x.daily)||220)):'';
-      const dates=x.start?'<br>Start: '+new Date(x.start).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})+'<br>End: '+new Date(x.end).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}):'';
-      return '<div class="row"><b>'+x.pkg+'</b> - '+x.price+' BDT<br>FF UID: '+x.ffuid+'<br>'+x.email+'<br><span class="tag '+x.status+'">'+x.status+'</span>'+dates+sent+'<br>'+btns+'</div>';
-    }).join('')||'<p class="note">No orders here.</p>';
-  }
-}
-
-window.approveTopup=async(id)=>{
-  if(!confirm('Approve this payment and add balance?'))return;
-  try{
-    // একই TrxID আগে approved হয়েছে কি না চেক
-    const cur=await getDocs(query(collection(db,'topups'),where('status','==','approved')));
-    const thisTrx=(await getDocs(query(collection(db,'topups')))).docs.find(d=>d.id===id);
-    const trxVal=thisTrx?(thisTrx.data().trx||'').toUpperCase():'';
-    if(trxVal&&cur.docs.some(d=>(d.data().trx||'').toUpperCase()===trxVal)){
-      alert('এই TrxID আগেই approved হয়েছে। Reject করুন।');
-      return;
-    }
-    await runTransaction(db,async(tx)=>{
-      const tRef=doc(db,'topups',id);
-      const tSnap=await tx.get(tRef);
-      const t=tSnap.data();
-      if(!t||t.status!=='pending')throw new Error('Already handled');
-      const uRef=doc(db,'users',t.uid);
-      const uSnap=await tx.get(uRef);
-      const bal=(uSnap.data()||{}).balance||0;
-      tx.update(uRef,{balance:bal+Number(t.amount)});
-      tx.update(tRef,{status:'approved'});
-    });
-  }catch(e){alert('Failed: '+e.message);}
-};
-
-window.rejectTopup=async(id)=>{
-  if(!confirm('Reject this payment?'))return;
-  try{await updateDoc(doc(db,'topups',id),{status:'rejected'});}catch(e){alert('Failed: '+e.message);}
-};
-
-// Processing চাপলে শুধু স্ট্যাটাস বদলায়। Completed চাপলে ওয়ালেট থেকে দাম কাটে এবং শুরু ও শেষ তারিখ সেভ হয়।
-window.setOrder=async(id,status)=>{
-  if(status==='completed'&&!confirm('Complete this order and deduct the price from the wallet?'))return;
-  try{
-    await runTransaction(db,async(tx)=>{
-      const oRef=doc(db,'orders',id);
-      const oSnap=await tx.get(oRef);
-      if(!oSnap.exists())throw new Error('Order not found');
-      const o=oSnap.data();
-      if(o.status!=='pending'&&o.status!=='processing')throw new Error('Order already finished');
-
-      const upd={status:status};
-
-      if(status==='completed'){
-        const uRef=doc(db,'users',o.uid);
-        const uSnap=await tx.get(uRef);
-        const bal=(uSnap.data()||{}).balance||0;
-        const price=Number(o.price);
-        if(bal<price)throw new Error('Customer balance is not enough. Cancel this order.');
-        tx.update(uRef,{balance:bal-price});
-
-        // শুরু ও শেষ তারিখ (৭ দিনের প্ল্যান)
-        const startMs=Date.now();
-        upd.start=startMs;
-        upd.end=startMs+(Number(o.days)||1)*86400000;
-      }
-
-      tx.update(oRef,upd);
-    });
-  }catch(e){alert('Failed: '+e.message);}
-};
-
-// Add Likes চাপলে ওই দিনের লাইক সংখ্যা জিজ্ঞেস করে logs এ সেভ করে এবং total বাড়ায়।
-window.addLikes=async(id)=>{
-  const v=prompt('Likes sent today?','220');
-  if(v===null)return;
-  const n=Number(v);
-  if(!(n>0)){alert('Enter a valid number.');return;}
-  try{
-    await runTransaction(db,async(tx)=>{
-      const oRef=doc(db,'orders',id);
-      const oSnap=await tx.get(oRef);
-      if(!oSnap.exists())throw new Error('Order not found');
-      const o=oSnap.data();
-      if(o.status!=='completed'||!o.start)throw new Error('Order is not running');
-      const lastLog=(o.logs||[]).slice(-1)[0];
-      if(lastLog&&new Date(lastLog.t).toDateString()===new Date().toDateString())throw new Error('Today likes already added for this order.');
-      const newTotal=(Number(o.total)||0)+n;
-      tx.update(oRef,{total:newTotal,logs:arrayUnion({t:Date.now(),likes:n,total:newTotal})});
-    });
-  }catch(e){alert('Failed: '+e.message);}
-};
-
-// Cancel চাপলে শুধু অর্ডার বাতিল হয়, টাকা ফেরত দেয় না কারণ টাকা এখনো কাটা হয়নি।
-window.refundOrder=async(id)=>{
-  if(!confirm('Cancel this order?'))return;
-  try{
-    await runTransaction(db,async(tx)=>{
-      const oRef=doc(db,'orders',id);
-      const oSnap=await tx.get(oRef);
-      const o=oSnap.data();
-      if(!o||(o.status!=='pending'&&o.status!=='processing'))throw new Error('Cannot cancel this order');
-      tx.update(oRef,{status:'cancelled'});
-    });
-  }catch(e){alert('Failed: '+e.message);}
-};
-</script>
-</body>
-</html>
+  ['new','run','fin'].
