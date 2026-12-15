@@ -401,7 +401,7 @@ window.sendTopup=async()=>{
   try{
     await addDoc(collection(db,'topups'),{uid:user.uid,email:user.email,amount:amt,trx:trx,status:'pending',created:serverTimestamp()});
   }catch(e){toast('জমা দেওয়া যায়নি। আবার চেষ্টা করুন।','err');return;}
-  try{await emailjs.send('service_2e24ltk','template_mw99aun',{package:'ADD FUNDS',price:amt,ff_uid:'TrxID: '+trx,user_email:user.email,user_name:user.displayName||''});}catch(e){console.log('Email failed',e);}
+  emailjs.send('service_2e24ltk','template_mw99aun',{package:'ADD FUNDS',price:amt,ff_uid:'TrxID: '+trx,user_email:user.email,user_name:user.displayName||''}).catch(e=>console.log('Email failed',e));
   $('wAmt').value='';$('tTrx').value='';
   toast('পেমেন্ট জমা হয়েছে। যাচাইয়ের পর ব্যালেন্স যোগ হবে।','ok');
   go('wallet');
@@ -415,7 +415,7 @@ window.placeOrder=async()=>{
   try{
     await addDoc(collection(db,'orders'),{uid:user.uid,email:user.email,pkg:chosen.name,price:chosen.price,ffuid:ffuid,server:$('srv').value,days:chosen.days,daily:220,total:0,logs:[],status:'pending',created:serverTimestamp()});
   }catch(e){toast('অর্ডার দেওয়া যায়নি। আবার চেষ্টা করুন।','err');return;}
-  try{await emailjs.send('service_2e24ltk','template_mw99aun',{package:chosen.name,price:chosen.price,ff_uid:ffuid,user_email:user.email,user_name:user.displayName||''});}catch(e){console.log('Email failed',e);}
+  emailjs.send('service_2e24ltk','template_mw99aun',{package:chosen.name,price:chosen.price,ff_uid:ffuid,user_email:user.email,user_name:user.displayName||''}).catch(e=>console.log('Email failed',e));
   $('uid').value='';
   toast('অর্ডার হয়েছে। আমরা শীঘ্রই শুরু করব।','ok');
   go('orders');
