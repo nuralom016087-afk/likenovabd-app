@@ -28,7 +28,6 @@ input,select{width:100%;padding:14px;border:1px solid #cdd3e2;background:#fff;bo
 input:focus,select:focus{border-color:#ea580c}
 button{width:100%;padding:15px;border:none;border-radius:16px;background:linear-gradient(135deg,#ea580c,#f98a3d);color:#fff;font-size:16px;font-weight:600;cursor:pointer;margin:6px 0;box-shadow:0 8px 18px rgba(234,88,12,.28)}
 button.ghost{background:#fff;color:#111827;border:1px solid #cdd3e2;box-shadow:none}
-
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:22px 12px;padding:14px 16px 4px}
 .pkg{position:relative;padding:16px 14px 18px;border-radius:26px;border:1px solid #d9deea;background:linear-gradient(135deg,var(--g),#fff 85%);cursor:pointer}
 .pkg:last-child:nth-child(odd){grid-column:1/-1}
@@ -38,7 +37,6 @@ button.ghost{background:#fff;color:#111827;border:1px solid #cdd3e2;box-shadow:n
 .ico svg{width:24px;height:24px;fill:currentColor}
 .pkg h3{font-size:17px;margin:10px 0 2px}
 .pp{font-size:24px;font-weight:700;color:#c2410c}.pp small{font-size:12px;font-weight:500;color:#6b7280}
-
 .row{background:#fff;border:1px solid #e3e7f1;border-radius:18px;padding:12px 14px;margin-bottom:8px;font-size:14px;line-height:1.6}
 .row.sel{border:2px solid #ea580c;background:#fff7f1}
 .tag{display:inline-block;padding:2px 10px;border-radius:10px;font-size:12px;font-weight:600}
@@ -50,7 +48,6 @@ button.ghost{background:#fff;color:#111827;border:1px solid #cdd3e2;box-shadow:n
 .num{background:#fff1e8;color:#c2410c;padding:6px 10px;border-radius:10px;font-weight:700}
 .page{display:none}.page.show{display:block}
 #login{text-align:center;padding:50px 20px}#login img{width:120px;height:120px;border-radius:32px;margin-bottom:16px}
-
 nav{position:fixed;left:12px;right:12px;bottom:12px;background:#fff;border:1px solid #e3e7f1;border-radius:30px;box-shadow:0 10px 30px rgba(17,24,39,.2);display:flex;justify-content:space-around;align-items:flex-end;padding:10px 4px 8px;z-index:20}
 nav .it{flex:1;text-align:center;font-size:12px;font-weight:600;color:#6b7280;cursor:pointer}
 nav .it.on{color:#ea580c}
@@ -58,7 +55,6 @@ nav svg{width:24px;height:24px;display:block;margin:0 auto 3px;fill:none;stroke:
 nav .sp{flex:1}
 nav .mid{position:absolute;left:50%;top:-28px;transform:translateX(-50%);width:68px;height:68px;border-radius:50%;background:linear-gradient(135deg,#ea580c,#f98a3d);border:6px solid #fff;color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 20px rgba(234,88,12,.45);cursor:pointer}
 nav .mid svg{width:28px;height:28px;margin:0;fill:currentColor;stroke:none}
-
 #ov{position:fixed;inset:0;background:rgba(15,23,42,.55);opacity:0;pointer-events:none;transition:opacity .25s;z-index:40}
 #ov.show{opacity:1;pointer-events:auto}
 #sheet{position:fixed;left:0;right:0;bottom:0;max-height:92vh;overflow:auto;background:#fff;border-radius:32px 32px 0 0;padding:12px 20px 26px;transform:translateY(105%);transition:transform .35s cubic-bezier(.2,.8,.2,1);z-index:41}
@@ -71,8 +67,6 @@ nav .mid svg{width:28px;height:28px;margin:0;fill:currentColor;stroke:none}
 .feat{list-style:none;margin:14px 0 4px}
 .feat li{display:flex;align-items:center;gap:10px;margin-bottom:9px;font-size:15px}
 .feat li::before{content:"\2713";width:22px;height:22px;border-radius:50%;background:#dcfce7;color:#16a34a;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;flex:none}
-
-/* ওয়ালেট পেজ */
 .wt{font-size:30px;font-weight:700;margin:18px 18px 0}.wt span{color:#ea580c}
 .wbal{display:flex;justify-content:space-between;align-items:center}
 .wbal .note{font-weight:600}
@@ -86,8 +80,6 @@ nav .mid svg{width:28px;height:28px;margin:0;fill:currentColor;stroke:none}
 .amtbox input{border:0;margin:0;font-size:24px;font-weight:600;padding:16px 0}
 .chips{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0 4px}
 .chip{padding:12px 20px;border-radius:24px;background:#fff1e8;border:1px solid #f9c4a3;color:#c2410c;font-weight:700;cursor:pointer;font-size:16px}
-
-/* পেমেন্ট ধাপ ২ */
 .pay{margin:0 0 16px;padding:22px 20px;border-radius:28px;background:linear-gradient(135deg,#f97316,#b45309);color:#fff;position:relative;overflow:hidden}
 .pay::after{content:"";position:absolute;right:-40px;top:-40px;width:160px;height:160px;border-radius:50%;background:rgba(255,255,255,.14)}
 .pay .l{display:flex;align-items:center;gap:12px;padding-bottom:16px;border-bottom:1px dashed rgba(255,255,255,.5);margin-bottom:14px}
@@ -100,11 +92,17 @@ nav .mid svg{width:28px;height:28px;margin:0;fill:currentColor;stroke:none}
 .nb .n{font-size:28px;font-weight:700;color:#c2410c;letter-spacing:1px;margin:6px 0}
 .steps{font-size:15px;line-height:1.9;margin:12px 0}
 .steps b{color:#c2410c}
+#toast{position:fixed;top:16px;left:50%;transform:translate(-50%,-160%);max-width:90%;background:#111827;color:#fff;padding:13px 20px;border-radius:16px;font-size:15px;font-weight:500;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.3);z-index:99999;transition:transform .3s;pointer-events:none}
+#toast.show{transform:translate(-50%,0)}
+#toast.ok{background:#15803d}
+#toast.err{background:#b91c1c}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
 <script>emailjs.init({publicKey:"FiFGNfF1j85vCQfRb"});</script>
 </head>
 <body>
+
+<div id="toast"></div>
 
 <div id="login">
   <img src="1796940023581.jpg" alt="LikeNovaBD">
@@ -141,7 +139,6 @@ nav .mid svg{width:28px;height:28px;margin:0;fill:currentColor;stroke:none}
 
   <div class="page" id="p-detail"><div class="card"><button class="ghost" onclick="go('orders')">&larr; All orders</button><div id="detailBox"></div></div></div>
 
-  <!-- ওয়ালেট: ধাপ ১ -->
   <div class="page" id="p-wallet">
     <div class="wt">Add <span>funds</span></div>
     <div class="card" style="margin-top:14px">
@@ -166,7 +163,6 @@ nav .mid svg{width:28px;height:28px;margin:0;fill:currentColor;stroke:none}
     <div class="card"><h2>My payments</h2><div id="topupList"></div></div>
   </div>
 
-  <!-- ওয়ালেট: ধাপ ২ -->
   <div class="page" id="p-pay">
     <div class="card">
       <button class="ghost" onclick="go('wallet')">&larr; Back</button>
@@ -259,6 +255,16 @@ const auth=getAuth(app);
 const db=getFirestore(app);
 const $=id=>document.getElementById(id);
 
+// alert পপআপের বদলে ছোট বার্তা (toast)
+let toastTimer;
+function toast(msg,kind){
+  const t=$('toast');
+  t.textContent=msg;
+  t.className=(kind||'')+' show';
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(()=>t.classList.remove('show'),3000);
+}
+
 const PACKAGES=[
   {name:"Single Pack (220 Likes)",t:"Single Pack",price:4,days:1,g:"#fbc8b6"},
   {name:"Weekly Plan",t:"7 Day Auto Like",price:30,days:7,g:"#ffe7c2"},
@@ -302,12 +308,11 @@ window.go=(p)=>{
   window.scrollTo(0,0);
 };
 
-/* ওয়ালেট ধাপ ১ ও ২ */
 window.setAmt=(n)=>{$('wAmt').value=n;};
 window.toPay=()=>{
   const a=Number($('wAmt').value);
-  if(!(a>=MIN_AMT)){alert('সর্বনিম্ন ৳'+MIN_AMT+' দিতে হবে।');return;}
-  if(a>MAX_AMT){alert('সর্বোচ্চ ৳'+MAX_AMT+' দেওয়া যাবে।');return;}
+  if(!(a>=MIN_AMT)){toast('সর্বনিম্ন ৳'+MIN_AMT+' দিতে হবে।','err');return;}
+  if(a>MAX_AMT){toast('সর্বোচ্চ ৳'+MAX_AMT+' দেওয়া যাবে।','err');return;}
   payAmount=Math.round(a);
   $('payAmt').innerText=$('payAmt2').innerText='৳'+payAmount;
   $('bkNum').innerText=BKASH_NUMBER;
@@ -315,24 +320,25 @@ window.toPay=()=>{
   go('pay');
 };
 window.copyNum=()=>{
-  try{navigator.clipboard.writeText(BKASH_NUMBER).then(()=>alert('নম্বর কপি হয়েছে।'));}
-  catch(e){prompt('নম্বরটি কপি করুন',BKASH_NUMBER);}
+  try{
+    navigator.clipboard.writeText(BKASH_NUMBER).then(()=>toast('নম্বর কপি হয়েছে।','ok')).catch(()=>toast('কপি করা যায়নি। নম্বরটি চেপে ধরে কপি করুন।','err'));
+  }catch(e){toast('কপি করা যায়নি। নম্বরটি চেপে ধরে কপি করুন।','err');}
 };
 
 window.loginGoogle=async()=>{
   const pr=new GoogleAuthProvider();
   try{await signInWithPopup(auth,pr);}catch(e){
     if(['auth/popup-blocked','auth/operation-not-supported-in-this-environment','auth/cancelled-popup-request'].includes(e.code))signInWithRedirect(auth,pr);
-    else if(e.code!=='auth/popup-closed-by-user')alert(e.code+": "+e.message);
+    else if(e.code!=='auth/popup-closed-by-user')toast(authMsg(e),'err');
   }
 };
 function authMsg(e){
   const m={'auth/invalid-email':'ইমেল ঠিক নেই।','auth/missing-password':'পাসওয়ার্ড দিন।','auth/weak-password':'পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের হতে হবে।','auth/email-already-in-use':'এই ইমেল দিয়ে আগেই অ্যাকাউন্ট আছে। Login করুন।','auth/invalid-credential':'ইমেল বা পাসওয়ার্ড ভুল।','auth/user-not-found':'এই ইমেলে অ্যাকাউন্ট নেই।','auth/wrong-password':'পাসওয়ার্ড ভুল।','auth/too-many-requests':'অনেকবার চেষ্টা হয়েছে। একটু পরে আবার চেষ্টা করুন।','auth/network-request-failed':'ইন্টারনেট সমস্যা।'};
-  return m[e.code]||(e.code+': '+e.message);
+  return m[e.code]||'কিছু একটা সমস্যা হয়েছে। আবার চেষ্টা করুন।';
 }
-window.emailSignup=async()=>{const em=$('em').value.trim(),pw=$('pw').value;if(!em||!pw){alert('ইমেল আর পাসওয়ার্ড দিন।');return;}try{await createUserWithEmailAndPassword(auth,em,pw);}catch(e){alert(authMsg(e));}};
-window.emailLogin=async()=>{const em=$('em').value.trim(),pw=$('pw').value;if(!em||!pw){alert('ইমেল আর পাসওয়ার্ড দিন।');return;}try{await signInWithEmailAndPassword(auth,em,pw);}catch(e){alert(authMsg(e));}};
-window.resetPw=async()=>{const em=$('em').value.trim();if(!em){alert('উপরের ঘরে আগে ইমেল লিখুন।');return;}try{await sendPasswordResetEmail(auth,em);alert('পাসওয়ার্ড রিসেটের লিঙ্ক ইমেলে পাঠানো হয়েছে।');}catch(e){alert(authMsg(e));}};
+window.emailSignup=async()=>{const em=$('em').value.trim(),pw=$('pw').value;if(!em||!pw){toast('ইমেল আর পাসওয়ার্ড দিন।','err');return;}try{await createUserWithEmailAndPassword(auth,em,pw);}catch(e){toast(authMsg(e),'err');}};
+window.emailLogin=async()=>{const em=$('em').value.trim(),pw=$('pw').value;if(!em||!pw){toast('ইমেল আর পাসওয়ার্ড দিন।','err');return;}try{await signInWithEmailAndPassword(auth,em,pw);}catch(e){toast(authMsg(e),'err');}};
+window.resetPw=async()=>{const em=$('em').value.trim();if(!em){toast('উপরের ঘরে আগে ইমেল লিখুন।','err');return;}try{await sendPasswordResetEmail(auth,em);toast('পাসওয়ার্ড রিসেটের লিঙ্ক ইমেলে পাঠানো হয়েছে।','ok');}catch(e){toast(authMsg(e),'err');}};
 window.logout=()=>signOut(auth);
 
 const fmt=ms=>new Date(ms).toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'});
@@ -386,16 +392,18 @@ onAuthStateChanged(auth,async(u)=>{
 window.sendTopup=async()=>{
   const amt=payAmount;
   const trx=$('tTrx').value.trim().toUpperCase();
-  if(!(amt>=MIN_AMT)){alert('আগে টাকার পরিমাণ দিন।');go('wallet');return;}
-  if(!/^[A-Z0-9]{10}$/.test(trx)){alert('TrxID ঠিক নেই। bKash-এর ১০ অক্ষরের (বড় হাতের অক্ষর ও সংখ্যা) TrxID দিন।');return;}
+  if(!(amt>=MIN_AMT)){toast('আগে টাকার পরিমাণ দিন।','err');go('wallet');return;}
+  if(!/^[A-Z0-9]{10}$/.test(trx)){toast('TrxID ঠিক নেই। bKash-এর ১০ অক্ষরের TrxID দিন।','err');return;}
   try{
     const dup=await getDocs(query(collection(db,'topups'),where('trx','==',trx),limit(1)));
-    if(!dup.empty){alert('এই TrxID আগেই জমা দেওয়া হয়েছে। নতুন TrxID দিন।');return;}
+    if(!dup.empty){toast('এই TrxID আগেই জমা দেওয়া হয়েছে। নতুন TrxID দিন।','err');return;}
   }catch(e){console.log('Dup check failed',e);}
-  await addDoc(collection(db,'topups'),{uid:user.uid,email:user.email,amount:amt,trx:trx,status:'pending',created:serverTimestamp()});
+  try{
+    await addDoc(collection(db,'topups'),{uid:user.uid,email:user.email,amount:amt,trx:trx,status:'pending',created:serverTimestamp()});
+  }catch(e){toast('জমা দেওয়া যায়নি। আবার চেষ্টা করুন।','err');return;}
   try{await emailjs.send('service_2e24ltk','template_mw99aun',{package:'ADD FUNDS',price:amt,ff_uid:'TrxID: '+trx,user_email:user.email,user_name:user.displayName||''});}catch(e){console.log('Email failed',e);}
   $('wAmt').value='';$('tTrx').value='';
-  alert('পেমেন্ট জমা হয়েছে। যাচাইয়ের পর ব্যালেন্স যোগ হবে।');
+  toast('পেমেন্ট জমা হয়েছে। যাচাইয়ের পর ব্যালেন্স যোগ হবে।','ok');
   go('wallet');
 };
 
@@ -403,11 +411,13 @@ window.placeOrder=async()=>{
   if(!chosen)return;
   if(balance<chosen.price){go('wallet');return;}
   const ffuid=$('uid').value.trim();
-  if(ffuid.length<6){alert('Enter a valid Free Fire UID.');return;}
-  await addDoc(collection(db,'orders'),{uid:user.uid,email:user.email,pkg:chosen.name,price:chosen.price,ffuid:ffuid,server:$('srv').value,days:chosen.days,daily:220,total:0,logs:[],status:'pending',created:serverTimestamp()});
+  if(ffuid.length<6){toast('সঠিক Free Fire UID দিন।','err');return;}
+  try{
+    await addDoc(collection(db,'orders'),{uid:user.uid,email:user.email,pkg:chosen.name,price:chosen.price,ffuid:ffuid,server:$('srv').value,days:chosen.days,daily:220,total:0,logs:[],status:'pending',created:serverTimestamp()});
+  }catch(e){toast('অর্ডার দেওয়া যায়নি। আবার চেষ্টা করুন।','err');return;}
   try{await emailjs.send('service_2e24ltk','template_mw99aun',{package:chosen.name,price:chosen.price,ff_uid:ffuid,user_email:user.email,user_name:user.displayName||''});}catch(e){console.log('Email failed',e);}
   $('uid').value='';
-  alert('Order placed. We will start it soon.');
+  toast('অর্ডার হয়েছে। আমরা শীঘ্রই শুরু করব।','ok');
   go('orders');
 };
 
