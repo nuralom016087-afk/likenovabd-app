@@ -11,31 +11,35 @@ body{background:#f1f3f9;color:#1a2233;min-height:100vh;padding-bottom:40px}
 header{background:#fff;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #e6e8f0;position:sticky;top:0;z-index:5}
 .logo{font-size:20px;font-weight:700}.logo span{color:#ea580c}
 
-/* উপরের মেনু বক্স */
+/* হোম মেনু বক্স */
 .menu{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:16px}
-.mbox{position:relative;border-radius:24px;padding:16px;min-height:130px;display:flex;flex-direction:column;justify-content:space-between;cursor:pointer;border:2px solid transparent;background:linear-gradient(135deg,#fbd3c9,#fff6f2);transition:border-color .15s}
+.mbox{position:relative;border-radius:24px;padding:16px;min-height:130px;display:flex;flex-direction:column;justify-content:space-between;cursor:pointer;border:2px solid transparent;background:linear-gradient(135deg,#fbd3c9,#fff6f2)}
+.mbox.yellow{background:linear-gradient(135deg,#fde68a,#fffbea)}
 .mbox.alt{background:linear-gradient(135deg,#fde6c0,#fffaf0)}
 .mbox.wide{grid-column:span 2;min-height:110px}
-.mbox.on{border-color:#ea580c}
 .ico{width:48px;height:48px;border-radius:14px;background:#fff7f2;display:grid;place-items:center;font-size:22px}
 .mbox b{font-size:19px;font-weight:600}
 .arrow{position:absolute;right:16px;bottom:14px;color:#ea580c;font-size:24px}
 
-.sec{margin:0 16px 16px}
+.sec{margin:16px 16px}
 .sec h2{font-size:22px;font-weight:700;margin-bottom:12px}
 
-/* অর্ডারের ভেতরের বক্স */
+/* স্ট্যাটাস বক্স: নীল = নতুন, সবুজ = চলছে/অ্যাকসেপ্ট, লাল = রিজেক্ট/শেষ */
 .sub{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
-.sbox{border-radius:20px;padding:14px 6px;text-align:center;cursor:pointer;border:2px solid transparent;background:linear-gradient(135deg,#fbd3c9,#fff6f2)}
-.sbox:nth-child(2){background:linear-gradient(135deg,#fde6c0,#fffaf0)}
-.sbox.on{border-color:#ea580c}
-.sbox .n{font-size:28px;font-weight:700;color:#c2410c;line-height:1.1}
+.sbox{border-radius:20px;padding:14px 6px;text-align:center;cursor:pointer;border:2px solid transparent}
+.sbox .n{font-size:28px;font-weight:700;line-height:1.1}
 .sbox .l{font-size:14px;font-weight:500;margin-top:2px}
+.sbox.blue{background:linear-gradient(135deg,#bfdbfe,#f1f7ff)}.sbox.blue .n{color:#1d4ed8}.sbox.blue.on{border-color:#2563eb}
+.sbox.green{background:linear-gradient(135deg,#a7f3d0,#f1fff9)}.sbox.green .n{color:#047857}.sbox.green.on{border-color:#059669}
+.sbox.red{background:linear-gradient(135deg,#fecaca,#fff4f4)}.sbox.red .n{color:#b91c1c}.sbox.red.on{border-color:#dc2626}
 
 .list{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
-.row{background:linear-gradient(135deg,#fde8de,#fff);border:1px solid #efe3de;border-radius:22px;padding:16px;font-size:14px;line-height:1.7;word-break:break-word}
-.row:nth-child(even){background:linear-gradient(135deg,#fdeccd,#fff)}
+.row{border-radius:22px;padding:16px;font-size:14px;line-height:1.7;word-break:break-word;border:1px solid #e6e8f0;background:#fff}
 .row b{font-size:16px}
+.c-yellow .row{background:linear-gradient(135deg,#fef3c7,#fff);border-color:#f3e3a6}
+.c-blue .row{background:linear-gradient(135deg,#dbeafe,#fff);border-color:#c3d8f7}
+.c-green .row{background:linear-gradient(135deg,#d1fae5,#fff);border-color:#b4ecd2}
+.c-red .row{background:linear-gradient(135deg,#fee2e2,#fff);border-color:#f6c6c6}
 
 button{padding:10px 14px;border:none;border-radius:12px;background:#ea580c;color:#fff;font-size:14px;font-weight:600;cursor:pointer;margin:8px 6px 0 0}
 button.red{background:#b91c1c}
@@ -66,41 +70,50 @@ button.ghost{background:transparent;color:#ea580c;border:1px solid #ea580c;margi
 <div id="panel" style="display:none">
   <header>
     <div class="logo">Like <span>Nova</span> BD Admin</div>
-    <button class="ghost" onclick="location.href='index.html'">Back</button>
+    <button class="ghost" onclick="goBack()">Back</button>
   </header>
 
-  <div class="menu">
-    <div class="mbox on" id="mt-cust" onclick="setMain('cust')">
+  <!-- হোম পেজ -->
+  <div class="menu" id="home">
+    <div class="mbox yellow" onclick="setMain('cust')">
       <div class="ico">👥</div><b>Customers</b><span class="arrow">→</span>
     </div>
-    <div class="mbox alt" id="mt-pay" onclick="setMain('pay')">
+    <div class="mbox alt" onclick="setMain('pay')">
       <div class="ico">💳</div><b>Payments</b><span class="arrow">→</span>
     </div>
-    <div class="mbox wide" id="mt-ord" onclick="setMain('ord')">
+    <div class="mbox wide" onclick="setMain('ord')">
       <div class="ico">📦</div><b>Orders</b><span class="arrow">→</span>
     </div>
   </div>
 
-  <div class="sec" id="sec-cust">
+  <!-- কাস্টমার পেজ (হলুদ) -->
+  <div class="sec" id="sec-cust" style="display:none">
     <h2>Customers</h2>
     <input id="custSearch" type="text" placeholder="Search by name or email">
     <div class="note" id="custCount" style="margin-bottom:10px"></div>
-    <div class="list" id="custList"></div>
+    <div class="list c-yellow" id="custList"></div>
   </div>
 
+  <!-- পেমেন্ট পেজ -->
   <div class="sec" id="sec-pay" style="display:none">
-    <h2>Pending Payments</h2>
-    <div class="list" id="topupList"></div>
+    <h2>Payments</h2>
+    <div class="sub">
+      <div class="sbox blue on" id="ptab-new" onclick="setPTab('new')"><div class="n" id="pn-new">0</div><div class="l">New</div></div>
+      <div class="sbox green" id="ptab-ok" onclick="setPTab('ok')"><div class="n" id="pn-ok">0</div><div class="l">Accepted</div></div>
+      <div class="sbox red" id="ptab-rej" onclick="setPTab('rej')"><div class="n" id="pn-rej">0</div><div class="l">Rejected</div></div>
+    </div>
+    <div class="list c-blue" id="topupList"></div>
   </div>
 
+  <!-- অর্ডার পেজ -->
   <div class="sec" id="sec-ord" style="display:none">
     <h2>Orders</h2>
     <div class="sub">
-      <div class="sbox on" id="tab-new" onclick="setTab('new')"><div class="n" id="n-new">0</div><div class="l">New</div></div>
-      <div class="sbox" id="tab-run" onclick="setTab('run')"><div class="n" id="n-run">0</div><div class="l">Running</div></div>
-      <div class="sbox" id="tab-fin" onclick="setTab('fin')"><div class="n" id="n-fin">0</div><div class="l">Finished</div></div>
+      <div class="sbox blue on" id="tab-new" onclick="setTab('new')"><div class="n" id="n-new">0</div><div class="l">New</div></div>
+      <div class="sbox green" id="tab-run" onclick="setTab('run')"><div class="n" id="n-run">0</div><div class="l">Running</div></div>
+      <div class="sbox red" id="tab-fin" onclick="setTab('fin')"><div class="n" id="n-fin">0</div><div class="l">Finished</div></div>
     </div>
-    <div class="list" id="orderList"></div>
+    <div class="list c-blue" id="orderList"></div>
   </div>
 </div>
 
@@ -135,11 +148,20 @@ onAuthStateChanged(auth,(u)=>{
 
 function sortNew(a,b){return (b.data.created?.seconds||0)-(a.data.created?.seconds||0);}
 
-// তারিখ সুন্দর করে দেখানোর ফাংশন
-function fmtDate(ts){
-  if(!ts||!ts.toDate)return '-';
-  return ts.toDate().toLocaleString('en-GB',{day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'});
-}
+// পেজ বদলানো: হোম থেকে বক্সে চাপলে আলাদা পেজ খোলে, Back চাপলে হোমে ফেরে
+let view='home';
+window.setMain=(m)=>{
+  view=m;
+  document.getElementById('home').style.display=(m==='home')?'grid':'none';
+  ['cust','pay','ord'].forEach(k=>{
+    document.getElementById('sec-'+k).style.display=(k===m)?'block':'none';
+  });
+  window.scrollTo(0,0);
+};
+window.goBack=()=>{
+  if(view==='home')location.href='index.html';
+  else setMain('home');
+};
 
 let allUsers=[];
 function renderCustomers(){
@@ -150,6 +172,37 @@ function renderCustomers(){
 }
 document.getElementById('custSearch').addEventListener('input',renderCustomers);
 
+let allTopups=[],curPTab='new';
+function ptabOf(x){
+  if(x.status==='pending')return 'new';
+  if(x.status==='approved')return 'ok';
+  return 'rej';
+}
+const pColor={new:'blue',ok:'green',rej:'red'};
+window.setPTab=(t)=>{
+  curPTab=t;
+  ['new','ok','rej'].forEach(k=>document.getElementById('ptab-'+k).classList.toggle('on',k===t));
+  renderTopups();
+};
+function renderTopups(){
+  const counts={new:0,ok:0,rej:0};
+  allTopups.forEach(t=>counts[ptabOf(t.data)]++);
+  document.getElementById('pn-new').innerText=counts.new;
+  document.getElementById('pn-ok').innerText=counts.ok;
+  document.getElementById('pn-rej').innerText=counts.rej;
+  const box=document.getElementById('topupList');
+  box.className='list c-'+pColor[curPTab];
+  const items=allTopups.filter(t=>ptabOf(t.data)===curPTab);
+  box.innerHTML=items.map(t=>{
+    const x=t.data;
+    let btns='';
+    if(x.status==='pending'){
+      btns='<button onclick="approveTopup(\''+t.id+'\')">Approve</button><button class="red" onclick="rejectTopup(\''+t.id+'\')">Reject</button>';
+    }
+    return '<div class="row"><b>'+x.amount+' BDT</b> - TrxID '+x.trx+'<br>'+x.email+'<br><span class="tag '+x.status+'">'+x.status+'</span><br>'+btns+'</div>';
+  }).join('')||'<p class="note">No payments here.</p>';
+}
+
 function startListeners(){
   onSnapshot(query(collection(db,'users')),(qs)=>{
     allUsers=qs.docs.map(d=>d.data()).sort((a,b)=>(Number(b.balance)||0)-(Number(a.balance)||0));
@@ -159,15 +212,8 @@ function startListeners(){
   });
 
   onSnapshot(query(collection(db,'topups')),(qs)=>{
-    const items=qs.docs.map(d=>({id:d.id,data:d.data()})).sort(sortNew);
-    document.getElementById('topupList').innerHTML=items.map(t=>{
-      const x=t.data;
-      let btns='';
-      if(x.status==='pending'){
-        btns='<button onclick="approveTopup(\''+t.id+'\')">Approve</button><button class="red" onclick="rejectTopup(\''+t.id+'\')">Reject</button>';
-      }
-      return '<div class="row"><b>'+x.amount+' BDT</b> - TrxID '+x.trx+'<br>'+x.email+'<br><span class="tag '+x.status+'">'+x.status+'</span><br>'+btns+'</div>';
-    }).join('')||'<p class="note">No payments yet.</p>';
+    allTopups=qs.docs.map(d=>({id:d.id,data:d.data()})).sort(sortNew);
+    renderTopups();
   });
 
   onSnapshot(query(collection(db,'orders')),(qs)=>{
@@ -187,12 +233,7 @@ function orderTab(x){
   }
   return 'fin';
 }
-window.setMain=(m)=>{
-  ['cust','pay','ord'].forEach(k=>{
-    document.getElementById('sec-'+k).style.display=(k===m)?'block':'none';
-    document.getElementById('mt-'+k).classList.toggle('on',k===m);
-  });
-};
+const oColor={new:'blue',run:'green',fin:'red'};
 window.setTab=(t)=>{
   curTab=t;
   ['new','run','fin'].forEach(k=>document.getElementById('tab-'+k).classList.toggle('on',k===t));
@@ -204,24 +245,24 @@ function renderOrders(){
   document.getElementById('n-new').innerText=counts.new;
   document.getElementById('n-run').innerText=counts.run;
   document.getElementById('n-fin').innerText=counts.fin;
+  const box=document.getElementById('orderList');
+  box.className='list c-'+oColor[curTab];
   const items=allOrders.filter(o=>orderTab(o.data)===curTab);
-  {
-    document.getElementById('orderList').innerHTML=items.map(o=>{
-      const x=o.data;
-      let btns='';
-      if(x.status==='pending'){
-        btns='<button onclick="setOrder(\''+o.id+'\',\'processing\')">Processing</button><button class="red" onclick="refundOrder(\''+o.id+'\')">Cancel</button>';
-      }else if(x.status==='processing'){
-        btns='<button onclick="setOrder(\''+o.id+'\',\'completed\')">Completed</button><button class="red" onclick="refundOrder(\''+o.id+'\')">Cancel</button>';
-      }
-      if(x.status==='completed'&&x.start&&(Number(x.total)||0)<(Number(x.days)||1)*(Number(x.daily)||220)){
-        btns+='<button onclick="addLikes(\''+o.id+'\')">Add Likes</button>';
-      }
-      const sent=x.start?'<br>Likes delivered: '+(x.total||0)+' / '+((Number(x.days)||1)*(Number(x.daily)||220)):'';
-      const dates=x.start?'<br>Start: '+new Date(x.start).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})+'<br>End: '+new Date(x.end).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}):'';
-      return '<div class="row"><b>'+x.pkg+'</b> - '+x.price+' BDT<br>FF UID: '+x.ffuid+'<br>'+x.email+'<br><span class="tag '+x.status+'">'+x.status+'</span>'+dates+sent+'<br>'+btns+'</div>';
-    }).join('')||'<p class="note">No orders here.</p>';
-  }
+  box.innerHTML=items.map(o=>{
+    const x=o.data;
+    let btns='';
+    if(x.status==='pending'){
+      btns='<button onclick="setOrder(\''+o.id+'\',\'processing\')">Processing</button><button class="red" onclick="refundOrder(\''+o.id+'\')">Cancel</button>';
+    }else if(x.status==='processing'){
+      btns='<button onclick="setOrder(\''+o.id+'\',\'completed\')">Completed</button><button class="red" onclick="refundOrder(\''+o.id+'\')">Cancel</button>';
+    }
+    if(x.status==='completed'&&x.start&&(Number(x.total)||0)<(Number(x.days)||1)*(Number(x.daily)||220)){
+      btns+='<button onclick="addLikes(\''+o.id+'\')">Add Likes</button>';
+    }
+    const sent=x.start?'<br>Likes delivered: '+(x.total||0)+' / '+((Number(x.days)||1)*(Number(x.daily)||220)):'';
+    const dates=x.start?'<br>Start: '+new Date(x.start).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})+'<br>End: '+new Date(x.end).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}):'';
+    return '<div class="row"><b>'+x.pkg+'</b> - '+x.price+' BDT<br>FF UID: '+x.ffuid+'<br>'+x.email+'<br><span class="tag '+x.status+'">'+x.status+'</span>'+dates+sent+'<br>'+btns+'</div>';
+  }).join('')||'<p class="note">No orders here.</p>';
 }
 
 window.approveTopup=async(id)=>{
