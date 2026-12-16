@@ -50,6 +50,7 @@ button.ghost{background:transparent;color:#ea580c;border:1px solid #ea580c;margi
 #custSearch:focus{border-color:#ea580c}
 #login,#denied{text-align:center;padding:60px 20px}
 #login button,#denied button{margin:0}
+#oldBar button{margin:0 8px 0 0}
 </style>
 </head>
 <body>
@@ -107,7 +108,10 @@ button.ghost{background:transparent;color:#ea580c;border:1px solid #ea580c;margi
       <div class="sbox green" id="tab-run" onclick="setTab('run')"><div class="n" id="n-run">0</div><div class="l">Running</div></div>
       <div class="sbox red" id="tab-fin" onclick="setTab('fin')"><div class="n" id="n-fin">0</div><div class="l">Finished</div></div>
     </div>
-    <div id="oldBar" style="display:none;margin-bottom:12px"><button class="ghost" id="oldBtn" onclick="toggleOld()">Show Old (3+ days)</button></div>
+    <div id="oldBar" style="display:none;margin-bottom:12px">
+      <button class="ghost" id="oldBtn" onclick="toggleOld()">Show Old (3+ days)</button>
+      <button class="red" id="delOldBtn" style="display:none" onclick="deleteOld()">Delete All Old</button>
+    </div>
     <div class="list c-blue" id="orderList"></div>
   </div>
 </div>
@@ -115,7 +119,7 @@ button.ghost{background:transparent;color:#ea580c;border:1px solid #ea580c;margi
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import {getAuth,GoogleAuthProvider,signInWithPopup,onAuthStateChanged} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import {getFirestore,doc,collection,query,where,getDocs,onSnapshot,runTransaction,updateDoc,Timestamp,arrayUnion,increment} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import {getFirestore,doc,collection,query,where,getDocs,onSnapshot,runTransaction,updateDoc,writeBatch,Timestamp,arrayUnion,increment} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 const firebaseConfig={
   apiKey:"AIzaSyBQMxPwrpXhnKmWKCqm_DO8Wbnnu2wgWsY",
@@ -216,9 +220,7 @@ function startListeners(){
   });
 }
 
-// ===== বদলানো অংশ ১: অর্ডার কোন ট্যাবে পড়বে =====
-// সিঙ্গেল প্যাক (১ দিন) Completed হলেই সরাসরি Finished।
-// বড় প্যাকেজ (২ দিন বা বেশি) শেষ তারিখ পর্যন্ত Running, লাইক কম গেলেও কিছু আসে যায় না।
+// ===== অর্ডার কোন ট্যাবে পড়বে =====
 let allOrders=[],curTab='new',showOld=false;
 const KEEP_MS=3*86400000;
 function isOld(x){
@@ -252,6 +254,8 @@ function renderOrders(){
   const oldBar=document.getElementById('oldBar');
   oldBar.style.display=(curTab==='fin')?'block':'none';
   document.getElementById('oldBtn').innerText=showOld?'Hide Old (3+ days)':'Show Old (3+ days)';
+  // ===== নতুন: Delete All Old বাটন শুধু Show Old চালু থাকলে দেখাবে =====
+  document.getElementById('delOldBtn').style.display=showOld?'inline-block':'none';
   const items=allOrders.filter(o=>orderTab(o.data)===curTab&&(curTab!=='fin'||showOld||!isOld(o.data)));
   box.innerHTML=items.map(o=>{
     const x=o.data;
@@ -261,8 +265,6 @@ function renderOrders(){
     }else if(x.status==='processing'){
       btns='<button onclick="setOrder(\''+o.id+'\',\'completed\')">Completed</button><button class="red" onclick="refundOrder(\''+o.id+'\')">Cancel</button>';
     }
-    // ===== বদলানো অংশ ২: Add Likes বাটন =====
-    // সিঙ্গেল প্যাকে একবার লাইক লিখলে বাটন চলে যায়। বড় প্যাকেজে Running থাকা পর্যন্ত বাটন থাকে।
     if(x.status==='completed'&&x.start){
       const isSingle=(Number(x.days)||1)<=1;
       const canAdd=isSingle?!(x.logs&&x.logs.length):orderTab(x)==='run';
@@ -273,6 +275,21 @@ function renderOrders(){
     return '<div class="row"><b>'+x.pkg+'</b> - '+x.price+' BDT<br>FF UID: '+x.ffuid+'<br>'+x.email+'<br><span class="tag '+x.status+'">'+x.status+'</span>'+dates+sent+'<br>'+btns+'</div>';
   }).join('')||'<p class="note">No orders here.</p>';
 }
+
+// ===== নতুন: পুরনো সব Finished অর্ডার মুছে ফেলা =====
+window.deleteOld=async()=>{
+  const olds=allOrders.filter(o=>isOld(o.data));
+  if(!olds.length){alert('No old orders to delete.');return;}
+  if(!confirm('Permanently delete '+olds.length+' old orders? This cannot be undone.'))return;
+  try{
+    for(let i=0;i<olds.length;i+=400){
+      const batch=writeBatch(db);
+      olds.slice(i,i+400).forEach(o=>batch.delete(doc(db,'orders',o.id)));
+      await batch.commit();
+    }
+    alert('Deleted '+olds.length+' orders.');
+  }catch(e){alert('Failed: '+e.message);}
+};
 
 window.approveTopup=async(id)=>{
   if(!confirm('Approve this payment and add balance?'))return;
@@ -303,8 +320,20 @@ window.rejectTopup=async(id)=>{
   try{await updateDoc(doc(db,'topups',id),{status:'rejected'});}catch(e){alert('Failed: '+e.message);}
 };
 
+// ===== বদলানো: সিঙ্গেল প্যাকে Completed চাপলে লাইক জিজ্ঞেস করবে =====
 window.setOrder=async(id,status)=>{
-  if(status==='completed'&&!confirm('Complete this order and deduct the price from the wallet?'))return;
+  let singleLikes=0;
+  if(status==='completed'){
+    const cur=allOrders.find(o=>o.id===id);
+    const isSingle=cur&&(Number(cur.data.days)||1)<=1;
+    if(isSingle){
+      const v=prompt('Likes sent today?','220');
+      if(v===null)return;
+      singleLikes=Number(v);
+      if(!(singleLikes>0)){alert('Enter a valid number.');return;}
+    }
+    if(!confirm('Complete this order and deduct the price from the wallet?'))return;
+  }
   try{
     await runTransaction(db,async(tx)=>{
       const oRef=doc(db,'orders',id);
@@ -326,6 +355,11 @@ window.setOrder=async(id,status)=>{
         const startMs=Date.now();
         upd.start=startMs;
         upd.end=startMs+(Number(o.days)||1)*86400000;
+
+        if((Number(o.days)||1)<=1&&singleLikes>0){
+          upd.total=singleLikes;
+          upd.logs=arrayUnion({t:startMs,likes:singleLikes,total:singleLikes});
+        }
       }
 
       tx.update(oRef,upd);
