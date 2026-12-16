@@ -11,7 +11,6 @@ body{background:#f1f3f9;color:#1a2233;min-height:100vh;padding-bottom:40px}
 header{background:#fff;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #e6e8f0;position:sticky;top:0;z-index:5}
 .logo{font-size:20px;font-weight:700}.logo span{color:#ea580c}
 
-/* হোম মেনু বক্স */
 .menu{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:16px}
 .mbox{position:relative;border-radius:24px;padding:16px;min-height:130px;display:flex;flex-direction:column;justify-content:space-between;cursor:pointer;border:2px solid transparent;background:linear-gradient(135deg,#fbd3c9,#fff6f2)}
 .mbox.yellow{background:linear-gradient(135deg,#fde68a,#fffbea)}
@@ -24,7 +23,6 @@ header{background:#fff;padding:14px 16px;display:flex;justify-content:space-betw
 .sec{margin:16px 16px}
 .sec h2{font-size:22px;font-weight:700;margin-bottom:12px}
 
-/* স্ট্যাটাস বক্স: নীল = নতুন, সবুজ = চলছে/অ্যাকসেপ্ট, লাল = রিজেক্ট/শেষ */
 .sub{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
 .sbox{border-radius:20px;padding:14px 6px;text-align:center;cursor:pointer;border:2px solid transparent}
 .sbox .n{font-size:28px;font-weight:700;line-height:1.1}
@@ -73,7 +71,6 @@ button.ghost{background:transparent;color:#ea580c;border:1px solid #ea580c;margi
     <button class="ghost" onclick="goBack()">Back</button>
   </header>
 
-  <!-- হোম পেজ -->
   <div class="menu" id="home">
     <div class="mbox yellow" onclick="setMain('cust')">
       <div class="ico">👥</div><b>Customers</b><span class="arrow">→</span>
@@ -86,7 +83,6 @@ button.ghost{background:transparent;color:#ea580c;border:1px solid #ea580c;margi
     </div>
   </div>
 
-  <!-- কাস্টমার পেজ (হলুদ) -->
   <div class="sec" id="sec-cust" style="display:none">
     <h2>Customers</h2>
     <input id="custSearch" type="text" placeholder="Search by name or email">
@@ -94,7 +90,6 @@ button.ghost{background:transparent;color:#ea580c;border:1px solid #ea580c;margi
     <div class="list c-yellow" id="custList"></div>
   </div>
 
-  <!-- পেমেন্ট পেজ -->
   <div class="sec" id="sec-pay" style="display:none">
     <h2>Payments</h2>
     <div class="sub">
@@ -105,7 +100,6 @@ button.ghost{background:transparent;color:#ea580c;border:1px solid #ea580c;margi
     <div class="list c-blue" id="topupList"></div>
   </div>
 
-  <!-- অর্ডার পেজ -->
   <div class="sec" id="sec-ord" style="display:none">
     <h2>Orders</h2>
     <div class="sub">
@@ -113,6 +107,7 @@ button.ghost{background:transparent;color:#ea580c;border:1px solid #ea580c;margi
       <div class="sbox green" id="tab-run" onclick="setTab('run')"><div class="n" id="n-run">0</div><div class="l">Running</div></div>
       <div class="sbox red" id="tab-fin" onclick="setTab('fin')"><div class="n" id="n-fin">0</div><div class="l">Finished</div></div>
     </div>
+    <div id="oldBar" style="display:none;margin-bottom:12px"><button class="ghost" id="oldBtn" onclick="toggleOld()">Show Old (3+ days)</button></div>
     <div class="list c-blue" id="orderList"></div>
   </div>
 </div>
@@ -148,7 +143,6 @@ onAuthStateChanged(auth,(u)=>{
 
 function sortNew(a,b){return (b.data.created?.seconds||0)-(a.data.created?.seconds||0);}
 
-// পেজ বদলানো: হোম থেকে বক্সে চাপলে আলাদা পেজ খোলে, Back চাপলে হোমে ফেরে
 let view='home';
 window.setMain=(m)=>{
   view=m;
@@ -222,14 +216,22 @@ function startListeners(){
   });
 }
 
-// অর্ডার কোন ট্যাবে পড়বে তা ঠিক করে
-let allOrders=[],curTab='new';
+// ===== বদলানো অংশ ১: অর্ডার কোন ট্যাবে পড়বে =====
+// সিঙ্গেল প্যাক (১ দিন) Completed হলেই সরাসরি Finished।
+// বড় প্যাকেজ (২ দিন বা বেশি) শেষ তারিখ পর্যন্ত Running, লাইক কম গেলেও কিছু আসে যায় না।
+let allOrders=[],curTab='new',showOld=false;
+const KEEP_MS=3*86400000;
+function isOld(x){
+  if(orderTab(x)!=='fin')return false;
+  const doneAt=x.end||x.start||((x.created&&x.created.seconds)?x.created.seconds*1000:0);
+  return doneAt>0&&Date.now()-doneAt>KEEP_MS;
+}
+window.toggleOld=()=>{showOld=!showOld;renderOrders();};
 function orderTab(x){
   if(x.status==='pending'||x.status==='processing')return 'new';
   if(x.status==='completed'&&x.start){
-    const full=(Number(x.total)||0)>=(Number(x.days)||1)*(Number(x.daily)||220);
-    const expired=Date.now()>x.end+86400000;
-    if(!full&&!expired)return 'run';
+    const days=Number(x.days)||1;
+    if(days>1&&Date.now()<=x.end)return 'run';
   }
   return 'fin';
 }
@@ -247,7 +249,10 @@ function renderOrders(){
   document.getElementById('n-fin').innerText=counts.fin;
   const box=document.getElementById('orderList');
   box.className='list c-'+oColor[curTab];
-  const items=allOrders.filter(o=>orderTab(o.data)===curTab);
+  const oldBar=document.getElementById('oldBar');
+  oldBar.style.display=(curTab==='fin')?'block':'none';
+  document.getElementById('oldBtn').innerText=showOld?'Hide Old (3+ days)':'Show Old (3+ days)';
+  const items=allOrders.filter(o=>orderTab(o.data)===curTab&&(curTab!=='fin'||showOld||!isOld(o.data)));
   box.innerHTML=items.map(o=>{
     const x=o.data;
     let btns='';
@@ -256,8 +261,12 @@ function renderOrders(){
     }else if(x.status==='processing'){
       btns='<button onclick="setOrder(\''+o.id+'\',\'completed\')">Completed</button><button class="red" onclick="refundOrder(\''+o.id+'\')">Cancel</button>';
     }
-    if(x.status==='completed'&&x.start&&(Number(x.total)||0)<(Number(x.days)||1)*(Number(x.daily)||220)){
-      btns+='<button onclick="addLikes(\''+o.id+'\')">Add Likes</button>';
+    // ===== বদলানো অংশ ২: Add Likes বাটন =====
+    // সিঙ্গেল প্যাকে একবার লাইক লিখলে বাটন চলে যায়। বড় প্যাকেজে Running থাকা পর্যন্ত বাটন থাকে।
+    if(x.status==='completed'&&x.start){
+      const isSingle=(Number(x.days)||1)<=1;
+      const canAdd=isSingle?!(x.logs&&x.logs.length):orderTab(x)==='run';
+      if(canAdd)btns+='<button onclick="addLikes(\''+o.id+'\')">Add Likes</button>';
     }
     const sent=x.start?'<br>Likes delivered: '+(x.total||0)+' / '+((Number(x.days)||1)*(Number(x.daily)||220)):'';
     const dates=x.start?'<br>Start: '+new Date(x.start).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})+'<br>End: '+new Date(x.end).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}):'';
@@ -268,7 +277,6 @@ function renderOrders(){
 window.approveTopup=async(id)=>{
   if(!confirm('Approve this payment and add balance?'))return;
   try{
-    // একই TrxID আগে approved হয়েছে কি না চেক
     const cur=await getDocs(query(collection(db,'topups'),where('status','==','approved')));
     const thisTrx=(await getDocs(query(collection(db,'topups')))).docs.find(d=>d.id===id);
     const trxVal=thisTrx?(thisTrx.data().trx||'').toUpperCase():'';
@@ -295,7 +303,6 @@ window.rejectTopup=async(id)=>{
   try{await updateDoc(doc(db,'topups',id),{status:'rejected'});}catch(e){alert('Failed: '+e.message);}
 };
 
-// Processing চাপলে শুধু স্ট্যাটাস বদলায়। Completed চাপলে ওয়ালেট থেকে দাম কাটে এবং শুরু ও শেষ তারিখ সেভ হয়।
 window.setOrder=async(id,status)=>{
   if(status==='completed'&&!confirm('Complete this order and deduct the price from the wallet?'))return;
   try{
@@ -316,7 +323,6 @@ window.setOrder=async(id,status)=>{
         if(bal<price)throw new Error('Customer balance is not enough. Cancel this order.');
         tx.update(uRef,{balance:bal-price});
 
-        // শুরু ও শেষ তারিখ (৭ দিনের প্ল্যান)
         const startMs=Date.now();
         upd.start=startMs;
         upd.end=startMs+(Number(o.days)||1)*86400000;
@@ -327,7 +333,6 @@ window.setOrder=async(id,status)=>{
   }catch(e){alert('Failed: '+e.message);}
 };
 
-// Add Likes চাপলে ওই দিনের লাইক সংখ্যা জিজ্ঞেস করে logs এ সেভ করে এবং total বাড়ায়।
 window.addLikes=async(id)=>{
   const v=prompt('Likes sent today?','220');
   if(v===null)return;
@@ -348,7 +353,6 @@ window.addLikes=async(id)=>{
   }catch(e){alert('Failed: '+e.message);}
 };
 
-// Cancel চাপলে শুধু অর্ডার বাতিল হয়, টাকা ফেরত দেয় না কারণ টাকা এখনো কাটা হয়নি।
 window.refundOrder=async(id)=>{
   if(!confirm('Cancel this order?'))return;
   try{
