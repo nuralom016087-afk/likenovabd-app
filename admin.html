@@ -11,24 +11,22 @@ body{background:#f1f3f9;color:#1a2233;min-height:100vh;padding-bottom:40px}
 header{background:#fff;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #e6e8f0;position:sticky;top:0;z-index:5}
 .logo{font-size:20px;font-weight:700}.logo span{color:#ea580c}
 
+/* হোম মেনু বক্স */
 .menu{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:16px}
-.mbox{position:relative;border-radius:26px;padding:18px;min-height:140px;display:flex;flex-direction:column;justify-content:space-between;cursor:pointer;border:1px solid rgba(255,255,255,.7);box-shadow:0 10px 24px rgba(26,34,51,.08);transition:transform .15s ease}
-.mbox:active{transform:scale(.97)}
-.mbox.cust{background:linear-gradient(135deg,#fde68a,#fffbea)}
-.mbox.pay{background:linear-gradient(135deg,#fdba74,#fff4e6)}
-.mbox.ord{background:linear-gradient(135deg,#fca5a5,#fff1f1)}
-.mbox.wide{grid-column:span 2;min-height:120px}
-.ico{width:54px;height:54px;border-radius:18px;background:#fff;display:grid;place-items:center;box-shadow:0 6px 14px rgba(26,34,51,.10)}
-.ico svg{width:28px;height:28px;stroke:#ea580c;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.mbox b{font-size:20px;font-weight:700}
-.arrow{position:absolute;right:18px;bottom:16px;width:34px;height:34px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 4px 10px rgba(26,34,51,.10)}
-.arrow svg{width:18px;height:18px;stroke:#ea580c;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.mbox{position:relative;border-radius:24px;padding:16px;min-height:130px;display:flex;flex-direction:column;justify-content:space-between;cursor:pointer;border:2px solid transparent;background:linear-gradient(135deg,#fbd3c9,#fff6f2)}
+.mbox.yellow{background:linear-gradient(135deg,#fde68a,#fffbea)}
+.mbox.alt{background:linear-gradient(135deg,#fde6c0,#fffaf0)}
+.mbox.wide{grid-column:span 2;min-height:110px}
+.ico{width:48px;height:48px;border-radius:14px;background:#fff7f2;display:grid;place-items:center;font-size:22px}
+.mbox b{font-size:19px;font-weight:600}
+.arrow{position:absolute;right:16px;bottom:14px;color:#ea580c;font-size:24px}
 
 .sec{margin:16px 16px}
-.sec h2{font-size:24px;font-weight:700;margin-bottom:12px}
+.sec h2{font-size:22px;font-weight:700;margin-bottom:12px}
 
+/* স্ট্যাটাস বক্স: নীল = নতুন, সবুজ = চলছে/অ্যাকসেপ্ট, লাল = রিজেক্ট/শেষ */
 .sub{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
-.sbox{border-radius:20px;padding:14px 6px;text-align:center;cursor:pointer;border:2px solid transparent;box-shadow:0 6px 16px rgba(26,34,51,.06)}
+.sbox{border-radius:20px;padding:14px 6px;text-align:center;cursor:pointer;border:2px solid transparent}
 .sbox .n{font-size:28px;font-weight:700;line-height:1.1}
 .sbox .l{font-size:14px;font-weight:500;margin-top:2px}
 .sbox.blue{background:linear-gradient(135deg,#bfdbfe,#f1f7ff)}.sbox.blue .n{color:#1d4ed8}.sbox.blue.on{border-color:#2563eb}
@@ -36,7 +34,7 @@ header{background:#fff;padding:14px 16px;display:flex;justify-content:space-betw
 .sbox.red{background:linear-gradient(135deg,#fecaca,#fff4f4)}.sbox.red .n{color:#b91c1c}.sbox.red.on{border-color:#dc2626}
 
 .list{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
-.row{border-radius:22px;padding:16px;font-size:14px;line-height:1.7;word-break:break-word;border:1px solid #e6e8f0;background:#fff;box-shadow:0 8px 20px rgba(26,34,51,.06)}
+.row{border-radius:22px;padding:16px;font-size:14px;line-height:1.7;word-break:break-word;border:1px solid #e6e8f0;background:#fff}
 .row b{font-size:16px}
 .c-yellow .row{background:linear-gradient(135deg,#fef3c7,#fff);border-color:#f3e3a6}
 .c-blue .row{background:linear-gradient(135deg,#dbeafe,#fff);border-color:#c3d8f7}
@@ -50,7 +48,6 @@ button.ghost{background:transparent;color:#ea580c;border:1px solid #ea580c;margi
 .pending{background:#fff1c2;color:#8a6100}.processing{background:#dbeafe;color:#1e40af}.completed,.approved{background:#d1fae5;color:#065f46}.rejected,.cancelled{background:#fee2e2;color:#991b1b}
 .note{font-size:13px;color:#7a8499}
 .bal{float:right;background:#fff;color:#c2410c;border:1px solid #f3c9b8;padding:4px 12px;border-radius:12px;font-weight:700;margin-left:8px}
-.target{display:block;margin-top:6px;padding:8px 10px;border-radius:12px;background:rgba(255,255,255,.75);border:1px dashed #b4ecd2;font-size:13px}
 #custSearch{width:100%;padding:14px;border:1px solid #ecd9d0;background:#fff;color:#1a2233;border-radius:16px;font-size:15px;margin-bottom:12px;outline:none}
 #custSearch:focus{border-color:#ea580c}
 #login,#denied{text-align:center;padding:60px 20px}
@@ -76,21 +73,20 @@ button.ghost{background:transparent;color:#ea580c;border:1px solid #ea580c;margi
     <button class="ghost" onclick="goBack()">Back</button>
   </header>
 
+  <!-- হোম পেজ -->
   <div class="menu" id="home">
-    <div class="mbox cust" onclick="setMain('cust')">
-      <div class="ico"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 3-6 6.5-6s6.5 2.4 6.5 6"/><circle cx="17.5" cy="9" r="2.5"/><path d="M17 14c2.6 0 4.5 1.8 4.5 4.5"/></svg></div>
-      <b>Customers</b><span class="arrow"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+    <div class="mbox yellow" onclick="setMain('cust')">
+      <div class="ico">👥</div><b>Customers</b><span class="arrow">→</span>
     </div>
-    <div class="mbox pay" onclick="setMain('pay')">
-      <div class="ico"><svg viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="M2.5 10h19M6 15h4"/></svg></div>
-      <b>Payments</b><span class="arrow"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+    <div class="mbox alt" onclick="setMain('pay')">
+      <div class="ico">💳</div><b>Payments</b><span class="arrow">→</span>
     </div>
-    <div class="mbox ord wide" onclick="setMain('ord')">
-      <div class="ico"><svg viewBox="0 0 24 24"><path d="M12 2.8 3.5 7.2v9.6L12 21.2l8.5-4.4V7.2L12 2.8Z"/><path d="M3.8 7.4 12 11.8l8.2-4.4M12 11.8v9.2"/></svg></div>
-      <b>Orders</b><span class="arrow"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+    <div class="mbox wide" onclick="setMain('ord')">
+      <div class="ico">📦</div><b>Orders</b><span class="arrow">→</span>
     </div>
   </div>
 
+  <!-- কাস্টমার পেজ (হলুদ) -->
   <div class="sec" id="sec-cust" style="display:none">
     <h2>Customers</h2>
     <input id="custSearch" type="text" placeholder="Search by name or email">
@@ -98,6 +94,7 @@ button.ghost{background:transparent;color:#ea580c;border:1px solid #ea580c;margi
     <div class="list c-yellow" id="custList"></div>
   </div>
 
+  <!-- পেমেন্ট পেজ -->
   <div class="sec" id="sec-pay" style="display:none">
     <h2>Payments</h2>
     <div class="sub">
@@ -108,6 +105,7 @@ button.ghost{background:transparent;color:#ea580c;border:1px solid #ea580c;margi
     <div class="list c-blue" id="topupList"></div>
   </div>
 
+  <!-- অর্ডার পেজ -->
   <div class="sec" id="sec-ord" style="display:none">
     <h2>Orders</h2>
     <div class="sub">
@@ -122,7 +120,7 @@ button.ghost{background:transparent;color:#ea580c;border:1px solid #ea580c;margi
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import {getAuth,GoogleAuthProvider,signInWithPopup,onAuthStateChanged} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import {getFirestore,doc,collection,query,where,getDocs,onSnapshot,runTransaction,updateDoc,arrayUnion} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import {getFirestore,doc,collection,query,where,getDocs,onSnapshot,runTransaction,updateDoc,Timestamp,arrayUnion,increment} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 const firebaseConfig={
   apiKey:"AIzaSyBQMxPwrpXhnKmWKCqm_DO8Wbnnu2wgWsY",
@@ -150,6 +148,7 @@ onAuthStateChanged(auth,(u)=>{
 
 function sortNew(a,b){return (b.data.created?.seconds||0)-(a.data.created?.seconds||0);}
 
+// পেজ বদলানো: হোম থেকে বক্সে চাপলে আলাদা পেজ খোলে, Back চাপলে হোমে ফেরে
 let view='home';
 window.setMain=(m)=>{
   view=m;
@@ -223,27 +222,14 @@ function startListeners(){
   });
 }
 
-// ---------- Orders ----------
-// Rule: when the package days are over, the order is Finished,
-// even if fewer likes than the target were delivered.
-// Running = completed + started + days not over yet. Finished = days over (or cancelled/rejected).
+// অর্ডার কোন ট্যাবে পড়বে তা ঠিক করে
 let allOrders=[],curTab='new';
-
-function isExpired(x){
-  return Date.now()>(Number(x.end)||0)+86400000;
-}
-
-// Likes per day written in the package name, e.g. "Single Pack (220 Likes)" -> 220
-function perDay(x){
-  const m=String(x.pkg||'').match(/(\d[\d,]*)\s*Likes/i);
-  return m?Number(m[1].replace(/,/g,'')):0;
-}
-function daysOf(x){return Number(x.days)||1;}
-
 function orderTab(x){
   if(x.status==='pending'||x.status==='processing')return 'new';
   if(x.status==='completed'&&x.start){
-    if(!isExpired(x))return 'run';
+    const full=(Number(x.total)||0)>=(Number(x.days)||1)*(Number(x.daily)||220);
+    const expired=Date.now()>x.end+86400000;
+    if(!full&&!expired)return 'run';
   }
   return 'fin';
 }
@@ -253,11 +239,6 @@ window.setTab=(t)=>{
   ['new','run','fin'].forEach(k=>document.getElementById('tab-'+k).classList.toggle('on',k===t));
   renderOrders();
 };
-
-function fmtDate(ms){
-  return new Date(ms).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
-}
-
 function renderOrders(){
   const counts={new:0,run:0,fin:0};
   allOrders.forEach(o=>counts[orderTab(o.data)]++);
@@ -275,36 +256,19 @@ function renderOrders(){
     }else if(x.status==='processing'){
       btns='<button onclick="setOrder(\''+o.id+'\',\'completed\')">Completed</button><button class="red" onclick="refundOrder(\''+o.id+'\')">Cancel</button>';
     }
-    // Add Likes only while the order is running
-    if(x.status==='completed'&&x.start&&!isExpired(x)){
+    if(x.status==='completed'&&x.start&&(Number(x.total)||0)<(Number(x.days)||1)*(Number(x.daily)||220)){
       btns+='<button onclick="addLikes(\''+o.id+'\')">Add Likes</button>';
     }
-
-    const days=daysOf(x);
-    const daysLogged=(x.logs||[]).length;
-    const pd=perDay(x);
-    const totalTarget=pd*days;
-
-    let status=x.status;
-    // A finished (days over) order shows Finished instead of Processing
-    let tagText=status;
-    if(status==='completed'&&x.start){
-      tagText=isExpired(x)?'finished':'running';
-    }
-    const tagClass=(tagText==='finished')?'completed':(tagText==='running'?'processing':status);
-
-    const dates=x.start?'<br>Start: '+fmtDate(x.start)+'<br>End: '+fmtDate(x.end):'';
-    const target=pd?'<span class="target">Per day: '+pd+' likes<br>Total target ('+days+' day'+(days>1?'s':'')+'): '+totalTarget+' likes</span>':'';
-    const sent=x.start?'<br>Likes delivered: '+(x.total||0)+'<br>Days logged: '+daysLogged+' / '+days:'';
-
-    return '<div class="row"><b>'+x.pkg+'</b> - '+x.price+' BDT<br>FF UID: '+x.ffuid+'<br>'+x.email+'<br><span class="tag '+tagClass+'">'+tagText+'</span>'+target+dates+sent+'<br>'+btns+'</div>';
+    const sent=x.start?'<br>Likes delivered: '+(x.total||0)+' / '+((Number(x.days)||1)*(Number(x.daily)||220)):'';
+    const dates=x.start?'<br>Start: '+new Date(x.start).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})+'<br>End: '+new Date(x.end).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}):'';
+    return '<div class="row"><b>'+x.pkg+'</b> - '+x.price+' BDT<br>FF UID: '+x.ffuid+'<br>'+x.email+'<br><span class="tag '+x.status+'">'+x.status+'</span>'+dates+sent+'<br>'+btns+'</div>';
   }).join('')||'<p class="note">No orders here.</p>';
 }
 
-// ---------- Payments ----------
 window.approveTopup=async(id)=>{
   if(!confirm('Approve this payment and add balance?'))return;
   try{
+    // একই TrxID আগে approved হয়েছে কি না চেক
     const cur=await getDocs(query(collection(db,'topups'),where('status','==','approved')));
     const thisTrx=(await getDocs(query(collection(db,'topups')))).docs.find(d=>d.id===id);
     const trxVal=thisTrx?(thisTrx.data().trx||'').toUpperCase():'';
@@ -331,7 +295,7 @@ window.rejectTopup=async(id)=>{
   try{await updateDoc(doc(db,'topups',id),{status:'rejected'});}catch(e){alert('Failed: '+e.message);}
 };
 
-// ---------- Order actions ----------
+// Processing চাপলে শুধু স্ট্যাটাস বদলায়। Completed চাপলে ওয়ালেট থেকে দাম কাটে এবং শুরু ও শেষ তারিখ সেভ হয়।
 window.setOrder=async(id,status)=>{
   if(status==='completed'&&!confirm('Complete this order and deduct the price from the wallet?'))return;
   try{
@@ -352,6 +316,7 @@ window.setOrder=async(id,status)=>{
         if(bal<price)throw new Error('Customer balance is not enough. Cancel this order.');
         tx.update(uRef,{balance:bal-price});
 
+        // শুরু ও শেষ তারিখ (৭ দিনের প্ল্যান)
         const startMs=Date.now();
         upd.start=startMs;
         upd.end=startMs+(Number(o.days)||1)*86400000;
@@ -362,13 +327,12 @@ window.setOrder=async(id,status)=>{
   }catch(e){alert('Failed: '+e.message);}
 };
 
-// Add Likes: enter the likes that really went today. One entry per day.
-// If fewer than the daily target went, that is fine: the day is closed and nothing carries over.
+// Add Likes চাপলে ওই দিনের লাইক সংখ্যা জিজ্ঞেস করে logs এ সেভ করে এবং total বাড়ায়।
 window.addLikes=async(id)=>{
-  const v=prompt('Likes sent today?','');
+  const v=prompt('Likes sent today?','220');
   if(v===null)return;
   const n=Number(v);
-  if(v.trim()===''||isNaN(n)||n<0){alert('Enter a valid number.');return;}
+  if(!(n>0)){alert('Enter a valid number.');return;}
   try{
     await runTransaction(db,async(tx)=>{
       const oRef=doc(db,'orders',id);
@@ -376,7 +340,6 @@ window.addLikes=async(id)=>{
       if(!oSnap.exists())throw new Error('Order not found');
       const o=oSnap.data();
       if(o.status!=='completed'||!o.start)throw new Error('Order is not running');
-      if(isExpired(o))throw new Error('Order time is over.');
       const lastLog=(o.logs||[]).slice(-1)[0];
       if(lastLog&&new Date(lastLog.t).toDateString()===new Date().toDateString())throw new Error('Today likes already added for this order.');
       const newTotal=(Number(o.total)||0)+n;
@@ -385,6 +348,7 @@ window.addLikes=async(id)=>{
   }catch(e){alert('Failed: '+e.message);}
 };
 
+// Cancel চাপলে শুধু অর্ডার বাতিল হয়, টাকা ফেরত দেয় না কারণ টাকা এখনো কাটা হয়নি।
 window.refundOrder=async(id)=>{
   if(!confirm('Cancel this order?'))return;
   try{
