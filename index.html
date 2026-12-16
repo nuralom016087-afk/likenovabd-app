@@ -240,7 +240,6 @@ nav .mid svg{width:28px;height:28px;margin:0;fill:currentColor;stroke:none}
   </div>
   <button id="oBtn" onclick="placeOrder()">Place order</button>
 </div>
-
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import {getAuth,GoogleAuthProvider,signInWithPopup,signInWithRedirect,onAuthStateChanged,signOut,createUserWithEmailAndPassword,signInWithEmailAndPassword,sendPasswordResetEmail} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
@@ -305,7 +304,8 @@ window.openOrder=(i)=>{chosen=PACKAGES[i];updOrder();$('ov').classList.add('show
 window.closeSheet=()=>{$('ov').classList.remove('show');$('sheet').classList.remove('show');};
 window.goPlans=()=>{go('home');$('pkgs').scrollIntoView({behavior:'smooth',block:'center'});};
 
-window.go=(p)=>{
+// ===== BACK BUTTON FIX (শুরু) =====
+window.go=(p,fromPop)=>{
   closeSheet();
   document.querySelectorAll('.page').forEach(x=>x.classList.remove('show'));
   $('p-'+p).classList.add('show');
@@ -313,7 +313,18 @@ window.go=(p)=>{
   document.querySelectorAll('nav .it').forEach(x=>x.classList.toggle('on',x.dataset.p===n));
   if(p!=='detail')window.openIdx=null;
   window.scrollTo(0,0);
+  if(!fromPop){
+    if(history.state&&history.state.p===p)return;
+    history.pushState({p:p},'');
+  }
 };
+history.replaceState({p:'home'},'');
+window.addEventListener('popstate',(e)=>{
+  if($('sheet').classList.contains('show')){closeSheet();history.pushState(history.state,'');return;}
+  const p=(e.state&&e.state.p)||'home';
+  window.go(p,true);
+});
+// ===== BACK BUTTON FIX (শেষ) =====
 
 window.setAmt=(n)=>{$('wAmt').value=n;};
 window.toPay=()=>{
