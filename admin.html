@@ -223,13 +223,15 @@ function startListeners(){
 }
 
 // অর্ডার কোন ট্যাবে পড়বে তা ঠিক করে
+// নতুন নিয়ম: মোট লাইক পূর্ণ হোক বা না হোক, প্যাকেজের শেষ তারিখ পার হলেই অর্ডার Finished।
 let allOrders=[],curTab='new';
+function isExpired(x){
+  return Date.now()>(Number(x.end)||0)+86400000;
+}
 function orderTab(x){
   if(x.status==='pending'||x.status==='processing')return 'new';
   if(x.status==='completed'&&x.start){
-    const full=(Number(x.total)||0)>=(Number(x.days)||1)*(Number(x.daily)||220);
-    const expired=Date.now()>x.end+86400000;
-    if(!full&&!expired)return 'run';
+    if(!isExpired(x))return 'run';
   }
   return 'fin';
 }
@@ -256,10 +258,13 @@ function renderOrders(){
     }else if(x.status==='processing'){
       btns='<button onclick="setOrder(\''+o.id+'\',\'completed\')">Completed</button><button class="red" onclick="refundOrder(\''+o.id+'\')">Cancel</button>';
     }
-    if(x.status==='completed'&&x.start&&(Number(x.total)||0)<(Number(x.days)||1)*(Number(x.daily)||220)){
+    // Add Likes বাটন শুধু চলমান অর্ডারে (শেষ তারিখ পার না হওয়া পর্যন্ত)
+    if(x.status==='completed'&&x.start&&!isExpired(x)){
       btns+='<button onclick="addLikes(\''+o.id+'\')">Add Likes</button>';
     }
-    const sent=x.start?'<br>Likes delivered: '+(x.total||0)+' / '+((Number(x.days)||1)*(Number(x.daily)||220)):'';
+    // মোট লাইক (যত আসলে গেছে তত) এবং কত দিনের হিসাব দেওয়া হয়েছে
+    const daysLogged=(x.logs||[]).length;
+    const sent=x.start?'<br>Likes delivered: '+(x.total||0)+'<br>Days logged: '+daysLogged+' / '+(Number(x.days)||1):'';
     const dates=x.start?'<br>Start: '+new Date(x.start).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})+'<br>End: '+new Date(x.end).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}):'';
     return '<div class="row"><b>'+x.pkg+'</b> - '+x.price+' BDT<br>FF UID: '+x.ffuid+'<br>'+x.email+'<br><span class="tag '+x.status+'">'+x.status+'</span>'+dates+sent+'<br>'+btns+'</div>';
   }).join('')||'<p class="note">No orders here.</p>';
@@ -327,12 +332,13 @@ window.setOrder=async(id,status)=>{
   }catch(e){alert('Failed: '+e.message);}
 };
 
-// Add Likes চাপলে ওই দিনের লাইক সংখ্যা জিজ্ঞেস করে logs এ সেভ করে এবং total বাড়ায়।
+// Add Likes: ওই দিনে আসলে যত লাইক গেছে তত লিখুন। ওই দিনের হিসাব সেখানেই শেষ,
+// কম গেলে বাকিটা পরের দিনে জমা হয় না। দিনে একবারই দেওয়া যায়।
 window.addLikes=async(id)=>{
-  const v=prompt('Likes sent today?','220');
+  const v=prompt('Likes sent today?','');
   if(v===null)return;
   const n=Number(v);
-  if(!(n>0)){alert('Enter a valid number.');return;}
+  if(v.trim()===''||isNaN(n)||n<0){alert('Enter a valid number.');return;}
   try{
     await runTransaction(db,async(tx)=>{
       const oRef=doc(db,'orders',id);
@@ -340,6 +346,7 @@ window.addLikes=async(id)=>{
       if(!oSnap.exists())throw new Error('Order not found');
       const o=oSnap.data();
       if(o.status!=='completed'||!o.start)throw new Error('Order is not running');
+      if(isExpired(o))throw new Error('Order time is over.');
       const lastLog=(o.logs||[]).slice(-1)[0];
       if(lastLog&&new Date(lastLog.t).toDateString()===new Date().toDateString())throw new Error('Today likes already added for this order.');
       const newTotal=(Number(o.total)||0)+n;
