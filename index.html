@@ -101,6 +101,38 @@ nav .mid svg{width:28px;height:28px;margin:0;fill:currentColor;stroke:none}
 #toast.show{transform:translate(-50%,0)}
 #toast.ok{background:#15803d}
 #toast.err{background:#b91c1c}
+
+/* ===== নতুন হোম ডিজাইন ===== */
+.hello{font-size:17px;margin-bottom:10px}.hello b{font-weight:700}
+.btnrow{display:grid;grid-template-columns:1.1fr 1fr;gap:12px}
+.btnrow button{margin:0}
+.btnrow button.ghost{font-weight:700}
+.stat{display:flex;align-items:center;gap:14px;margin:12px 16px;padding:16px 18px;border-radius:26px;background:#fff;border:1px solid #d9deea}
+.stat .si{width:54px;height:54px;border-radius:18px;display:flex;align-items:center;justify-content:center;flex:none}
+.stat .si svg{width:26px;height:26px}
+.stat .sn{font-size:28px;font-weight:700;line-height:1.1}
+.stat .sl{font-size:15px;color:#6b7280;font-weight:500;margin-top:2px}
+.si.pk{background:#fde4e8;color:#e11d48}.si.or{background:#fff1e8;color:#ea580c}.si.bl{background:#dbeafe;color:#2563eb}.si.yl{background:#fef3c7;color:#d97706}
+.shead{display:flex;align-items:center;gap:12px;margin:22px 18px 10px}
+.shead h2{font-size:22px;font-weight:700}
+.shead i{flex:1;height:1px;background:#d9deea}
+.shead a{color:#ea580c;font-weight:600;font-size:15px;cursor:pointer}
+.boost{display:flex;align-items:center;gap:14px;margin:0 16px 10px;padding:16px 18px;border-radius:26px;background:#fff;border:1px solid #d9deea;cursor:pointer}
+.boost .bp{font-size:15px;font-weight:700;flex:none;min-width:48px}
+.boost .bm{flex:1;min-width:0}
+.boost .bm b{display:flex;align-items:center;gap:8px;font-size:19px}
+.boost .dot{width:11px;height:11px;border-radius:50%;background:#16a34a;flex:none}
+.boost .bm span{font-size:14px;color:#6b7280}
+.boost .go{color:#6b7280;font-size:24px}
+.rord{display:flex;align-items:center;gap:14px;margin:0 16px 12px;padding:16px 18px;border-radius:26px;background:#fff;border:1px solid #d9deea;cursor:pointer}
+.rord .ri{width:54px;height:54px;border-radius:18px;background:#f3f4f8;display:flex;align-items:center;justify-content:center;flex:none;color:#1f2a44}
+.rord .ri svg{width:26px;height:26px;fill:currentColor}
+.rord .rm{flex:1;min-width:0}
+.rord .rm b{display:block;font-size:19px}
+.rord .rm span{font-size:14px;color:#6b7280}
+.rord .rr{text-align:right;flex:none}
+.rord .rr b{display:block;font-size:19px;margin-bottom:6px}
+.rord .tag{padding:6px 14px;font-size:14px;border-radius:14px}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
 <script>emailjs.init({publicKey:"FiFGNfF1j85vCQfRb"});</script>
@@ -130,14 +162,28 @@ nav .mid svg{width:28px;height:28px;margin:0;fill:currentColor;stroke:none}
 
   <div class="page show" id="p-home">
     <div class="card">
-      <div id="hello"></div>
+      <div class="hello" id="hello"></div>
       <div class="note">Available balance</div>
       <div class="big" id="bigBal">৳0</div>
-      <button class="ghost" onclick="go('wallet')">Add funds</button>
+      <div class="btnrow">
+        <button onclick="goPlans()">&#9889; Order likes</button>
+        <button class="ghost" onclick="go('wallet')">+ Add funds</button>
+      </div>
     </div>
-    <h2 style="margin:20px 18px 0">Choose a plan</h2>
+
+    <div class="stat"><div class="si pk"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></div><div><div class="sn" id="stLikes">0</div><div class="sl">Likes received</div></div></div>
+    <div class="stat"><div class="si or"><svg viewBox="0 0 24 24" fill="currentColor"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div><div><div class="sn" id="stBoost">0</div><div class="sl">Active boosts</div></div></div>
+    <div class="stat"><div class="si bl"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21 8l-9-5-9 5v8l9 5 9-5z"/></svg></div><div><div class="sn" id="stOrders">0</div><div class="sl">Orders</div></div></div>
+    <div class="stat"><div class="si yl"><svg viewBox="0 0 24 24" fill="currentColor"><ellipse cx="12" cy="7" rx="8" ry="3.5"/><path d="M4 10v3c0 1.9 3.6 3.5 8 3.5s8-1.6 8-3.5v-3c0 1.9-3.6 3.5-8 3.5S4 11.9 4 10zm0 5.5v2c0 1.9 3.6 3.5 8 3.5s8-1.6 8-3.5v-2c0 1.9-3.6 3.5-8 3.5s-8-1.6-8-3.5z"/></svg></div><div><div class="sn" id="stSpent">৳0</div><div class="sl">Total spent</div></div></div>
+
+    <div class="shead"><h2>Active boosts</h2><i></i><a onclick="go('orders')">View all</a></div>
+    <div id="boosts"></div>
+
+    <div class="shead"><h2>Choose a plan</h2><i></i></div>
     <div class="grid" id="pkgs"></div>
-    <div class="card"><h2>Recent orders</h2><div id="recent"></div></div>
+
+    <div class="shead"><h2>Recent orders</h2><i></i><a onclick="go('orders')">View all</a></div>
+    <div id="recent"></div>
   </div>
 
   <div class="page" id="p-orders"><div class="card"><h2>My orders</h2><div id="orderList"></div></div></div>
@@ -358,6 +404,16 @@ window.logout=()=>signOut(auth);
 
 const fmt=ms=>new Date(ms).toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'});
 const fmtT=ms=>new Date(ms).toLocaleString('en-GB',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'});
+function ago(sec){
+  if(!sec)return '';
+  const d=Math.floor((Date.now()-sec*1000)/1000);
+  if(d<3600)return Math.max(1,Math.floor(d/60))+'m ago';
+  if(d<86400)return Math.floor(d/3600)+'h ago';
+  return Math.floor(d/86400)+'d ago';
+}
+// চলমান অর্ডার: completed, শুরু হয়েছে, শেষ তারিখ পার হয়নি (admin এর নিয়মের সাথে মিল)
+function isRunning(o){return o.status==='completed'&&o.start&&Date.now()<=(Number(o.end)||0)+86400000;}
+
 window.showOrder=(i,quiet)=>{
   const o=(window.ORD||[])[i];if(!o)return;
   if(!quiet)go('detail');
@@ -384,7 +440,7 @@ onAuthStateChanged(auth,async(u)=>{
   if(!snap.exists()){await setDoc(ref,{name:u.displayName||'',email:u.email,balance:0,created:serverTimestamp()});}
   $('login').style.display='none';$('app').style.display='block';
   hideSplash();
-  $('hello').innerText='Hi, '+(u.displayName||'there');
+  $('hello').innerHTML='&#128075; Hi, <b>'+(u.displayName||'there')+'</b>';
   $('av').innerText=(u.displayName||u.email||'N')[0].toUpperCase();
   $('pName').innerText=u.displayName||'';$('pMail').innerText=u.email;
   if(u.email===ADMIN_EMAIL)$('adminBtn').style.display='block';
@@ -397,7 +453,25 @@ onAuthStateChanged(auth,async(u)=>{
     window.ORD=items;
     $('orderList').innerHTML=items.map((o,i)=>'<div class="row" style="cursor:pointer" onclick="showOrder('+i+')"><b>'+o.pkg+'</b> - '+o.price+' BDT<br>UID: '+o.ffuid+'<br><span class="tag '+o.status+'">'+o.status+'</span> <span class="note">Details &rsaquo;</span></div>').join('')||'<p class="note">No orders yet.</p>';
     if(window.openIdx!=null)showOrder(window.openIdx,true);
-    $('recent').innerHTML=items.slice(0,3).map(o=>'<div class="row"><b>'+o.pkg+'</b> <span class="tag '+o.status+'">'+o.status+'</span></div>').join('')||'<p class="note">No orders yet.</p>';
+
+    // হোম পেজের স্ট্যাটস
+    let likesTotal=0,spent=0,runCount=0,boostHtml='';
+    items.forEach((o,i)=>{
+      likesTotal+=Number(o.total)||0;
+      if(o.status==='completed')spent+=Number(o.price)||0;
+      if(isRunning(o)){
+        runCount++;
+        const days=o.days||1;
+        const passed=Math.min(days,Math.max(0,Math.floor((Date.now()-o.start)/86400000)+1));
+        boostHtml+='<div class="boost" onclick="showOrder('+i+')"><div class="bp">'+passed+'/'+days+'</div><div class="bm"><b><span class="dot"></span>'+o.pkg+'</b><span>UID '+o.ffuid+' · '+(Number(o.total)||0).toLocaleString()+' likes so far</span></div><div class="go">&rsaquo;</div></div>';
+      }
+    });
+    $('stLikes').innerText=likesTotal.toLocaleString();
+    $('stBoost').innerText=runCount;
+    $('stOrders').innerText=items.length;
+    $('stSpent').innerText='৳'+spent;
+    $('boosts').innerHTML=boostHtml||'<p class="note" style="margin:0 20px 8px">No active boosts right now.</p>';
+    $('recent').innerHTML=items.slice(0,5).map((o,i)=>'<div class="rord" onclick="showOrder('+i+')"><div class="ri">'+HEART+'</div><div class="rm"><b>'+o.pkg+'</b><span>UID '+o.ffuid+' · '+ago(o.created&&o.created.seconds)+'</span></div><div class="rr"><b>৳'+o.price+'</b><span class="tag '+o.status+'">'+o.status+'</span></div></div>').join('')||'<p class="note" style="margin:0 20px">No orders yet.</p>';
   });
 
   onSnapshot(query(collection(db,'topups'),where('uid','==',u.uid)),(qs)=>{
