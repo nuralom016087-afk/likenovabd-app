@@ -237,6 +237,19 @@ function orderTab(x){
   }
   return 'fin';
 }
+
+// ===== নতুন: দিনের হিসাব =====
+// অর্ডারের কত নম্বর দিন চলছে (১ থেকে শুরু, মোট দিনের বেশি হবে না)
+function todayDay(x){
+  const days=Number(x.days)||1;
+  return Math.min(days,Math.max(1,Math.floor((Date.now()-x.start)/86400000)+1));
+}
+// পুরনো লগে day না থাকলে সময় থেকে দিন বের করা
+function dayOfLog(x,l){
+  if(l.day)return Number(l.day);
+  return Math.max(1,Math.floor((l.t-x.start)/86400000)+1);
+}
+
 const oColor={new:'blue',run:'green',fin:'red'};
 window.setTab=(t)=>{
   curTab=t;
@@ -254,7 +267,6 @@ function renderOrders(){
   const oldBar=document.getElementById('oldBar');
   oldBar.style.display=(curTab==='fin')?'block':'none';
   document.getElementById('oldBtn').innerText=showOld?'Hide Old (3+ days)':'Show Old (3+ days)';
-  // ===== নতুন: Delete All Old বাটন শুধু Show Old চালু থাকলে দেখাবে =====
   document.getElementById('delOldBtn').style.display=showOld?'inline-block':'none';
   const items=allOrders.filter(o=>orderTab(o.data)===curTab&&(curTab!=='fin'||showOld||!isOld(o.data)));
   box.innerHTML=items.map(o=>{
@@ -270,13 +282,15 @@ function renderOrders(){
       const canAdd=isSingle?!(x.logs&&x.logs.length):orderTab(x)==='run';
       if(canAdd)btns+='<button onclick="addLikes(\''+o.id+'\')">Add Likes</button>';
     }
-    const sent=x.start?'<br>Likes delivered: '+(x.total||0)+' / '+((Number(x.days)||1)*(Number(x.daily)||220)):'';
+    // এখন "/মোট" দেখানো হয় না, শুধু আসলে যত গেছে তত এবং কত দিনের হিসাব দেওয়া হয়েছে
+    const daysLogged=(x.logs||[]).length;
+    const sent=x.start?'<br>Likes delivered: '+(x.total||0)+'<br>Days logged: '+daysLogged+' / '+(Number(x.days)||1):'';
     const dates=x.start?'<br>Start: '+new Date(x.start).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})+'<br>End: '+new Date(x.end).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}):'';
     return '<div class="row"><b>'+x.pkg+'</b> - '+x.price+' BDT<br>FF UID: '+x.ffuid+'<br>'+x.email+'<br><span class="tag '+x.status+'">'+x.status+'</span>'+dates+sent+'<br>'+btns+'</div>';
   }).join('')||'<p class="note">No orders here.</p>';
 }
 
-// ===== নতুন: পুরনো সব Finished অর্ডার মুছে ফেলা =====
+// ===== পুরনো সব Finished অর্ডার মুছে ফেলা =====
 window.deleteOld=async()=>{
   const olds=allOrders.filter(o=>isOld(o.data));
   if(!olds.length){alert('No old orders to delete.');return;}
@@ -320,17 +334,17 @@ window.rejectTopup=async(id)=>{
   try{await updateDoc(doc(db,'topups',id),{status:'rejected'});}catch(e){alert('Failed: '+e.message);}
 };
 
-// ===== বদলানো: সিঙ্গেল প্যাকে Completed চাপলে লাইক জিজ্ঞেস করবে =====
+// সিঙ্গেল প্যাকে Completed চাপলে লাইক জিজ্ঞেস করবে
 window.setOrder=async(id,status)=>{
-  let singleLikes=0;
+  let singleLikes=-1;
   if(status==='completed'){
     const cur=allOrders.find(o=>o.id===id);
     const isSingle=cur&&(Number(cur.data.days)||1)<=1;
     if(isSingle){
-      const v=prompt('Likes sent today?','220');
+      const v=prompt('Likes sent today?','');
       if(v===null)return;
       singleLikes=Number(v);
-      if(!(singleLikes>0)){alert('Enter a valid number.');return;}
+      if(v.trim()===''||isNaN(singleLikes)||singleLikes<0){alert('Enter a valid number.');return;}
     }
     if(!confirm('Complete this order and deduct the price from the wallet?'))return;
   }
@@ -356,9 +370,9 @@ window.setOrder=async(id,status)=>{
         upd.start=startMs;
         upd.end=startMs+(Number(o.days)||1)*86400000;
 
-        if((Number(o.days)||1)<=1&&singleLikes>0){
+        if((Number(o.days)||1)<=1&&singleLikes>=0){
           upd.total=singleLikes;
-          upd.logs=arrayUnion({t:startMs,likes:singleLikes,total:singleLikes});
+          upd.logs=arrayUnion({t:startMs,day:1,likes:singleLikes,total:singleLikes});
         }
       }
 
@@ -367,11 +381,26 @@ window.setOrder=async(id,status)=>{
   }catch(e){alert('Failed: '+e.message);}
 };
 
+// ===== নতুন Add Likes =====
+// কোন দিনের লাইক (খালি রাখলে আজকের দিন), তারপর ওই দিনে আসলে যত গেছে তত।
+// কোনো দিন বাদ পড়ে থাকলে (কাস্টমারের পেজে Failed দেখায়) পরে সেই দিন নম্বর দিয়ে যোগ করা যাবে।
 window.addLikes=async(id)=>{
-  const v=prompt('Likes sent today?','220');
+  const cur=allOrders.find(o=>o.id===id);
+  if(!cur)return;
+  const x=cur.data;
+  const days=Number(x.days)||1;
+  let dayNo=1;
+  if(days>1){
+    const td=todayDay(x);
+    const dv=prompt('Which day? (1 to '+td+')',String(td));
+    if(dv===null)return;
+    dayNo=Number(dv);
+    if(!Number.isInteger(dayNo)||dayNo<1||dayNo>td){alert('Enter a valid day number.');return;}
+  }
+  const v=prompt('Likes sent on day '+dayNo+'?','');
   if(v===null)return;
   const n=Number(v);
-  if(!(n>0)){alert('Enter a valid number.');return;}
+  if(v.trim()===''||isNaN(n)||n<0){alert('Enter a valid number.');return;}
   try{
     await runTransaction(db,async(tx)=>{
       const oRef=doc(db,'orders',id);
@@ -379,10 +408,13 @@ window.addLikes=async(id)=>{
       if(!oSnap.exists())throw new Error('Order not found');
       const o=oSnap.data();
       if(o.status!=='completed'||!o.start)throw new Error('Order is not running');
-      const lastLog=(o.logs||[]).slice(-1)[0];
-      if(lastLog&&new Date(lastLog.t).toDateString()===new Date().toDateString())throw new Error('Today likes already added for this order.');
-      const newTotal=(Number(o.total)||0)+n;
-      tx.update(oRef,{total:newTotal,logs:arrayUnion({t:Date.now(),likes:n,total:newTotal})});
+      const logs=(o.logs||[]).map(l=>Object.assign({},l,{day:dayOfLog(o,l)}));
+      if(logs.some(l=>l.day===dayNo))throw new Error('Day '+dayNo+' likes already added for this order.');
+      logs.push({t:Date.now(),day:dayNo,likes:n,total:0});
+      logs.sort((a,b)=>a.day-b.day);
+      let run=0;
+      logs.forEach(l=>{run+=Number(l.likes)||0;l.total=run;});
+      tx.update(oRef,{logs:logs,total:run});
     });
   }catch(e){alert('Failed: '+e.message);}
 };
