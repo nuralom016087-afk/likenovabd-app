@@ -104,8 +104,7 @@ nav .mid svg{width:28px;height:28px;margin:0;fill:currentColor;stroke:none}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
 <script>emailjs.init({publicKey:"FiFGNfF1j85vCQfRb"});</script>
-</head>
-<body>
+</head><body>
 
 <div id="splash"><img src="1796940023581.jpg" alt=""><div class="sp"></div></div>
 <div id="toast"></div>
@@ -239,8 +238,7 @@ nav .mid svg{width:28px;height:28px;margin:0;fill:currentColor;stroke:none}
     <div class="kv" style="border:0"><b style="font-size:19px">Total due</b><b style="font-size:22px;color:#c2410c" id="oTot"></b></div>
   </div>
   <button id="oBtn" onclick="placeOrder()">Place order</button>
-</div>
-<script type="module">
+</div><script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import {getAuth,GoogleAuthProvider,signInWithPopup,signInWithRedirect,onAuthStateChanged,signOut,createUserWithEmailAndPassword,signInWithEmailAndPassword,sendPasswordResetEmail} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 import {getFirestore,doc,getDoc,setDoc,addDoc,collection,query,where,getDocs,limit,onSnapshot,serverTimestamp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
@@ -260,6 +258,7 @@ const app=initializeApp(firebaseConfig);
 const auth=getAuth(app);
 const db=getFirestore(app);
 const $=id=>document.getElementById(id);
+async function notifyMe(p){try{const t=await user.getIdToken();fetch('https://likenova-notify.likenovabd.workers.dev',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(Object.assign({token:t},p))}).catch(()=>{});}catch(e){}}
 
 // alert পপআপের বদলে ছোট বার্তা (toast)
 let toastTimer;
@@ -341,9 +340,7 @@ window.copyNum=()=>{
   try{
     navigator.clipboard.writeText(BKASH_NUMBER).then(()=>toast('নম্বর কপি হয়েছে।','ok')).catch(()=>toast('কপি করা যায়নি। নম্বরটি চেপে ধরে কপি করুন।','err'));
   }catch(e){toast('কপি করা যায়নি। নম্বরটি চেপে ধরে কপি করুন।','err');}
-};
-
-window.loginGoogle=async()=>{
+};window.loginGoogle=async()=>{
   const pr=new GoogleAuthProvider();
   try{await signInWithPopup(auth,pr);}catch(e){
     if(['auth/popup-blocked','auth/operation-not-supported-in-this-environment','auth/cancelled-popup-request'].includes(e.code))signInWithRedirect(auth,pr);
@@ -422,6 +419,7 @@ window.sendTopup=async()=>{
     await addDoc(collection(db,'topups'),{uid:user.uid,email:user.email,amount:amt,trx:trx,status:'pending',created:serverTimestamp()});
   }catch(e){toast('জমা দেওয়া যায়নি। আবার চেষ্টা করুন।','err');return;}
   emailjs.send('service_2e24ltk','template_mw99aun',{package:'ADD FUNDS',price:amt,ff_uid:'TrxID: '+trx,user_email:user.email,user_name:user.displayName||''}).catch(e=>console.log('Email failed',e));
+  notifyMe({type:'topup',amount:amt,trx:trx});
   $('wAmt').value='';$('tTrx').value='';
   toast('পেমেন্ট জমা হয়েছে। যাচাইয়ের পর ব্যালেন্স যোগ হবে।','ok');
   go('wallet');
@@ -443,6 +441,7 @@ window.placeOrder=async()=>{
     await addDoc(collection(db,'orders'),{uid:user.uid,email:user.email,pkg:chosen.name,price:chosen.price,ffuid:ffuid,server:$('srv').value,days:chosen.days,daily:220,total:0,logs:[],status:'pending',created:serverTimestamp()});
   }catch(e){toast('অর্ডার দেওয়া যায়নি। আবার চেষ্টা করুন।','err');return;}
   emailjs.send('service_2e24ltk','template_mw99aun',{package:chosen.name,price:chosen.price,ff_uid:ffuid,user_email:user.email,user_name:user.displayName||''}).catch(e=>console.log('Email failed',e));
+  notifyMe({type:'order',pkg:chosen.name,price:chosen.price,ffuid:ffuid,server:$('srv').value});
   $('uid').value='';
   toast('অর্ডার হয়েছে। আমরা শীঘ্রই শুরু করব।','ok');
   go('orders');
