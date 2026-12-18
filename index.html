@@ -169,6 +169,7 @@ nav .mid svg{width:28px;height:28px;margin:0;fill:currentColor;stroke:none}
   </header>
 
   <div class="page show" id="p-home">
+    <!-- ১. ব্যালেন্স কার্ড -->
     <div class="card">
       <div class="hello" id="hello"></div>
       <div class="note">Available balance</div>
@@ -179,17 +180,21 @@ nav .mid svg{width:28px;height:28px;margin:0;fill:currentColor;stroke:none}
       </div>
     </div>
 
+    <!-- ২. লাইক কেনার অপশন (ব্যালেন্সের ঠিক নিচে) -->
+    <div class="shead" id="plansHead"><h2>Choose a plan</h2><i></i></div>
+    <div class="grid" id="pkgs"></div>
+
+    <!-- ৩. স্ট্যাট কার্ড -->
     <div class="stat"><div class="si pk"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></div><div><div class="sn" id="stLikes">0</div><div class="sl">Likes received</div></div></div>
     <div class="stat"><div class="si or"><svg viewBox="0 0 24 24" fill="currentColor"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div><div><div class="sn" id="stBoost">0</div><div class="sl">Active boosts</div></div></div>
     <div class="stat"><div class="si bl"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21 8l-9-5-9 5v8l9 5 9-5z"/></svg></div><div><div class="sn" id="stOrders">0</div><div class="sl">Orders</div></div></div>
     <div class="stat"><div class="si yl"><svg viewBox="0 0 24 24" fill="currentColor"><ellipse cx="12" cy="7" rx="8" ry="3.5"/><path d="M4 10v3c0 1.9 3.6 3.5 8 3.5s8-1.6 8-3.5v-3c0 1.9-3.6 3.5-8 3.5S4 11.9 4 10zm0 5.5v2c0 1.9 3.6 3.5 8 3.5s8-1.6 8-3.5v-2c0 1.9-3.6 3.5-8 3.5s-8-1.6-8-3.5z"/></svg></div><div><div class="sn" id="stSpent">৳0</div><div class="sl">Total spent</div></div></div>
 
+    <!-- ৪. চলমান অটো প্যাকেজ -->
     <div class="shead"><h2>Active boosts</h2><i></i><a onclick="go('orders')">View all</a></div>
     <div id="boosts"></div>
 
-    <div class="shead"><h2>Choose a plan</h2><i></i></div>
-    <div class="grid" id="pkgs"></div>
-
+    <!-- ৫. সবার নিচে সব অর্ডার -->
     <div class="shead"><h2>Recent orders</h2><i></i><a class="del" id="delFin" style="display:none" onclick="deleteFinished()">Delete finished</a><a onclick="go('orders')">View all</a></div>
     <div id="recent"></div>
   </div>
@@ -357,7 +362,7 @@ function updOrder(){
 }
 window.openOrder=(i)=>{chosen=PACKAGES[i];updOrder();$('ov').classList.add('show');$('sheet').classList.add('show');$('sheet').scrollTop=0;};
 window.closeSheet=()=>{$('ov').classList.remove('show');$('sheet').classList.remove('show');};
-window.goPlans=()=>{go('home');$('pkgs').scrollIntoView({behavior:'smooth',block:'center'});};
+window.goPlans=()=>{go('home');$('plansHead').scrollIntoView({behavior:'smooth',block:'start'});};
 
 // ===== BACK BUTTON FIX (শুরু) =====
 window.go=(p,fromPop)=>{
