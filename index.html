@@ -28,6 +28,7 @@ input,select{width:100%;padding:14px;border:1px solid #cdd3e2;background:#fff;bo
 input:focus,select:focus{border-color:#ea580c}
 button{width:100%;padding:15px;border:none;border-radius:16px;background:linear-gradient(135deg,#ea580c,#f98a3d);color:#fff;font-size:16px;font-weight:600;cursor:pointer;margin:6px 0;box-shadow:0 8px 18px rgba(234,88,12,.28)}
 button.ghost{background:#fff;color:#111827;border:1px solid #cdd3e2;box-shadow:none}
+button.redb{background:linear-gradient(135deg,#dc2626,#ef4444);box-shadow:0 8px 18px rgba(220,38,38,.28)}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:22px 12px;padding:14px 16px 4px}
 .pkg{position:relative;padding:16px 14px 18px;border-radius:26px;border:1px solid #d9deea;background:linear-gradient(135deg,var(--g),#fff 85%);cursor:pointer}
 .pkg:last-child:nth-child(odd){grid-column:1/-1}
@@ -136,6 +137,35 @@ nav .mid svg{width:28px;height:28px;margin:0;fill:currentColor;stroke:none}
 .rord .rr{text-align:right;flex:none}
 .rord .rr b{display:block;font-size:19px;margin-bottom:6px}
 .rord .tag{padding:6px 14px;font-size:14px;border-radius:14px}
+
+/* ===== প্রোফাইল পেজ ===== */
+.pcard{margin:16px;padding:14px 14px 20px;border-radius:28px;background:#fff;border:1px solid #d9deea;text-align:center}
+.pban{height:120px;border-radius:22px;background:linear-gradient(135deg,#ea580c,#f98a3d 60%,#f9a56a)}
+.pav{width:100px;height:100px;border-radius:50%;background:#c2410c;color:#fff;border:6px solid #fff;display:flex;align-items:center;justify-content:center;font-size:46px;font-weight:700;margin:-50px auto 0;box-shadow:0 8px 20px rgba(17,24,39,.18)}
+.pn{font-size:28px;font-weight:700;margin:12px 0 10px;word-break:break-word}
+.pmeta{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:center;margin-bottom:16px}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:8px 16px;border-radius:20px;background:#f3f4f8;border:1px solid #e3e7f1;font-weight:600;font-size:15px}
+.pmail{font-size:15px;color:#6b7280;word-break:break-all}
+.bbox{display:inline-block;min-width:200px;padding:16px 26px;border-radius:22px;background:#fdeee6;border:1px solid #f9d3bd}
+.bbox .note{font-size:15px;font-weight:500}
+.bbox b{display:block;font-size:34px;color:#c2410c;margin-top:6px}
+.pgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 16px}
+.pst{background:#fff;border:1px solid #d9deea;border-radius:26px;padding:16px}
+.pst .si{width:48px;height:48px;border-radius:16px;display:flex;align-items:center;justify-content:center;margin-bottom:14px}
+.pst .si svg{width:22px;height:22px}
+.pst .sn{font-size:28px;font-weight:700;line-height:1.1}
+.pst .sl{font-size:15px;color:#6b7280;font-weight:500;margin-top:4px}
+.acc{margin:0 16px 12px;padding:6px 18px 16px;border-radius:26px;background:#fff;border:1px solid #d9deea}
+.acc .kv{padding:16px 0;font-size:16px}
+.acc .kv span{color:#6b7280}
+.acc .kv:last-of-type{border-bottom:0}
+.pin{font-size:24px;font-weight:700;letter-spacing:3px}
+.cpy{margin-left:10px;color:#ea580c;cursor:pointer;font-size:14px;font-weight:700;letter-spacing:0}
+.nrow{display:flex;gap:10px;align-items:stretch}
+.nrow input{margin:0;flex:1;min-width:0}
+.nrow button{width:auto;margin:0;padding:0 24px}
+.qa button{margin:0 0 10px}
+.qa button:last-child{margin-bottom:0}
 
 /* সাপোর্ট বোতাম (জ্বলে-নিভে) */
 .supb{position:fixed;right:18px;bottom:112px;width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,#ea580c,#f98a3d);border:4px solid #fff;color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:15;box-shadow:0 8px 20px rgba(234,88,12,.45);animation:supPulse 1.8s ease-out infinite}
@@ -253,15 +283,48 @@ nav .mid svg{width:28px;height:28px;margin:0;fill:currentColor;stroke:none}
     </div>
   </div>
 
+  <!-- ===== নতুন প্রোফাইল পেজ ===== -->
   <div class="page" id="p-profile">
-    <div class="card">
-      <h2>Profile</h2>
-      <p id="pName" style="margin-bottom:4px"></p>
-      <p id="pMail" class="note" style="margin-bottom:14px"></p>
-      <button class="ghost" onclick="logout()">Log out</button>
+    <div class="pcard">
+      <div class="pban"></div>
+      <div class="pav" id="pAv">N</div>
+      <div class="pn" id="pName"></div>
+      <div class="pmeta">
+        <span class="pill">&#128100; User</span>
+        <span class="pmail" id="pMail"></span>
+      </div>
+      <div class="bbox"><div class="note">Deposit balance</div><b id="pDep">৳0</b></div>
+    </div>
+
+    <div class="pgrid">
+      <div class="pst"><div class="si pk"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></div><div class="sn" id="pLikes">0</div><div class="sl">Likes received</div></div>
+      <div class="pst"><div class="si bl"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21 8l-9-5-9 5v8l9 5 9-5z"/></svg></div><div class="sn" id="pOrders">0</div><div class="sl">Total orders</div></div>
+      <div class="pst"><div class="si yl"><svg viewBox="0 0 24 24" fill="currentColor"><ellipse cx="12" cy="7" rx="8" ry="3.5"/><path d="M4 10v3c0 1.9 3.6 3.5 8 3.5s8-1.6 8-3.5v-3c0 1.9-3.6 3.5-8 3.5S4 11.9 4 10zm0 5.5v2c0 1.9 3.6 3.5 8 3.5s8-1.6 8-3.5v-2c0 1.9-3.6 3.5-8 3.5s-8-1.6-8-3.5z"/></svg></div><div class="sn" id="pSpent">৳0</div><div class="sl">Total spent</div></div>
+      <div class="pst"><div class="si or"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 2v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-2V2h-2v2H9V2H7zm-2 8h14v10H5V10z"/></svg></div><div class="sn" id="pWeek">৳0</div><div class="sl">This week</div></div>
+    </div>
+
+    <div class="shead"><h2>Account</h2><i></i></div>
+    <div class="acc">
+      <div class="kv"><span>Support PIN</span><b><span class="pin" id="pPin" style="color:#111827">------</span><span class="cpy" onclick="copyPin()">COPY</span></b></div>
+      <div class="kv"><span>Member since</span><b id="pSince">-</b></div>
+      <div class="note" style="margin-top:12px">Share this PIN with support so they can verify it is really you.</div>
+    </div>
+
+    <div class="acc" style="padding-top:16px">
+      <label style="margin-top:0;font-size:18px">Display name</label>
+      <div class="nrow"><input id="nameIn" type="text" maxlength="30" placeholder="Your name"><button onclick="saveName()">Save</button></div>
+      <div class="note" style="margin-top:10px">This is the name support and other people see.</div>
+    </div>
+
+    <div class="shead"><h2>Quick actions</h2><i></i></div>
+    <div class="acc qa" style="padding-top:16px">
+      <button onclick="go('wallet')">+ Add funds</button>
+      <button class="ghost" onclick="go('orders')">My orders</button>
+      <button class="ghost" onclick="window.open('https://wa.me/966562727459','_blank')">Chat on WhatsApp</button>
       <button class="ghost" id="adminBtn" style="display:none" onclick="location.href='admin.html'">Open admin panel</button>
     </div>
-    <div class="card"><h2>Support</h2><button onclick="window.open('https://wa.me/966562727459','_blank')">Chat on WhatsApp</button></div>
+
+    <div style="margin:0 16px"><button class="redb" onclick="logout()">Sign out</button></div>
   </div>
 
   <div class="supb" onclick="window.open('https://wa.me/966562727459','_blank')"><svg viewBox="0 0 24 24"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="2" y="14" width="4" height="6" rx="2"/><rect x="18" y="14" width="4" height="6" rx="2"/></svg></div>
@@ -302,7 +365,7 @@ nav .mid svg{width:28px;height:28px;margin:0;fill:currentColor;stroke:none}
 </div><script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import {getAuth,GoogleAuthProvider,signInWithPopup,signInWithRedirect,onAuthStateChanged,signOut,createUserWithEmailAndPassword,signInWithEmailAndPassword,sendPasswordResetEmail} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import {getFirestore,doc,getDoc,setDoc,addDoc,collection,query,where,getDocs,limit,onSnapshot,serverTimestamp,writeBatch} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import {getFirestore,doc,getDoc,setDoc,addDoc,updateDoc,collection,query,where,getDocs,limit,onSnapshot,serverTimestamp,writeBatch} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 const firebaseConfig={
   apiKey:"AIzaSyBQMxPwrpXhnKmWKCqm_DO8Wbnnu2wgWsY",
@@ -339,7 +402,7 @@ const PACKAGES=[
   {name:"3 Months Plan",t:"90 Day Auto Like",price:370,days:90,g:"#fbc8b6",b:"ADVANCE"}
 ];
 const HEART='<svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>';
-let chosen=null,user=null,balance=0,payAmount=0;
+let chosen=null,user=null,balance=0,payAmount=0,pinGuard=false,pinValue='';
 $('sIco').innerHTML=HEART;
 
 function desc(p){return p.days===1?'220 likes, one time':'220 likes every day · '+p.days+' days · '+(p.days*220).toLocaleString()+' likes total';}
@@ -401,7 +464,24 @@ window.copyNum=()=>{
   try{
     navigator.clipboard.writeText(BKASH_NUMBER).then(()=>toast('নম্বর কপি হয়েছে।','ok')).catch(()=>toast('কপি করা যায়নি। নম্বরটি চেপে ধরে কপি করুন।','err'));
   }catch(e){toast('কপি করা যায়নি। নম্বরটি চেপে ধরে কপি করুন।','err');}
-};window.loginGoogle=async()=>{
+};
+window.copyPin=()=>{
+  if(!pinValue){toast('পিন এখনও তৈরি হয়নি।','err');return;}
+  try{
+    navigator.clipboard.writeText(pinValue).then(()=>toast('পিন কপি হয়েছে।','ok')).catch(()=>toast('কপি করা যায়নি।','err'));
+  }catch(e){toast('কপি করা যায়নি।','err');}
+};
+window.saveName=async()=>{
+  if(!user)return;
+  const v=$('nameIn').value.trim();
+  if(!v){toast('নাম লিখুন।','err');return;}
+  if(v.length>30){toast('নাম ৩০ অক্ষরের বেশি হবে না।','err');return;}
+  try{
+    await updateDoc(doc(db,'users',user.uid),{name:v});
+    toast('নাম সেভ হয়েছে।','ok');
+  }catch(e){toast('সেভ করা যায়নি। আবার চেষ্টা করুন।','err');}
+};
+window.loginGoogle=async()=>{
   const pr=new GoogleAuthProvider();
   try{await signInWithPopup(auth,pr);}catch(e){
     if(['auth/popup-blocked','auth/operation-not-supported-in-this-environment','auth/cancelled-popup-request'].includes(e.code))signInWithRedirect(auth,pr);
@@ -488,6 +568,15 @@ window.deleteFinished=async()=>{
   }catch(e){toast('মুছতে পারেনি: '+e.message,'err');}
 };
 
+// প্রথমবার প্রোফাইল খুললে নিজে থেকে ৬ অঙ্কের সাপোর্ট পিন বানিয়ে সেভ করে
+async function makePin(ref){
+  try{
+    const a=new Uint32Array(1);crypto.getRandomValues(a);
+    const pin=String(100000+(a[0]%900000));
+    await updateDoc(ref,{pin:pin});
+  }catch(e){console.log('PIN save failed',e);}
+}
+
 function hideSplash(){const s=$('splash');if(!s)return;s.style.opacity='0';setTimeout(()=>s.remove(),300);}
 onAuthStateChanged(auth,async(u)=>{
   if(!u){$('login').style.display='block';$('app').style.display='none';hideSplash();return;}
@@ -497,13 +586,26 @@ onAuthStateChanged(auth,async(u)=>{
   if(!snap.exists()){await setDoc(ref,{name:u.displayName||'',email:u.email,balance:0,created:serverTimestamp()});}
   $('login').style.display='none';$('app').style.display='block';
   hideSplash();
-  $('hello').innerHTML='&#128075; Hi, <b>'+(u.displayName||'there')+'</b>';
-  $('av').innerText=(u.displayName||u.email||'N')[0].toUpperCase();
-  $('pName').innerText=u.displayName||'';$('pMail').innerText=u.email;
+  $('pMail').innerText=u.email;
   if(u.email===ADMIN_EMAIL)$('adminBtn').style.display='block';
 
-  onSnapshot(ref,(s)=>{balance=(s.data()||{}).balance||0;
-    $('hdrBal').innerText='৳'+balance;$('bigBal').innerText='৳'+balance;$('wBal').innerText='৳'+balance;updOrder();});
+  onSnapshot(ref,(s)=>{
+    const d=s.data()||{};
+    balance=d.balance||0;
+    $('hdrBal').innerText='৳'+balance;$('bigBal').innerText='৳'+balance;$('wBal').innerText='৳'+balance;$('pDep').innerText='৳'+balance;
+    updOrder();
+    const nm=String(d.name||u.displayName||'').trim();
+    const ini=(nm||u.email||'N')[0].toUpperCase();
+    $('hello').innerHTML='&#128075; Hi, <b>'+(nm||'there')+'</b>';
+    $('av').innerText=ini;$('pAv').innerText=ini;
+    $('pName').innerText=nm||'Your name';
+    if(document.activeElement!==$('nameIn'))$('nameIn').value=nm;
+    pinValue=d.pin?String(d.pin):'';
+    $('pPin').innerText=pinValue||'------';
+    const since=(d.created&&d.created.seconds)?d.created.seconds*1000:(u.metadata&&u.metadata.creationTime?new Date(u.metadata.creationTime).getTime():0);
+    $('pSince').innerText=since?fmt(since):'-';
+    if(s.exists()&&!d.pin&&!pinGuard){pinGuard=true;makePin(ref);}
+  });
 
   onSnapshot(query(collection(db,'orders'),where('uid','==',u.uid)),(qs)=>{
     const items=qs.docs.map(d=>Object.assign({_id:d.id},d.data())).sort((a,b)=>(b.created?.seconds||0)-(a.created?.seconds||0));
@@ -514,11 +616,16 @@ onAuthStateChanged(auth,async(u)=>{
       else showOrder(window.openIdx,true);
     }
 
-    // হোম পেজ: স্ট্যাটস, চলমান বুস্ট, শেষ অর্ডার
-    let likesTotal=0,spent=0,runCount=0,boostHtml='',recentHtml='',recentN=0,finCount=0;
+    // হোম ও প্রোফাইলের স্ট্যাটস
+    let likesTotal=0,spent=0,weekSpent=0,runCount=0,boostHtml='',recentHtml='',recentN=0,finCount=0;
+    const weekAgo=Date.now()-7*86400000;
     items.forEach((o,i)=>{
       likesTotal+=Number(o.total)||0;
-      if(o.status==='completed')spent+=Number(o.price)||0;
+      if(o.status==='completed'){
+        spent+=Number(o.price)||0;
+        const when=Number(o.start)||((o.created&&o.created.seconds)?o.created.seconds*1000:0);
+        if(when>=weekAgo)weekSpent+=Number(o.price)||0;
+      }
       if(isFinished(o))finCount++;
       if(isRunning(o)){
         runCount++;
@@ -534,6 +641,10 @@ onAuthStateChanged(auth,async(u)=>{
     $('stBoost').innerText=runCount;
     $('stOrders').innerText=items.length;
     $('stSpent').innerText='৳'+spent;
+    $('pLikes').innerText=likesTotal.toLocaleString();
+    $('pOrders').innerText=items.length;
+    $('pSpent').innerText='৳'+spent;
+    $('pWeek').innerText='৳'+weekSpent;
     $('boosts').innerHTML=boostHtml||'<p class="note" style="margin:0 20px 8px">No active boosts right now.</p>';
     $('recent').innerHTML=recentHtml||'<p class="note" style="margin:0 20px">No orders yet.</p>';
     $('delFin').style.display=finCount?'inline':'none';
