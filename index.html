@@ -40,11 +40,13 @@ button.ghost{background:#fff;color:#111827;border:1px solid #cdd3e2;box-shadow:n
 .row{background:#fff;border:1px solid #e3e7f1;border-radius:18px;padding:12px 14px;margin-bottom:8px;font-size:14px;line-height:1.6}
 .row.sel{border:2px solid #ea580c;background:#fff7f1}
 .tag{display:inline-block;padding:2px 10px;border-radius:10px;font-size:12px;font-weight:600}
-.pending{background:#fff1d6;color:#a16207}.processing{background:#dbeafe;color:#1d4ed8}.completed,.approved{background:#dcfce7;color:#15803d}.rejected,.cancelled{background:#fee2e2;color:#b91c1c}
+.pending{background:#fff1d6;color:#a16207}.processing{background:#dbeafe;color:#1d4ed8}.completed,.approved,.sent,.active{background:#dcfce7;color:#15803d}.rejected,.cancelled,.failed{background:#fee2e2;color:#b91c1c}.wait{background:#eceff5;color:#6b7280}
 .note{font-size:13px;color:#6b7280}
 .kv{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid #eceff5;font-size:15px}.kv b{text-align:right}
 .bar{height:8px;background:#eceff5;border-radius:6px;overflow:hidden;margin:8px 0}.bar i{display:block;height:100%;background:#ea580c}
-.logt{width:100%;border-collapse:collapse;font-size:14px}.logt td,.logt th{padding:8px 4px;border-bottom:1px solid #eceff5;text-align:left}
+.logt{width:100%;border-collapse:collapse;font-size:14px}.logt td,.logt th{padding:10px 4px;border-bottom:1px solid #eceff5;text-align:left;vertical-align:top}
+.logt th{color:#6b7280;font-weight:600;font-size:12px;letter-spacing:.5px}
+.logt .s{display:block;font-size:11px;color:#6b7280;margin-top:3px}
 .num{background:#fff1e8;color:#c2410c;padding:6px 10px;border-radius:10px;font-weight:700}
 .page{display:none}.page.show{display:block}
 #login{text-align:center;padding:50px 20px}#login img{width:120px;height:120px;border-radius:32px;margin-bottom:16px}
@@ -102,7 +104,7 @@ nav .mid svg{width:28px;height:28px;margin:0;fill:currentColor;stroke:none}
 #toast.ok{background:#15803d}
 #toast.err{background:#b91c1c}
 
-/* ===== নতুন হোম ডিজাইন ===== */
+/* হোম ডিজাইন */
 .hello{font-size:17px;margin-bottom:10px}.hello b{font-weight:700}
 .btnrow{display:grid;grid-template-columns:1.1fr 1fr;gap:12px}
 .btnrow button{margin:0}
@@ -117,6 +119,7 @@ nav .mid svg{width:28px;height:28px;margin:0;fill:currentColor;stroke:none}
 .shead h2{font-size:22px;font-weight:700}
 .shead i{flex:1;height:1px;background:#d9deea}
 .shead a{color:#ea580c;font-weight:600;font-size:15px;cursor:pointer}
+.shead a.del{color:#b91c1c}
 .boost{display:flex;align-items:center;gap:14px;margin:0 16px 10px;padding:16px 18px;border-radius:26px;background:#fff;border:1px solid #d9deea;cursor:pointer}
 .boost .bp{font-size:15px;font-weight:700;flex:none;min-width:48px}
 .boost .bm{flex:1;min-width:0}
@@ -133,6 +136,11 @@ nav .mid svg{width:28px;height:28px;margin:0;fill:currentColor;stroke:none}
 .rord .rr{text-align:right;flex:none}
 .rord .rr b{display:block;font-size:19px;margin-bottom:6px}
 .rord .tag{padding:6px 14px;font-size:14px;border-radius:14px}
+
+/* সাপোর্ট বোতাম (জ্বলে-নিভে) */
+.supb{position:fixed;right:18px;bottom:112px;width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,#ea580c,#f98a3d);border:4px solid #fff;color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:15;box-shadow:0 8px 20px rgba(234,88,12,.45);animation:supPulse 1.8s ease-out infinite}
+.supb svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+@keyframes supPulse{0%{box-shadow:0 8px 20px rgba(234,88,12,.45),0 0 0 0 rgba(234,88,12,.55)}70%{box-shadow:0 8px 20px rgba(234,88,12,.45),0 0 0 22px rgba(234,88,12,0)}100%{box-shadow:0 8px 20px rgba(234,88,12,.45),0 0 0 0 rgba(234,88,12,0)}}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
 <script>emailjs.init({publicKey:"FiFGNfF1j85vCQfRb"});</script>
@@ -182,7 +190,7 @@ nav .mid svg{width:28px;height:28px;margin:0;fill:currentColor;stroke:none}
     <div class="shead"><h2>Choose a plan</h2><i></i></div>
     <div class="grid" id="pkgs"></div>
 
-    <div class="shead"><h2>Recent orders</h2><i></i><a onclick="go('orders')">View all</a></div>
+    <div class="shead"><h2>Recent orders</h2><i></i><a class="del" id="delFin" style="display:none" onclick="deleteFinished()">Delete finished</a><a onclick="go('orders')">View all</a></div>
     <div id="recent"></div>
   </div>
 
@@ -251,6 +259,8 @@ nav .mid svg{width:28px;height:28px;margin:0;fill:currentColor;stroke:none}
     <div class="card"><h2>Support</h2><button onclick="window.open('https://wa.me/966562727459','_blank')">Chat on WhatsApp</button></div>
   </div>
 
+  <div class="supb" onclick="window.open('https://wa.me/966562727459','_blank')"><svg viewBox="0 0 24 24"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="2" y="14" width="4" height="6" rx="2"/><rect x="18" y="14" width="4" height="6" rx="2"/></svg></div>
+
   <nav>
     <div class="it on" data-p="home" onclick="go('home')"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v9a2 2 0 0 1-2 2h-4v-7H9v7H5a2 2 0 0 1-2-2z"/></svg>Home</div>
     <div class="it" data-p="orders" onclick="go('orders')"><svg viewBox="0 0 24 24"><path d="M21 8l-9-5-9 5v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg>Orders</div>
@@ -287,7 +297,7 @@ nav .mid svg{width:28px;height:28px;margin:0;fill:currentColor;stroke:none}
 </div><script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import {getAuth,GoogleAuthProvider,signInWithPopup,signInWithRedirect,onAuthStateChanged,signOut,createUserWithEmailAndPassword,signInWithEmailAndPassword,sendPasswordResetEmail} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import {getFirestore,doc,getDoc,setDoc,addDoc,collection,query,where,getDocs,limit,onSnapshot,serverTimestamp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import {getFirestore,doc,getDoc,setDoc,addDoc,collection,query,where,getDocs,limit,onSnapshot,serverTimestamp,writeBatch} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 const firebaseConfig={
   apiKey:"AIzaSyBQMxPwrpXhnKmWKCqm_DO8Wbnnu2wgWsY",
@@ -404,6 +414,7 @@ window.logout=()=>signOut(auth);
 
 const fmt=ms=>new Date(ms).toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'});
 const fmtT=ms=>new Date(ms).toLocaleString('en-GB',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'});
+const fmtD=ms=>new Date(ms).toLocaleDateString('en-GB',{day:'2-digit',month:'short'});
 function ago(sec){
   if(!sec)return '';
   const d=Math.floor((Date.now()-sec*1000)/1000);
@@ -411,24 +422,65 @@ function ago(sec){
   if(d<86400)return Math.floor(d/3600)+'h ago';
   return Math.floor(d/86400)+'d ago';
 }
-// চলমান অর্ডার: completed, শুরু হয়েছে, শেষ তারিখ পার হয়নি (admin এর নিয়মের সাথে মিল)
-function isRunning(o){return o.status==='completed'&&o.start&&Date.now()<=(Number(o.end)||0)+86400000;}
+// চলমান অটো প্যাকেজ: completed, শুরু হয়েছে, একাধিক দিনের, শেষ তারিখ পার হয়নি (admin এর নিয়মের সাথে মিল)
+function isRunning(o){return o.status==='completed'&&o.start&&(Number(o.days)||1)>1&&Date.now()<=(Number(o.end)||0);}
+// শেষ হয়ে যাওয়া: বাতিল/রিজেক্ট, অথবা completed কিন্তু আর চলছে না
+function isFinished(o){return o.status==='cancelled'||o.status==='rejected'||(o.status==='completed'&&!isRunning(o));}
+// লগের দিন নম্বর (পুরনো লগে day না থাকলে সময় থেকে)
+function dayOfLog(o,l){
+  if(l.day)return Number(l.day);
+  return Math.max(1,Math.floor((l.t-o.start)/86400000)+1);
+}
 
 window.showOrder=(i,quiet)=>{
   const o=(window.ORD||[])[i];if(!o)return;
   if(!quiet)go('detail');
   window.openIdx=i;
-  const days=o.days||1,logs=o.logs||[],total=o.total||0;
-  let passed=0,dur='Not started yet';
-  if(o.start){passed=Math.min(days,Math.max(0,Math.floor((Date.now()-o.start)/86400000)+1));dur=days+' days ('+fmt(o.start)+' → '+fmt(o.end)+')';}
+  const days=Number(o.days)||1,logs=o.logs||[],total=o.total||0;
+  let passed=0,dur='Not started yet',report='<p class="note">Not started yet.</p>';
+  if(o.start){
+    passed=Math.min(days,Math.max(0,Math.floor((Date.now()-o.start)/86400000)+1));
+    dur=days+' days ('+fmt(o.start)+' → '+fmt(o.end)+')';
+    const byDay={};
+    logs.forEach(l=>{byDay[dayOfLog(o,l)]=l;});
+    let rows='';
+    for(let d=passed;d>=1;d--){
+      const dayMs=o.start+(d-1)*86400000;
+      const l=byDay[d];
+      const dateCell='<td>'+fmtD(dayMs)+'<span class="s">Day '+d+'</span></td>';
+      if(l){
+        rows+='<tr>'+dateCell+'<td><span class="tag sent">Sent</span></td><td><b>+'+(Number(l.likes)||0)+'</b></td><td>'+(l.total||0)+'</td></tr>';
+      }else if(d===passed&&isRunning(o)){
+        rows+='<tr>'+dateCell+'<td><span class="tag wait">Waiting</span></td><td><b>—</b></td><td>—</td></tr>';
+      }else{
+        rows+='<tr>'+dateCell+'<td><span class="tag failed">Failed</span><span class="s">No likes sent</span></td><td><b>+0</b></td><td>—</td></tr>';
+      }
+    }
+    report='<table class="logt"><tr><th>DATE</th><th>RESULT</th><th>LIKES</th><th>TOTAL</th></tr>'+rows+'</table>';
+  }
   const pct=Math.round(passed/days*100);
+  const stClass=isRunning(o)?'active':o.status;
+  const stText=isRunning(o)?'Active':o.status;
   const kv=(k,v)=>'<div class="kv"><span>'+k+'</span><b>'+v+'</b></div>';
-  $('detailBox').innerHTML='<h2 style="margin-top:12px">'+o.pkg+'</h2><span class="tag '+o.status+'">'+o.status+'</span>'
+  $('detailBox').innerHTML='<h2 style="margin-top:12px">'+o.pkg+'</h2><span class="tag '+stClass+'">'+stText+'</span>'
     +'<div class="note" style="margin-top:10px">Day '+passed+'/'+days+'</div><div class="bar"><i style="width:'+pct+'%"></i></div>'
     +kv('Player UID',o.ffuid)+kv('Server',o.server||'-')+kv('Likes delivered',total)+kv('Daily likes',o.daily||220)+kv('Duration',dur)
-    +kv('Days left',o.start?Math.max(0,days-passed):days)+kv('Price',o.price+' BDT')+kv('Ordered',o.created?fmtT(o.created.seconds*1000):'')
-    +'<h2 style="margin-top:16px">Daily report</h2>'
-    +(logs.length?'<table class="logt"><tr><th>Date</th><th>Likes</th><th>Total</th></tr>'+logs.slice().reverse().map(l=>'<tr><td>'+fmtT(l.t)+'</td><td><b>+'+l.likes+'</b></td><td>'+l.total+'</td></tr>').join('')+'</table>':'<p class="note">No likes sent yet.</p>');
+    +kv('Days left',o.start?Math.max(0,days-passed):days)+kv('Price','৳'+o.price)+kv('Ordered',o.created?fmtT(o.created.seconds*1000):'')
+    +'<h2 style="margin-top:16px">Daily report</h2>'+report;
+};
+
+window.deleteFinished=async()=>{
+  const fin=(window.ORD||[]).filter(isFinished);
+  if(!fin.length){toast('মোছার মতো শেষ হওয়া অর্ডার নেই।','err');return;}
+  if(!confirm(fin.length+'টি শেষ হওয়া অর্ডার মুছে ফেলবেন? এটা আর ফেরত আসবে না।'))return;
+  try{
+    for(let i=0;i<fin.length;i+=400){
+      const b=writeBatch(db);
+      fin.slice(i,i+400).forEach(o=>b.delete(doc(db,'orders',o._id)));
+      await b.commit();
+    }
+    toast('অর্ডার মুছে ফেলা হয়েছে।','ok');
+  }catch(e){toast('মুছতে পারেনি: '+e.message,'err');}
 };
 
 function hideSplash(){const s=$('splash');if(!s)return;s.style.opacity='0';setTimeout(()=>s.remove(),300);}
@@ -449,21 +501,28 @@ onAuthStateChanged(auth,async(u)=>{
     $('hdrBal').innerText='৳'+balance;$('bigBal').innerText='৳'+balance;$('wBal').innerText='৳'+balance;updOrder();});
 
   onSnapshot(query(collection(db,'orders'),where('uid','==',u.uid)),(qs)=>{
-    const items=qs.docs.map(d=>d.data()).sort((a,b)=>(b.created?.seconds||0)-(a.created?.seconds||0));
+    const items=qs.docs.map(d=>Object.assign({_id:d.id},d.data())).sort((a,b)=>(b.created?.seconds||0)-(a.created?.seconds||0));
     window.ORD=items;
-    $('orderList').innerHTML=items.map((o,i)=>'<div class="row" style="cursor:pointer" onclick="showOrder('+i+')"><b>'+o.pkg+'</b> - '+o.price+' BDT<br>UID: '+o.ffuid+'<br><span class="tag '+o.status+'">'+o.status+'</span> <span class="note">Details &rsaquo;</span></div>').join('')||'<p class="note">No orders yet.</p>';
-    if(window.openIdx!=null)showOrder(window.openIdx,true);
+    $('orderList').innerHTML=items.map((o,i)=>'<div class="row" style="cursor:pointer" onclick="showOrder('+i+')"><b>'+o.pkg+'</b> - '+o.price+' BDT<br>UID: '+o.ffuid+'<br><span class="tag '+(isRunning(o)?'active':o.status)+'">'+(isRunning(o)?'active':o.status)+'</span> <span class="note">Details &rsaquo;</span></div>').join('')||'<p class="note">No orders yet.</p>';
+    if(window.openIdx!=null){
+      if(window.openIdx>=items.length)window.openIdx=null;
+      else showOrder(window.openIdx,true);
+    }
 
-    // হোম পেজের স্ট্যাটস
-    let likesTotal=0,spent=0,runCount=0,boostHtml='';
+    // হোম পেজ: স্ট্যাটস, চলমান বুস্ট, শেষ অর্ডার
+    let likesTotal=0,spent=0,runCount=0,boostHtml='',recentHtml='',recentN=0,finCount=0;
     items.forEach((o,i)=>{
       likesTotal+=Number(o.total)||0;
       if(o.status==='completed')spent+=Number(o.price)||0;
+      if(isFinished(o))finCount++;
       if(isRunning(o)){
         runCount++;
-        const days=o.days||1;
-        const passed=Math.min(days,Math.max(0,Math.floor((Date.now()-o.start)/86400000)+1));
+        const days=Number(o.days)||1;
+        const passed=Math.min(days,Math.max(1,Math.floor((Date.now()-o.start)/86400000)+1));
         boostHtml+='<div class="boost" onclick="showOrder('+i+')"><div class="bp">'+passed+'/'+days+'</div><div class="bm"><b><span class="dot"></span>'+o.pkg+'</b><span>UID '+o.ffuid+' · '+(Number(o.total)||0).toLocaleString()+' likes so far</span></div><div class="go">&rsaquo;</div></div>';
+      }else if(recentN<5){
+        recentN++;
+        recentHtml+='<div class="rord" onclick="showOrder('+i+')"><div class="ri">'+HEART+'</div><div class="rm"><b>'+o.pkg+'</b><span>UID '+o.ffuid+' · '+ago(o.created&&o.created.seconds)+'</span></div><div class="rr"><b>৳'+o.price+'</b><span class="tag '+o.status+'">'+o.status+'</span></div></div>';
       }
     });
     $('stLikes').innerText=likesTotal.toLocaleString();
@@ -471,7 +530,8 @@ onAuthStateChanged(auth,async(u)=>{
     $('stOrders').innerText=items.length;
     $('stSpent').innerText='৳'+spent;
     $('boosts').innerHTML=boostHtml||'<p class="note" style="margin:0 20px 8px">No active boosts right now.</p>';
-    $('recent').innerHTML=items.slice(0,5).map((o,i)=>'<div class="rord" onclick="showOrder('+i+')"><div class="ri">'+HEART+'</div><div class="rm"><b>'+o.pkg+'</b><span>UID '+o.ffuid+' · '+ago(o.created&&o.created.seconds)+'</span></div><div class="rr"><b>৳'+o.price+'</b><span class="tag '+o.status+'">'+o.status+'</span></div></div>').join('')||'<p class="note" style="margin:0 20px">No orders yet.</p>';
+    $('recent').innerHTML=recentHtml||'<p class="note" style="margin:0 20px">No orders yet.</p>';
+    $('delFin').style.display=finCount?'inline':'none';
   });
 
   onSnapshot(query(collection(db,'topups'),where('uid','==',u.uid)),(qs)=>{
