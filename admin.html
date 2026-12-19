@@ -46,6 +46,7 @@ button.ghost{background:transparent;color:#ea580c;border:1px solid #ea580c;margi
 .pending{background:#fff1c2;color:#8a6100}.processing{background:#dbeafe;color:#1e40af}.completed,.approved{background:#d1fae5;color:#065f46}.rejected,.cancelled{background:#fee2e2;color:#991b1b}
 .note{font-size:13px;color:#7a8499}
 .bal{float:right;background:#fff;color:#c2410c;border:1px solid #f3c9b8;padding:4px 12px;border-radius:12px;font-weight:700;margin-left:8px}
+.pinline{font-size:14px;color:#7a8499}.pinline b{font-size:15px;color:#1a2233;letter-spacing:2px}
 #custSearch{width:100%;padding:14px;border:1px solid #ecd9d0;background:#fff;color:#1a2233;border-radius:16px;font-size:15px;margin-bottom:12px;outline:none}
 #custSearch:focus{border-color:#ea580c}
 #login,#denied{text-align:center;padding:60px 20px}
@@ -86,7 +87,7 @@ button.ghost{background:transparent;color:#ea580c;border:1px solid #ea580c;margi
 
   <div class="sec" id="sec-cust" style="display:none">
     <h2>Customers</h2>
-    <input id="custSearch" type="text" placeholder="Search by name or email">
+    <input id="custSearch" type="text" placeholder="Search by name, email or PIN">
     <div class="note" id="custCount" style="margin-bottom:10px"></div>
     <div class="list c-yellow" id="custList"></div>
   </div>
@@ -161,12 +162,13 @@ window.goBack=()=>{
   else setMain('home');
 };
 
+// ===== কাস্টমার তালিকা: নাম, ইমেল আর সাপোর্ট পিন দিয়ে খোঁজা যাবে =====
 let allUsers=[];
 function renderCustomers(){
   const term=document.getElementById('custSearch').value.trim().toLowerCase();
-  const list=allUsers.filter(x=>!term||(x.name||'').toLowerCase().includes(term)||(x.email||'').toLowerCase().includes(term));
+  const list=allUsers.filter(x=>!term||(x.name||'').toLowerCase().includes(term)||(x.email||'').toLowerCase().includes(term)||String(x.pin||'').includes(term));
   document.getElementById('custCount').innerText='Total customers: '+allUsers.length;
-  document.getElementById('custList').innerHTML=list.map(x=>'<div class="row"><span class="bal">'+(x.balance||0)+' BDT</span><b>'+(x.name||'No name')+'</b><br>'+(x.email||'')+'</div>').join('')||'<p class="note">No customers found.</p>';
+  document.getElementById('custList').innerHTML=list.map(x=>'<div class="row"><span class="bal">'+(x.balance||0)+' BDT</span><b>'+(x.name||'No name')+'</b><br>'+(x.email||'')+'<br><span class="pinline">Support PIN: <b>'+(x.pin||'-')+'</b></span></div>').join('')||'<p class="note">No customers found.</p>';
 }
 document.getElementById('custSearch').addEventListener('input',renderCustomers);
 
@@ -238,7 +240,7 @@ function orderTab(x){
   return 'fin';
 }
 
-// ===== নতুন: দিনের হিসাব =====
+// ===== দিনের হিসাব =====
 // অর্ডারের কত নম্বর দিন চলছে (১ থেকে শুরু, মোট দিনের বেশি হবে না)
 function todayDay(x){
   const days=Number(x.days)||1;
@@ -282,7 +284,7 @@ function renderOrders(){
       const canAdd=isSingle?!(x.logs&&x.logs.length):orderTab(x)==='run';
       if(canAdd)btns+='<button onclick="addLikes(\''+o.id+'\')">Add Likes</button>';
     }
-    // এখন "/মোট" দেখানো হয় না, শুধু আসলে যত গেছে তত এবং কত দিনের হিসাব দেওয়া হয়েছে
+    // "/মোট" দেখানো হয় না, শুধু আসলে যত গেছে তত এবং কত দিনের হিসাব দেওয়া হয়েছে
     const daysLogged=(x.logs||[]).length;
     const sent=x.start?'<br>Likes delivered: '+(x.total||0)+'<br>Days logged: '+daysLogged+' / '+(Number(x.days)||1):'';
     const dates=x.start?'<br>Start: '+new Date(x.start).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})+'<br>End: '+new Date(x.end).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}):'';
@@ -381,7 +383,7 @@ window.setOrder=async(id,status)=>{
   }catch(e){alert('Failed: '+e.message);}
 };
 
-// ===== নতুন Add Likes =====
+// ===== Add Likes =====
 // কোন দিনের লাইক (খালি রাখলে আজকের দিন), তারপর ওই দিনে আসলে যত গেছে তত।
 // কোনো দিন বাদ পড়ে থাকলে (কাস্টমারের পেজে Failed দেখায়) পরে সেই দিন নম্বর দিয়ে যোগ করা যাবে।
 window.addLikes=async(id)=>{
